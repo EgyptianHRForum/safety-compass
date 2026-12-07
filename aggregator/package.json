@@ -1,0 +1,14 @@
+{
+  "name": "safety-compass-aggregator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Collects public human rights reports on the MENA region and tags them by country/topic for the Safety Compass tool.",
+  "scripts": {
+    "aggregate": "node run.js",
+    "test": "node test.js",
+    "import-tnr": "node import-tnr.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": { "fast-xml-parser": "^4.5.0" }
+}

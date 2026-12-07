@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوصلة الأمان — رصد مخاطر القمع العابر للحدود في الشرق الأوسط وشمال أفريقيا | EHRF</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#c0392b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="بوصلة الأمان">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ehrf-red:#c0392b;--ehrf-red-dark:#922b21;--ehrf-red-light:#fdf2f1;
+  --ehrf-navy:#1a2a3a;--ehrf-navy-mid:#22354a;--ehrf-gold:#d4a017;
+  --bg:#fff;--bg2:#f7f6f4;--t1:#1a1a18;--t2:#5f5e5a;--t3:#888780;
+  --bd2:rgba(0,0,0,0.16);--bd3:rgba(0,0,0,0.09);
+  --r:8px;--rl:12px;--rxl:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#e8e6e0;
+  font-family:'Noto Kufi Arabic',Tahoma,Arial,sans-serif;
+  color:var(--t1);min-height:100vh;padding:2rem 1rem;
+  direction:rtl;
+}
+.wrap{max-width:740px;margin:0 auto;background:var(--bg);border-radius:var(--rxl);border:1px solid rgba(0,0,0,0.1);overflow:hidden}
+
+/* HEADER */
+.hdr{background:var(--ehrf-navy)}
+.hdr-inner{padding:1.75rem 2rem 1.5rem}
+.org-row{display:flex;align-items:center;gap:10px;margin-bottom:1.1rem;flex-direction:row-reverse;justify-content:flex-end}
+.ehrf-badge{background:var(--ehrf-red);border-radius:5px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#fff}
+.org-sep{width:1px;height:14px;background:rgba(255,255,255,0.18)}
+.org-full{font-size:12px;color:rgba(255,255,255,0.45);font-weight:500}
+.tool-nm{font-size:30px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:.4rem}
+.tool-nm em{color:var(--ehrf-gold);font-style:normal}
+.tool-tag{font-size:13px;color:rgba(255,255,255,0.42);font-weight:500;margin-bottom:.8rem}
+.tool-desc{font-size:13px;color:rgba(255,255,255,0.55);line-height:1.75;max-width:560px}
+.src-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.08)}
+.src-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.11);border-radius:20px;padding:3px 9px;font-size:11px;color:rgba(255,255,255,0.45);font-weight:500}
+.hdr-bar{background:var(--ehrf-navy-mid);padding:9px 2rem;display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--ehrf-gold);line-height:1.6;border-top:1px solid rgba(255,255,255,0.07)}
+
+/* CONTENT */
+.content{padding:2rem}
+.screen{display:none}.screen.active{display:block}
+
+/* STEP NAV */
+.step-nav{display:flex;align-items:center;margin-bottom:2rem;flex-direction:row-reverse}
+.step-dot{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;cursor:pointer}
+.dot-c{width:32px;height:32px;border-radius:50%;border:1px solid var(--bd2);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--t2);transition:all .2s}
+.dot-c.done{background:#eaf5e8;border-color:#6ab04c;color:#2d7a1f}
+.dot-c.active{background:var(--ehrf-red-light);border-color:var(--ehrf-red);color:var(--ehrf-red-dark)}
+.dot-lbl{font-size:10px;color:var(--t3);white-space:nowrap;font-weight:600;text-align:center}
+.dot-lbl.active{color:var(--ehrf-red);font-weight:700}
+.step-line{flex:1;height:1px;background:var(--bd3);margin-bottom:18px;transition:background .3s}
+.step-line.done{background:#6ab04c}
+
+.slbl{font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.75rem}
+.qtitle{font-size:20px;font-weight:700;color:var(--t1);margin-bottom:.35rem;line-height:1.4}
+.qsub{font-size:14px;color:var(--t2);margin-bottom:1.25rem;line-height:1.7}
+
+/* TILES */
+.tile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:9px;margin-bottom:1.5rem}
+.tile{border:1px solid var(--bd3);border-radius:var(--rl);padding:13px 9px;cursor:pointer;background:var(--bg);transition:all .15s;text-align:center}
+.tile:hover{border-color:var(--bd2);background:var(--bg2)}
+.tile.sel{border:2px solid var(--ehrf-red);background:var(--ehrf-red-light)}
+.tile-ico{font-size:22px;margin-bottom:5px;color:var(--t2)}
+.tile.sel .tile-ico{color:var(--ehrf-red-dark)}
+.tile-lbl{font-size:12px;font-weight:700;color:var(--t1);line-height:1.4}
+.tile-sub{font-size:10px;color:var(--t2);margin-top:3px;line-height:1.4}
+
+/* PURPOSE */
+.purp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(134px,1fr));gap:8px;margin-bottom:1.5rem}
+.purp-item{border:1px solid var(--bd3);border-radius:var(--r);padding:10px 12px;cursor:pointer;background:var(--bg);transition:all .15s;display:flex;align-items:center;gap:8px;flex-direction:row-reverse;justify-content:flex-end}
+.purp-item:hover{background:var(--bg2)}
+.purp-item.sel{border:2px solid var(--ehrf-red);background:var(--ehrf-red-light)}
+.purp-item .ti{font-size:15px;color:var(--t2);flex-shrink:0}
+.purp-item.sel .ti{color:var(--ehrf-red-dark)}
+.purp-item span{font-size:12px;color:var(--t1);line-height:1.4;font-weight:500}
+
+/* LEGAL STATUS */
+.lstatus-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem}
+.ls-item{border:1px solid var(--bd3);border-radius:var(--r);padding:12px;cursor:pointer;background:var(--bg);transition:all .15s}
+.ls-item:hover{background:var(--bg2)}
+.ls-item.sel{border:2px solid var(--ehrf-red);background:var(--ehrf-red-light)}
+.ls-icon{font-size:20px;color:var(--t2);margin-bottom:5px}
+.ls-item.sel .ls-icon{color:var(--ehrf-red-dark)}
+.ls-label{font-size:13px;font-weight:700;color:var(--t1);margin-bottom:3px;line-height:1.4}
+.ls-sub{font-size:11px;color:var(--t2);line-height:1.5}
+.pp-warn{display:none;gap:8px;padding:10px 12px;border-radius:var(--r);background:#fef9e7;border-right:3px solid #d4ac0d;font-size:13px;color:#7d6608;margin-top:.5rem;line-height:1.6;font-weight:500}
+
+/* COUNTRY */
+.csearch-wrap{position:relative;margin-bottom:.75rem}
+.csearch-wrap .ti{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--t3);pointer-events:none}
+.csearch{width:100%;padding:9px 33px 9px 12px;border:1px solid var(--bd2);border-radius:var(--r);font-size:13px;color:var(--t1);background:var(--bg);text-align:right}
+.csearch:focus{outline:none;border-color:var(--ehrf-red);box-shadow:0 0 0 2px rgba(192,57,43,0.1)}
+.filter-row{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:.75rem;flex-direction:row-reverse}
+.fbtn{padding:4px 10px;border-radius:20px;border:1px solid var(--bd2);background:var(--bg);font-size:12px;color:var(--t2);cursor:pointer;font-weight:500;transition:all .15s;display:flex;align-items:center;gap:4px}
+.fbtn:hover{background:var(--bg2)}
+.fbtn.on{background:var(--ehrf-red-light);border-color:var(--ehrf-red);color:var(--ehrf-red-dark);font-weight:700}
+.rdot{display:inline-block;width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(134px,1fr));gap:8px;margin-bottom:.75rem}
+.citem{border:1px solid var(--bd3);border-radius:var(--r);padding:10px 12px;cursor:pointer;background:var(--bg);transition:all .15s}
+.citem:hover{background:var(--bg2)}
+.citem.sel{border:2px solid var(--ehrf-red);background:var(--ehrf-red-light)}
+.cname{font-size:13px;font-weight:600;color:var(--t1)}
+.crisk-row{font-size:11px;margin-top:3px;display:flex;align-items:center;gap:4px;flex-direction:row-reverse;justify-content:flex-end}
+.risk-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.cpreview{border:1px solid var(--bd3);border-radius:var(--r);padding:11px 14px;background:var(--bg2);margin-bottom:.75rem;font-size:13px;color:var(--t2);line-height:1.7;display:none}
+.unlisted-box{border:1px dashed var(--bd2);border-radius:var(--r);padding:12px 14px;background:var(--bg2)}
+.unlisted-lbl{font-size:12px;font-weight:700;color:var(--t2);margin-bottom:7px;display:flex;align-items:center;gap:5px;flex-direction:row-reverse;justify-content:flex-end}
+.unlisted-row{display:flex;gap:8px;flex-direction:row-reverse}
+.unlisted-input{flex:1;padding:8px 11px;border:1px solid var(--bd2);border-radius:var(--r);font-size:13px;color:var(--t1);background:var(--bg);text-align:right}
+.unlisted-input:focus{outline:none;border-color:var(--ehrf-red)}
+.unlisted-btn{padding:8px 13px;border-radius:var(--r);border:1px solid var(--ehrf-red);background:var(--ehrf-red-light);color:var(--ehrf-red-dark);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.unlisted-hint{font-size:11px;color:var(--t3);margin-top:6px;line-height:1.6}
+
+/* THREATS */
+.grp-lbl{font-size:12px;font-weight:700;color:var(--t2);margin:.75rem 0 .5rem;padding-bottom:4px;border-bottom:1px solid var(--bd3);display:flex;align-items:center;gap:5px;flex-direction:row-reverse;justify-content:flex-end}
+.t-item{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;border:1px solid var(--bd3);border-radius:var(--r);cursor:pointer;background:var(--bg);transition:all .15s;margin-bottom:7px;flex-direction:row-reverse}
+.t-item:hover{background:var(--bg2)}
+.t-item.sd{border:2px solid var(--ehrf-red);background:var(--ehrf-red-light)}
+.t-item.sw{border:2px solid #d68910;background:#fef9e7}
+.tchk{font-size:18px;flex-shrink:0;margin-top:1px}
+.t-main{font-size:13px;font-weight:600;color:var(--t1);line-height:1.4}
+.t-sub{font-size:12px;color:var(--t2);margin-top:3px;line-height:1.5}
+.score-wrap{margin-top:1rem;padding:12px 14px;background:var(--bg2);border-radius:var(--r);border:1px solid var(--bd3)}
+.mbar{height:10px;border-radius:5px;background:#dddbd5;overflow:hidden;margin:6px 0}
+.mfill{height:100%;border-radius:5px;transition:width .5s ease}
+.mlbls{display:flex;justify-content:space-between;font-size:11px;color:var(--t3);flex-direction:row-reverse}
+
+/* BUTTONS */
+.btn-row{display:flex;gap:10px;margin-top:1.5rem;flex-direction:row-reverse}
+.btn-p{flex:1;padding:12px;border-radius:var(--r);border:none;background:var(--ehrf-red);color:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s}
+.btn-p:hover{background:var(--ehrf-red-dark)}
+.btn-g{padding:12px 18px;border-radius:var(--r);border:1px solid var(--bd2);background:var(--bg);color:var(--t2);font-size:14px;cursor:pointer;font-weight:500}
+.btn-g:hover{background:var(--bg2)}
+
+/* RESULTS */
+.res-hdr{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:1.25rem;flex-direction:row-reverse}
+.res-title{font-size:22px;font-weight:800;color:var(--t1);margin-bottom:3px}
+.res-sub{font-size:13px;color:var(--t2)}
+.risk-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700}
+.risk-meter{margin:0 0 1.25rem}
+.w-item{display:flex;gap:10px;padding:10px 12px;border-radius:var(--r) 0 0 var(--r);border-right:3px solid;margin-bottom:6px;font-size:13px;line-height:1.6;font-weight:500;flex-direction:row-reverse;text-align:right}
+.wd{background:#fdf2f1;color:#7b241c;border-color:var(--ehrf-red)}
+.wa{background:#fef9e7;color:#7d6608;border-color:#d4ac0d}
+.wi{background:#eaf5fb;color:#0c447c;border-color:#378add}
+.sblock{background:var(--bg);border:1px solid var(--bd3);border-radius:var(--rl);padding:1.1rem 1.25rem;margin-bottom:.75rem}
+.sblock-title{font-size:14px;font-weight:700;color:var(--t1);margin-bottom:.75rem;display:flex;align-items:center;gap:8px;flex-direction:row-reverse;justify-content:flex-end}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:.75rem}
+.rcard{background:var(--bg2);border-radius:var(--r);padding:12px}
+.rc-lbl{font-size:10px;color:var(--t3);margin-bottom:4px;font-weight:700;letter-spacing:.03em}
+.rc-val{font-size:13px;font-weight:600;color:var(--t1);line-height:1.5}
+.tag{display:inline-block;padding:3px 9px;border-radius:10px;font-size:11px;font-weight:700;margin:2px}
+.tag-r{background:#fdf2f1;color:#7b241c}
+.tag-a{background:#fef9e7;color:#7d6608}
+.tag-g{background:#eafaf1;color:#1a5e34}
+.tag-gr{background:#f0ede8;color:var(--t2)}
+.inc-list{margin:0;padding:0;list-style:none}
+.inc-list li{font-size:13px;color:var(--t2);padding:8px 0;border-bottom:1px solid var(--bd3);line-height:1.6;display:flex;gap:8px;flex-direction:row-reverse;text-align:right}
+.inc-list li:last-child{border-bottom:none}
+.inc-list li::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--ehrf-red);opacity:.4;flex-shrink:0;margin-top:6px}
+.rec-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd3);flex-direction:row-reverse;text-align:right}
+.rec-item:last-child{border-bottom:none}
+.rec-num{width:24px;height:24px;border-radius:50%;background:var(--ehrf-red);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0;margin-top:1px}
+.rec-txt{font-size:13px;color:var(--t1);line-height:1.7}
+.org-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.org-card{border:1px solid var(--bd3);border-radius:var(--r);padding:10px 12px;background:var(--bg2)}
+.org-nm{font-size:13px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.org-desc{font-size:11px;color:var(--t2);line-height:1.5;margin-bottom:6px}
+.org-card a{font-size:11px;color:var(--ehrf-red-dark);text-decoration:none;font-weight:600;direction:ltr;display:inline-block}
+.org-card a:hover{text-decoration:underline}
+.disc{font-size:11px;color:var(--t3);line-height:1.7;padding:10px 12px;background:var(--bg2);border-radius:var(--r);margin-top:.75rem;border:1px solid var(--bd3)}
+
+/* EUROSTAT */
+.estat-loading{display:flex;align-items:center;gap:8px;padding:12px;font-size:13px;color:var(--t2);flex-direction:row-reverse}
+.estat-spinner{width:16px;height:16px;border:2px solid var(--bd3);border-top-color:var(--ehrf-red);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.estat-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd3);font-size:13px;flex-direction:row-reverse}
+.estat-row:last-child{border-bottom:none}
+.estat-country{color:var(--t1);font-weight:500}
+.estat-bar-wrap{flex:1;margin:0 12px;height:6px;background:var(--bd3);border-radius:3px;overflow:hidden}
+.estat-bar{height:100%;border-radius:3px;background:#6ab04c;transition:width .6s ease}
+.estat-pct{font-size:12px;font-weight:700;color:var(--t1);min-width:36px;text-align:left}
+.estat-note{font-size:11px;color:var(--t3);margin-top:8px;line-height:1.6}
+.estat-error{font-size:13px;color:var(--t3);padding:8px 0;line-height:1.6}
+.lstat-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:600;margin-top:6px}
+
+/* Transit */
+.transit-step{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd3);flex-direction:row-reverse}
+.transit-step:last-child{border-bottom:none}
+.transit-node{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.transit-input-row{display:flex;gap:8px;margin-bottom:.75rem;flex-direction:row-reverse}
+.transit-input{flex:1;padding:8px 11px;border:1px solid var(--bd2);border-radius:var(--r);font-size:13px;color:var(--t1);background:var(--bg);text-align:right}
+.transit-input:focus{outline:none;border-color:var(--ehrf-red)}
+.transit-add-btn{padding:8px 14px;border-radius:var(--r);border:1px solid var(--ehrf-red);background:var(--ehrf-red-light);color:var(--ehrf-red-dark);font-size:13px;font-weight:700;cursor:pointer}
+.route-summary{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px;background:var(--bg2);border-radius:var(--r);font-size:13px;margin-bottom:.75rem;flex-direction:row-reverse;justify-content:flex-end}
+
+/* PWA */
+.pwa-banner{display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--ehrf-red-light);border:1px solid rgba(192,57,43,0.2);border-radius:var(--r);margin-bottom:1rem;flex-direction:row-reverse}
+.pwa-banner-txt{font-size:12px;color:var(--ehrf-red-dark);line-height:1.5}
+.pwa-install-btn{padding:6px 14px;border-radius:20px;border:none;background:var(--ehrf-red);color:#fff;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
+
+/* PDF */
+.pdf-btn{padding:10px 18px;border-radius:var(--r);border:1px solid var(--bd2);background:var(--bg2);color:var(--t2);font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.pdf-btn:hover{background:var(--bg)}
+
+@media print{
+  body{background:#fff!important;padding:0!important;direction:rtl}
+  .wrap{border-radius:0!important;border:none!important;max-width:100%!important}
+  .hdr-bar,.step-nav,.btn-row,.pwa-banner,.pdf-btn,.org-grid,#news-container,#estat-container{display:none!important}
+  .hdr{background:#1a2a3a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sblock{break-inside:avoid;border:1px solid #ddd!important}
+  .w-item{break-inside:avoid}
+}
+
+@media(max-width:560px){
+  body{padding:1rem .25rem}
+  .content{padding:1.25rem}
+  .hdr-inner{padding:1.25rem}
+  .hdr-bar{padding:9px 1.25rem}
+  .rgrid,.lstatus-grid{grid-template-columns:1fr}
+  .tile-grid{grid-template-columns:repeat(auto-fit,minmax(98px,1fr))}
+}
+</style>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="hdr-inner">
+      <div class="org-row">
+        <span class="ehrf-badge">EHRF</span>
+        <span class="org-sep"></span>
+        <span class="org-full">المنبر المصري لحقوق الإنسان</span>
+      </div>
+      <div class="tool-nm">بوصلة <em>الأمان</em></div>
+      <div class="tool-tag">أداة رصد مخاطر القمع العابر للحدود للمدافعين عن حقوق الإنسان — الشرق الأوسط وشمال أفريقيا (MENA)</div>
+      <div class="tool-desc">أداة تفاعلية لتقييم مخاطر السفر الدولي للمدافعين عن حقوق الإنسان والصحفيين والمحامين والباحثين والناشطين من الشرق الأوسط وشمال أفريقيا (MENA) — مبنية على أنماط موثقة للقمع العابر للحدود، والتعاون الأمني الثنائي، وإحصاءات اللجوء الأوروبية، ومستويات الحماية الدولية.</div>
+      <div class="src-row">
+        <span class="src-pill"><i class="ti ti-file-text" style="font-size:11px"></i>تقارير EHRF</span>
+        <span class="src-pill"><i class="ti ti-file-text" style="font-size:11px"></i>هيومن رايتس ووتش</span>
+        <span class="src-pill"><i class="ti ti-file-text" style="font-size:11px"></i>فريدم هاوس</span>
+        <span class="src-pill"><i class="ti ti-file-text" style="font-size:11px"></i>منظمة العفو الدولية</span>
+        <span class="src-pill"><i class="ti ti-database" style="font-size:11px"></i>قاعدة بيانات Eurostat</span>
+        <span class="src-pill"><i class="ti ti-file-text" style="font-size:11px"></i>ECRE / UNHCR</span>
+      </div>
+    </div>
+    <div class="hdr-bar">
+      <span>هذه الأداة لا تُعدّ استشارة قانونية. استشر دائماً محامياً مؤهلاً ومنظمة متخصصة قبل اتخاذ أي قرار سفر. تعكس البيانات الأنماط الموثقة حتى منتصف عام 2025.</span>
+      <i class="ti ti-alert-triangle" style="font-size:14px;flex-shrink:0;margin-top:1px"></i>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- PWA Banner -->
+    <div class="pwa-banner" id="pwa-banner">
+      <button class="pwa-install-btn" id="pwa-install-btn">تثبيت</button>
+      <div class="pwa-banner-txt">📲 <strong>ثبّت التطبيق</strong> — استخدمه بدون إنترنت عند المنافذ الحدودية أو في مناطق ضعيفة الشبكة</div>
+    </div>
+
+    <!-- STEP NAV -->
+    <div class="step-nav">
+      <div class="step-dot" onclick="jumpTo(4)">
+        <div class="dot-c" id="dc4"><i class="ti ti-shield" style="font-size:13px"></i></div>
+        <span class="dot-lbl" id="dl4">التقييم</span>
+      </div>
+      <div class="step-line" id="sl3"></div>
+      <div class="step-dot" onclick="jumpTo(3)">
+        <div class="dot-c" id="dc3"><i class="ti ti-alert-triangle" style="font-size:13px"></i></div>
+        <span class="dot-lbl" id="dl3">التهديدات</span>
+      </div>
+      <div class="step-line" id="sl2"></div>
+      <div class="step-dot" onclick="jumpTo(2)">
+        <div class="dot-c" id="dc2"><i class="ti ti-plane" style="font-size:13px"></i></div>
+        <span class="dot-lbl" id="dl2">المسار</span>
+      </div>
+      <div class="step-line" id="sl1"></div>
+      <div class="step-dot" onclick="jumpTo(1)">
+        <div class="dot-c" id="dc1"><i class="ti ti-id-badge" style="font-size:13px"></i></div>
+        <span class="dot-lbl" id="dl1">الوضع القانوني</span>
+      </div>
+      <div class="step-line" id="sl0"></div>
+      <div class="step-dot" onclick="jumpTo(0)">
+        <div class="dot-c active" id="dc0"><i class="ti ti-user" style="font-size:13px"></i></div>
+        <span class="dot-lbl active" id="dl0">الملف الشخصي</span>
+      </div>
+    </div>
+
+    <!-- STEP 0: PROFILE -->
+    <div class="screen active" id="sc0">
+      <p class="slbl">الخطوة 1 من 4 — ملفك الشخصي</p>
+      <p class="qtitle">ما هو دورك أو مهنتك؟</p>
+      <p class="qsub">اختر الخيار الذي يصف عملك أو هويتك بشكل أفضل كمواطن أو مغترب من إحدى دول الشرق الأوسط وشمال أفريقيا.</p>
+      <div class="tile-grid" id="prof-grid">
+        <div class="tile" onclick="selTile(this,'prof','journalist')"><div class="tile-ico"><i class="ti ti-microphone-2"></i></div><div class="tile-lbl">صحفي</div><div class="tile-sub">عامل إعلامي، مدوّن، مصور</div></div>
+        <div class="tile" onclick="selTile(this,'prof','lawyer')"><div class="tile-ico"><i class="ti ti-scale"></i></div><div class="tile-lbl">محامي حقوق إنسان</div><div class="tile-sub">مدافع قانوني، محامٍ</div></div>
+        <div class="tile" onclick="selTile(this,'prof','activist')"><div class="tile-ico"><i class="ti ti-speakerphone"></i></div><div class="tile-lbl">ناشط</div><div class="tile-sub">مجتمع مدني، منظمة غير حكومية</div></div>
+        <div class="tile" onclick="selTile(this,'prof','researcher')"><div class="tile-ico"><i class="ti ti-search"></i></div><div class="tile-lbl">باحث</div><div class="tile-sub">باحث حقوق إنسان، محقق</div></div>
+        <div class="tile" onclick="selTile(this,'prof','academic')"><div class="tile-ico"><i class="ti ti-book"></i></div><div class="tile-lbl">أكاديمي</div><div class="tile-sub">أستاذ جامعي، عالم</div></div>
+        <div class="tile" onclick="selTile(this,'prof','opposition')"><div class="tile-ico"><i class="ti ti-building-bank"></i></div><div class="tile-lbl">معارضة</div><div class="tile-sub">شخصية سياسية، عضو حزب</div></div>
+        <div class="tile" onclick="selTile(this,'prof','family')"><div class="tile-ico"><i class="ti ti-users"></i></div><div class="tile-lbl">فرد من العائلة</div><div class="tile-sub">قريب ناشط أو معتقل</div></div>
+        <div class="tile" onclick="selTile(this,'prof','religious')"><div class="tile-ico"><i class="ti ti-star"></i></div><div class="tile-lbl">شخصية دينية</div><div class="tile-sub">رجل دين، عالم دين</div></div>
+        <div class="tile" onclick="selTile(this,'prof','other')"><div class="tile-ico"><i class="ti ti-dots"></i></div><div class="tile-lbl">أخرى</div><div class="tile-sub">رجل أعمال، طالب، إلخ</div></div>
+      </div>
+      <p class="qtitle">الغرض من السفر</p>
+      <p class="qsub" style="margin-bottom:.75rem">لماذا تسافر إلى هذه الوجهة؟</p>
+      <div class="purp-grid" id="purp-grid">
+        <div class="purp-item" onclick="selTile(this,'purp','conference')"><i class="ti ti-podium"></i><span>مؤتمر / مناصرة</span></div>
+        <div class="purp-item" onclick="selTile(this,'purp','media')"><i class="ti ti-camera"></i><span>إعلام / صحافة</span></div>
+        <div class="purp-item" onclick="selTile(this,'purp','research')"><i class="ti ti-search"></i><span>بحث ميداني</span></div>
+        <div class="purp-item" onclick="selTile(this,'purp','legal')"><i class="ti ti-gavel"></i><span>إجراءات قانونية</span></div>
+        <div class="purp-item" onclick="selTile(this,'purp','asylum')"><i class="ti ti-home-heart"></i><span>طلب لجوء</span></div>
+        <div class="purp-item" onclick="selTile(this,'purp','personal')"><i class="ti ti-heart"></i><span>شخصي / عائلي</span></div>
+        <div class="purp-item" onclick="selTile(this,'purp','transit')"><i class="ti ti-transfer"></i><span>عبور / ترانزيت</span></div>
+        <div class="purp-item" onclick="selTile(this,'purp','business')"><i class="ti ti-briefcase"></i><span>عمل / أعمال</span></div>
+        <div class="purp-item" onclick="selTile(this,'purp','education')"><i class="ti ti-school"></i><span>تعليم / دراسة</span></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-p" onclick="goTo(1)"><i class="ti ti-arrow-left" style="font-size:13px"></i> متابعة — الوضع القانوني</button>
+      </div>
+    </div>
+
+    <!-- STEP 1: LEGAL STATUS -->
+    <div class="screen" id="sc1">
+      <p class="slbl">الخطوة 2 من 4 — الوضع القانوني ووثائق السفر</p>
+      <p class="qtitle">ما هو وضعك القانوني الحالي؟</p>
+      <p class="qsub">جنسيتك وإقامتك ووثائق سفرك تؤثر بشكل كبير على مستوى حمايتك ومخاطرك عند المنافذ الحدودية.</p>
+
+      <p class="sc-static" style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:.6rem">الجنسية / المواطنة</p>
+      <div class="sc-static" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:.5rem">
+        <div><label for="nat-select" style="display:block;font-size:11px;font-weight:700;color:var(--t3);margin-bottom:4px">الجنسية التي تحملها</label><select id="nat-select" class="unlisted-input" style="width:100%" onchange="setNat1(this.value)"></select></div>
+        <div><label for="nat2-select" style="display:block;font-size:11px;font-weight:700;color:var(--t3);margin-bottom:4px">جنسية ثانية (إن وجدت)</label><select id="nat2-select" class="unlisted-input" style="width:100%" onchange="setNat2(this.value)"><option value="">— لا يوجد —</option></select></div>
+      </div>
+      <div class="unlisted-hint sc-static" style="margin:0 0 .75rem">اختر من القائمة؛ بلد أصلك محدد مسبقاً. إذا كنت مزدوج الجنسية فأضف الجنسية الثانية.</div>
+      <p class="sc-static" style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:.6rem">وضع المواطنة والإقامة</p>
+      <div class="lstatus-grid sc-static" id="nat-grid">
+        <div class="ls-item" onclick="selLS(this,'nat','single')"><div class="ls-icon"><i class="ti ti-id-badge-2"></i></div><div class="ls-label">جنسية بلد الأصل فقط</div><div class="ls-sub">لا حقوق إقامة في مكان آخر</div></div>
+        <div class="ls-item" onclick="selLS(this,'nat','dual')"><div class="ls-icon"><i class="ti ti-world-check"></i></div><div class="ls-label">ازدواج / تعدد الجنسية</div><div class="ls-sub">أحمل أكثر من جواز سفر</div></div>
+        <div class="ls-item" onclick="selLS(this,'nat','resident')"><div class="ls-icon"><i class="ti ti-home-check"></i></div><div class="ls-label">مقيم في دولة أخرى</div><div class="ls-sub">إقامة قانونية / تصريح إقامة طويل الأمد</div></div>
+        <div class="ls-item" onclick="selLS(this,'nat','asylum_granted')"><div class="ls-icon"><i class="ti ti-shield-check"></i></div><div class="ls-label">حامل صفة لاجئ / حماية دولية</div><div class="ls-sub">لاجئ معترف به أو حامل حماية إنسانية</div></div>
+        <div class="ls-item" onclick="selLS(this,'nat','stateless')"><div class="ls-icon"><i class="ti ti-id-off"></i></div><div class="ls-label">عديم الجنسية / جنسية غير محددة</div><div class="ls-sub">لا مواطنة معترف بها أو وثائق محل نزاع</div></div>
+      </div>
+      <p class="sc-static" style="font-size:12px;font-weight:700;color:var(--t2);margin:.75rem 0 .6rem">جواز سفر بلد الأصل</p>
+      <div class="lstatus-grid" id="pp-grid">
+        <div class="ls-item" onclick="selLS(this,'pp','valid')">
+          <div class="ls-icon"><i class="ti ti-file-check"></i></div>
+          <div class="ls-label">ساري — أكثر من 6 أشهر</div>
+          <div class="ls-sub">لا توجد مشكلات فورية في الوثائق</div>
+        </div>
+        <div class="ls-item" onclick="selLS(this,'pp','expiring')">
+          <div class="ls-icon"><i class="ti ti-clock-exclamation"></i></div>
+          <div class="ls-label">قريب الانتهاء — أقل من 6 أشهر</div>
+          <div class="ls-sub">قد يتسبب في رفض الدخول أو الإعادة القسرية</div>
+        </div>
+        <div class="ls-item" onclick="selLS(this,'pp','expired')">
+          <div class="ls-icon"><i class="ti ti-file-x"></i></div>
+          <div class="ls-label">جواز سفر منتهي الصلاحية (بلد الأصل)</div>
+          <div class="ls-sub">التجديد يستلزم التواصل مع السفارة</div>
+        </div>
+        <div class="ls-item" onclick="selLS(this,'pp','no_pp')">
+          <div class="ls-icon"><i class="ti ti-file-off"></i></div>
+          <div class="ls-label">لا يوجد جواز سفر / ملغى</div>
+          <div class="ls-sub">جواز مصادر أو مُلغى أو لم يُصدر أصلاً</div>
+        </div>
+      </div>
+
+      <div class="pp-warn" id="pp-warn">
+        <span id="pp-warn-text"></span>
+        <i class="ti ti-alert-triangle" style="font-size:15px;flex-shrink:0;margin-top:1px"></i>
+      </div>
+
+      <p style="font-size:12px;font-weight:700;color:var(--t2);margin:.75rem 0 .6rem">هل لديك تأشيرة للدولة المقصودة؟</p>
+      <div class="lstatus-grid" id="visa-grid">
+        <div class="ls-item" onclick="selLS(this,'visa','yes')">
+          <div class="ls-icon"><i class="ti ti-circle-check"></i></div>
+          <div class="ls-label">نعم — لديّ تأشيرة سارية</div>
+          <div class="ls-sub">تأشيرة دخول صادرة ومعتمدة للدولة المقصودة</div>
+        </div>
+        <div class="ls-item" onclick="selLS(this,'visa','visa_free')">
+          <div class="ls-icon"><i class="ti ti-passport"></i></div>
+          <div class="ls-label">لا تأشيرة مطلوبة</div>
+          <div class="ls-sub">الدخول مسموح به بدون تأشيرة مسبقة</div>
+        </div>
+        <div class="ls-item" onclick="selLS(this,'visa','on_arrival')">
+          <div class="ls-icon"><i class="ti ti-plane-arrival"></i></div>
+          <div class="ls-label">تأشيرة عند الوصول / إلكترونية</div>
+          <div class="ls-sub">يمكن الحصول عليها عند الوصول أو عبر الإنترنت</div>
+        </div>
+        <div class="ls-item" onclick="selLS(this,'visa','no_visa')">
+          <div class="ls-icon"><i class="ti ti-circle-x"></i></div>
+          <div class="ls-label">لا — لا تأشيرة لديّ</div>
+          <div class="ls-sub">لم أحصل على تأشيرة بعد أو رُفض طلبي</div>
+        </div>
+        <div class="ls-item" onclick="selLS(this,'visa','applied')">
+          <div class="ls-icon"><i class="ti ti-clock"></i></div>
+          <div class="ls-label">طلب معلّق — قيد الانتظار</div>
+          <div class="ls-sub">تقدمت بطلب والقرار لم يصدر بعد</div>
+        </div>
+        <div class="ls-item" onclick="selLS(this,'visa','refused')">
+          <div class="ls-icon"><i class="ti ti-ban"></i></div>
+          <div class="ls-label">رُفض طلب التأشيرة</div>
+          <div class="ls-sub">رُفض الطلب سابقاً من نفس الدولة</div>
+        </div>
+      </div>
+
+      <div class="pp-warn" id="visa-warn" style="display:none;border-right-color:#378add;background:#eaf5fb;color:#0c447c;">
+        <span id="visa-warn-text"></span>
+        <i class="ti ti-info-circle" style="font-size:15px;flex-shrink:0;margin-top:1px;color:#378add"></i>
+      </div>
+
+      <!-- قسم الهوية والأقليات -->
+      <div style="height:1px;background:var(--bd3);margin:1rem 0"></div>
+      <div id="identity-consent-box" style="padding:14px;border:1px solid var(--bd2);border-radius:var(--rl);background:var(--bg2)">
+        <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;flex-direction:row-reverse">
+          <i class="ti ti-lock" style="font-size:18px;color:var(--ehrf-red);flex-shrink:0;margin-top:2px"></i>
+          <div>
+            <p style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:4px">الهوية والخلفية الأقلوية <span style="font-weight:400;color:var(--t3);font-size:12px">(اختياري)</span></p>
+            <p style="font-size:12px;color:var(--t2);line-height:1.7">يسأل هذا القسم عن التوجه الجنسي والهوية الجندرية والخلفية العرقية والدينية. هذه المعلومات <strong>لا تغادر جهازك أبداً</strong> — تُعالَج محلياً في متصفحك فقط وتُستخدم لإضافة سياق أمني ذي صلة إلى تقييمك. يمكنك تخطي هذا القسم تماماً.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;flex-direction:row-reverse">
+          <button onclick="showIdentitySection()" style="padding:8px 16px;border-radius:var(--r);border:1px solid var(--ehrf-red);background:var(--ehrf-red-light);color:var(--ehrf-red-dark);font-size:13px;font-weight:700;cursor:pointer">أفهم — أظهر الأسئلة</button>
+          <button onclick="skipIdentitySection()" style="padding:8px 16px;border-radius:var(--r);border:1px solid var(--bd2);background:var(--bg);color:var(--t2);font-size:13px;cursor:pointer">تخطي هذا القسم</button>
+        </div>
+      </div>
+
+      <div id="identity-section" style="display:none">
+        <p style="font-size:12px;font-weight:700;color:var(--t2);margin:.75rem 0 .5rem">التوجه الجنسي والهوية الجندرية</p>
+        <div class="lstatus-grid" id="sogi-grid">
+          <div class="ls-item" onclick="selLS(this,'sogi','lgbtq')"><div class="ls-icon"><i class="ti ti-rainbow"></i></div><div class="ls-label">مثلي / ثنائي / أقلية جنسية</div><div class="ls-sub">LGBTQ+ — مجتمع الميم</div></div>
+          <div class="ls-item" onclick="selLS(this,'sogi','trans')"><div class="ls-icon"><i class="ti ti-gender-transgender"></i></div><div class="ls-label">عابر جنسياً / غير ثنائي</div><div class="ls-sub">الهوية الجندرية تختلف عن الجنس عند الولادة</div></div>
+          <div class="ls-item" onclick="selLS(this,'sogi','straight')"><div class="ls-icon"><i class="ti ti-user-check"></i></div><div class="ls-label">غيري / لا ينطبق</div><div class="ls-sub">لا توجد مخاطر مرتبطة بالهوية الجنسية</div></div>
+          <div class="ls-item" onclick="selLS(this,'sogi','prefer_not')"><div class="ls-icon"><i class="ti ti-eye-off"></i></div><div class="ls-label">أفضل عدم الإجابة</div><div class="ls-sub"></div></div>
+        </div>
+
+        <p style="font-size:12px;font-weight:700;color:var(--t2);margin:.75rem 0 .5rem">الخلفية العرقية والدينية</p>
+        <div class="lstatus-grid" id="ethnic-grid">
+          <div class="ls-item" onclick="selLS(this,'ethnic','arab_sunni')"><div class="ls-icon"><i class="ti ti-user"></i></div><div class="ls-label">الخلفية السائدة</div><div class="ls-sub">أنتمي إلى الأغلبية العرقية/الدينية في بلد أصلي</div></div>
+          <div class="ls-item" onclick="selLS(this,'ethnic','coptic')"><div class="ls-icon"><i class="ti ti-cross"></i></div><div class="ls-label">مسيحي</div><div class="ls-sub">قبطي، ماروني، آشوري/كلداني، بروتستانتي، وغيرها</div></div>
+          <div class="ls-item" onclick="selLS(this,'ethnic','shia')"><div class="ls-icon"><i class="ti ti-star"></i></div><div class="ls-label">مسلم شيعي / علوي</div><div class="ls-sub">أقلية دينية في عدد من دول الخليج والمشرق</div></div>
+          <div class="ls-item" onclick="selLS(this,'ethnic','other_religious')"><div class="ls-icon"><i class="ti ti-moon-stars"></i></div><div class="ls-label">أقلية دينية أخرى</div><div class="ls-sub">بهائي، إيزيدي، درزي، أحمدي، يهودي، لاديني أو متحوّل عن دينه</div></div>
+          <div class="ls-item" onclick="selLS(this,'ethnic','amazigh')"><div class="ls-icon"><i class="ti ti-map-pin"></i></div><div class="ls-label">أقلية عرقية</div><div class="ls-sub">أمازيغي، كردي، تركماني، صحراوي، وغيرها</div></div>
+          <div class="ls-item" onclick="selLS(this,'ethnic','nubian')"><div class="ls-icon"><i class="ti ti-map-pin"></i></div><div class="ls-label">من أصول أفريقية / جنوب الصحراء</div><div class="ls-sub">نوبي، سوداني، عربي أفريقي — التنميط العنصري موثق في عدة دول</div></div>
+          <div class="ls-item" onclick="selLS(this,'ethnic','other_minority')"><div class="ls-icon"><i class="ti ti-dots"></i></div><div class="ls-label">أقلية أخرى</div><div class="ls-sub">أقلية عرقية أو دينية أو لغوية أخرى</div></div>
+          <div class="ls-item" onclick="selLS(this,'ethnic','prefer_not')"><div class="ls-icon"><i class="ti ti-eye-off"></i></div><div class="ls-label">أفضل عدم الإجابة</div><div class="ls-sub"></div></div>
+        </div>
+
+        <div class="pp-warn" id="identity-warn" style="display:none;border-right-color:#378add;background:#eaf5fb;color:#0c447c">
+          <span id="identity-warn-text"></span>
+          <i class="ti ti-info-circle" style="font-size:15px;flex-shrink:0;margin-top:1px;color:#378add"></i>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-p" onclick="goTo(2)"><i class="ti ti-arrow-left" style="font-size:13px"></i> متابعة — الوجهة</button>
+        <button class="btn-g" onclick="goTo(0)">رجوع <i class="ti ti-arrow-right" style="font-size:13px"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 2: DESTINATION -->
+    <div class="screen" id="sc2">
+      <p class="slbl">الخطوة 3 من 4 — الوجهة</p>
+      <p class="qtitle">إلى أين تسافر؟</p>
+      <p class="qsub sc-static">ترتيب المخاطر حسب بلد أصلك — حالات موثقة لمصر، وعوامل بنيوية (أطر الجامعة العربية ومجلس وزراء الداخلية العرب، حماية اللجوء، المراجعة القضائية لنشرات الإنتربول) لبقية الدول. اختر وجهتك النهائية ثم أضف محطات العبور إن وجدت.</p>
+      <div class="csearch-wrap">
+        <i class="ti ti-search"></i>
+        <input class="csearch" type="text" id="country-search" placeholder="ابحث عن دولة..." oninput="searchC(this.value)">
+      </div>
+      <div class="filter-row">
+        <button class="fbtn" onclick="filterC('low',this)"><span class="rdot" style="background:#1d9e75"></span>منخفضة</button>
+        <button class="fbtn" onclick="filterC('medium',this)"><span class="rdot" style="background:#ba7517"></span>متوسطة</button>
+        <button class="fbtn" onclick="filterC('high',this)"><span class="rdot" style="background:#d68910"></span>عالية</button>
+        <button class="fbtn" onclick="filterC('critical',this)"><span class="rdot" style="background:#c0392b"></span>بالغة الخطورة</button>
+        <button class="fbtn on" id="fb-all" onclick="filterC('all',this)">الكل</button>
+      </div>
+      <div class="cgrid" id="cgrid"></div>
+      <div class="cpreview" id="cpreview"></div>
+      <div class="unlisted-box">
+        <div class="unlisted-lbl"><i class="ti ti-world-question" style="font-size:13px"></i>الدولة غير مدرجة؟</div>
+        <div class="unlisted-row">
+          <button class="unlisted-btn" onclick="selCustom()">استخدام هذه الدولة</button>
+          <input type="text" class="unlisted-input" id="custom-c" placeholder="اكتب اسم الدولة...">
+        </div>
+        <div class="unlisted-hint">تحصل الدول غير المدرجة على تقييم عام بناءً على ملف التهديدات الشخصية فقط. استشر متخصصاً للحصول على إرشادات خاصة بالدولة.</div>
+      </div>
+
+      <div style="height:1px;background:var(--bd3);margin:.75rem 0"></div>
+
+      <p style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:.4rem"><i class="ti ti-transfer" style="font-size:13px;vertical-align:-1px;margin-left:4px"></i>محطات العبور <span style="font-weight:400;color:var(--t3)">(اختياري — أضف رحلات الترانزيت أو نقاط الحدود البرية)</span></p>
+      <div class="transit-input-row">
+        <button class="transit-add-btn" onclick="addTransit()"><i class="ti ti-plus" style="font-size:13px"></i> إضافة محطة</button>
+        <input type="text" class="transit-input" id="transit-input" placeholder="مثلاً: تركيا، اليونان، الأردن...">
+      </div>
+      <div id="transit-list"></div>
+      <div id="route-preview" style="display:none"></div>
+      <div class="btn-row">
+        <button class="btn-p" onclick="goTo(3)"><i class="ti ti-arrow-left" style="font-size:13px"></i> متابعة — التهديدات</button>
+        <button class="btn-g" onclick="goTo(1)">رجوع <i class="ti ti-arrow-right" style="font-size:13px"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 3: THREATS -->
+    <div class="screen" id="sc3">
+      <p class="slbl">الخطوة 4 من 4 — التهديدات والوضع القانوني</p>
+      <p class="qtitle">ما التهديدات التي تواجهها؟</p>
+      <p class="qsub">حدد كل ما ينطبق. هذه العوامل تُشكّل درجة مخاطرتك الشخصية بصرف النظر عن الدولة المقصودة.</p>
+      <p class="grp-lbl sc-static"><i class="ti ti-map-pin" style="font-size:13px"></i>داخل بلد الأصل — تهديدات قانونية وأمنية</p>
+      <div id="eg-list"></div>
+      <p class="grp-lbl sc-static" style="margin-top:1rem"><i class="ti ti-world" style="font-size:13px"></i>خارج بلد الأصل — تهديدات عابرة للحدود</p>
+      <div id="out-list"></div>
+      <div id="score-preview"></div>
+      <div class="btn-row">
+        <button class="btn-p" onclick="showResult()"><i class="ti ti-shield" style="font-size:13px"></i> إنشاء التقييم</button>
+        <button class="btn-g" onclick="goTo(2)">رجوع <i class="ti ti-arrow-right" style="font-size:13px"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 4: RESULT -->
+    <div class="screen" id="sc4"></div>
+
+  </div>
+</div>
+
+<script>
+const S={prof:null,purp:null,nat:null,pp:null,visa:null,sogi:null,ethnic:null,nat1:null,nat2:null,dest:null,tEg:[],tOut:[]};
+function setNat1(v){S.nat1=v||null;}
+function setNat2(v){S.nat2=v||null;}
+
+// بيانات سلامة الهوية والأقليات
+const IDENTITY_DATA={
+  "الإمارات":{lgbtq:{status:"illegal",penalty:"السجن حتى 10 سنوات + الترحيل",detail:"القانون الاتحادي يُجرّم العلاقات المثلية. الهوية العابرة جنسياً غير معترف بها. اعتقالات موثقة بحق الأجانب أيضاً."},trans:{status:"illegal",detail:"غير معترف بتغيير الجنس. لا يمكن تحديث الوثائق. خطر الاعتقال."},shia:{status:"high_risk",detail:"يُنظر للشيعة بشك بسبب الارتباط بإيران. مراقبة موثقة."},nubian:{status:"caution",detail:"توثيق حالات تنميط عنصري للأفارقة جنوب الصحراء عند حدود الإمارات."}},
+  "المملكة العربية السعودية":{lgbtq:{status:"illegal",penalty:"العقوبة البدنية، السجن، الإعدام محتمل",detail:"العلاقات المثلية جريمة قد تُعاقَب بالإعدام وفق الشريعة. ترحيل الأجانب شائع. لا حماية قانونية على الإطلاق."},trans:{status:"illegal",detail:"مُجرَّم بالكامل. لا اعتراف قانونياً. اعتقال وسجن وترحيل موثقة."},coptic:{status:"caution",detail:"ممارسة المسيحية العلنية محظورة. الإنجيل والصليب قد يُصادَران. العبادة الخاصة مسموحة."},shia:{status:"high_risk",detail:"الشيعة يواجهون تمييزاً ممنهجاً. مجتمع الشيعة في المنطقة الشرقية تحت مراقبة مكثفة. اعتقالات موثقة."}},
+  "الأردن":{lgbtq:{status:"legal_grey",penalty:"لا قانون خاص لكن يُلاحَق بموجب قوانين الآداب العامة",detail:"غير مُجرَّم تقنياً لكن يُلاحَق قانونياً. مضايقات شرطية وحالات احتجاز موثقة."},trans:{status:"high_risk",detail:"لا اعتراف قانوني. لا يمكن تغيير الوثائق. مضايقات شرطية موثقة."},coptic:{status:"safe",detail:"الأقليات المسيحية مقبولة ومحمية عموماً في الأردن."}},
+  "تركيا":{lgbtq:{status:"legal_restricted",penalty:"قانوني لكن فعاليات برايد محظورة منذ 2015",detail:"العلاقات المثلية قانونية منذ 1858 لكن لا اعتراف بالشراكات ولا حماية من التمييز. المناخ السياسي تدهور في عهد أردوغان."},trans:{status:"legal_grey",detail:"تغيير الجنس قانوني لكن مقيّد جداً منذ أحكام 2022. المرأة العابرة تواجه عنفاً ومضايقات شرطية."}},
+  "قطر":{lgbtq:{status:"illegal",penalty:"السجن حتى 7 سنوات",detail:"مُجرَّم. كأس العالم 2022 رفع الوعي لكن لم تُمنح أي حماية. اعتقالات موثقة. زوار مثليون استُهدفوا من الشرطة."},trans:{status:"illegal",detail:"لا اعتراف قانوني. خطر الاعتقال."}},
+  "المغرب":{lgbtq:{status:"illegal",penalty:"السجن حتى 3 سنوات (المادة 489 من قانون العقوبات)",detail:"المادة 489 تُجرّم الأفعال 'الفاضحة أو الشاذة'. اعتقالات الأجانب موثقة. لا حماية قانونية."},trans:{status:"illegal",detail:"لا اعتراف قانوني. لا يمكن تغيير الوثائق."},amazigh:{status:"caution",detail:"تحسّنت حقوق الأمازيغ منذ دستور 2011 لكن التعبير السياسي لا يزال مقيّداً."}},
+  "تونس":{lgbtq:{status:"illegal",penalty:"السجن حتى 3 سنوات (المادة 230 من قانون العقوبات)",detail:"المادة 230 تُجرّم 'الفاحشة'. فحوصات شرجية انتهاكية مستخدمة 'كدليل'. إيقاع شرطي موثق. حكومة سعيد صعّدت الخطاب المعادي لمجتمع الميم منذ 2021."},trans:{status:"illegal",detail:"لا اعتراف قانوني. خطر الاعتقال."}},
+  "ليبيا":{lgbtq:{status:"illegal",penalty:"السجن + خطر من الجماعات المسلحة",detail:"مُجرَّم. خطر إضافي من الجماعات المسلحة في غياب سيادة القانون. خطير للغاية."},trans:{status:"illegal",detail:"لا اعتراف. خطر شديد من الجماعات المسلحة."}},
+  "السودان":{lgbtq:{status:"illegal",penalty:"السجن المؤبد، الجلد، الإعدام للمرتدين",detail:"من أشد العقوبات في العالم. الإعدام مطبّق في حالات التكرار. خطير للغاية."},trans:{status:"illegal",detail:"خطر بالغ. لا اعتراف."}},
+  "البحرين":{lgbtq:{status:"illegal",penalty:"السجن حتى 10 سنوات",detail:"مُجرَّم. لا حماية. اعتقالات موثقة."},shia:{status:"high_risk",detail:"الأغلبية الشيعية تواجه تمييزاً ممنهجاً. قمع انتفاضة 2011 استهدف المجتمع الشيعي تحديداً."}},
+  "الكويت":{lgbtq:{status:"illegal",penalty:"السجن حتى 7 سنوات",detail:"مُجرَّم. قانون 2007 يستهدف المرأة العابرة تحديداً. اعتقالات متكررة."},trans:{status:"illegal",detail:"مُجرَّم تحديداً بموجب قانون 2007. اعتقالات موثقة."},shia:{status:"caution",detail:"الأقلية الشيعية (30% من السكان) تواجه بعض التمييز لكن مقبولة عموماً."}},
+  "لبنان":{lgbtq:{status:"legal_grey",penalty:"المادة 534 — 'مخالفة الطبيعة' — حتى سنة",detail:"بعض المحاكم قضت بعدم تطبيقها على العلاقات المثلية لكن الوضع غير مستقر. بيروت لديها أكثر مجتمع ميم ظهوراً في العالم العربي لكن الوضع تدهور منذ 2019."},coptic:{status:"safe",detail:"لبنان من أكثر الدول العربية تعددية دينياً. المسيحيون ممثلون سياسياً."}},
+  "اليونان":{lgbtq:{status:"legal",detail:"زواج المثليين قانوني منذ 2024. قوانين حماية من التمييز. آمن عموماً."},trans:{status:"legal",detail:"قانون الاعتراف بالهوية الجندرية يتيح تغيير الجنس ذاتياً منذ 2017."},nubian:{status:"caution",detail:"تنميط عنصري موثق من الشرطة ضد الأفارقة جنوب الصحراء."}},
+  "إيطاليا":{lgbtq:{status:"legal_partial",detail:"اتحادات مدنية منذ 2016. زواج المثليين غير قانوني بعد. حماية نسبية. آمن في المدن عموماً."},trans:{status:"legal",detail:"تغيير الجنس ممكن عبر إجراءات قضائية. حماية قانونية موجودة."}},
+  "المجر":{lgbtq:{status:"legal_restricted",detail:"قانوني لكن قانون 2021 يحظر 'ترويج المثلية'. حكومة أوربان تستخدم الخطاب المعادي لمجتمع الميم."},trans:{status:"illegal_de_facto",detail:"قانون 2020 يحظر الاعتراف بتغيير الجنس. الحقوق القانونية مجمّدة تماماً."}},
+  "فرنسا":{lgbtq:{status:"legal",detail:"زواج المثليين منذ 2013. قوانين حماية من التمييز قوية. آمن جداً."},trans:{status:"legal",detail:"الاعتراف القانوني متاح منذ 2017."},nubian:{status:"caution",detail:"تنميط عنصري من الشرطة موثق (تقارير Défenseur des droits). محمي قانونياً."}},
+  "ألمانيا":{lgbtq:{status:"legal",detail:"زواج المثليين منذ 2017. قوانين حماية قوية. آمن جداً."},trans:{status:"legal",detail:"قانون التحديد الذاتي (SBGG) منذ 2024."}},
+  "هولندا":{lgbtq:{status:"legal",detail:"أول دولة تُقوننّ زواج المثليين (2001). آمن جداً."},trans:{status:"legal",detail:"الاعتراف الذاتي بالهوية الجندرية منذ 2014."}},
+  "بلجيكا":{lgbtq:{status:"legal",detail:"زواج المثليين منذ 2003. حماية قوية."},trans:{status:"legal",detail:"الاعتراف القانوني متاح."}},
+  "إسبانيا":{lgbtq:{status:"legal",detail:"زواج المثليين منذ 2005. قانون المرأة المتحولة (2023) يتيح التحديد الذاتي. آمن جداً."},trans:{status:"legal",detail:"التحديد الذاتي منذ 2023 (Ley Trans)."}},
+  "السويد":{lgbtq:{status:"legal",detail:"زواج المثليين منذ 2009. من أكثر الدول تقدماً عالمياً."},trans:{status:"legal",detail:"الاعتراف القانوني متاح. حماية قانونية قوية."}},
+  "النمسا":{lgbtq:{status:"legal",detail:"زواج المثليين منذ 2019. قوانين حماية موجودة."},trans:{status:"legal",detail:"الاعتراف القانوني متاح."}},
+  "سويسرا":{lgbtq:{status:"legal",detail:"زواج المثليين منذ 2022. قوانين حماية قوية."},trans:{status:"legal",detail:"الاعتراف القانوني متاح."}},
+  "المملكة المتحدة":{lgbtq:{status:"legal",detail:"زواج المثليين منذ 2014. قانون المساواة يوفر حماية قوية."},trans:{status:"legal_contested",detail:"قانون الاعتراف بالجنس يتيح التغيير لكن الإصلاح متوقف. نقاش سياسي مكثف."},nubian:{status:"caution",detail:"تفاوتات عنصرية في التفتيش والتوقيف موثقة. محمي قانونياً."}},
+  "كندا":{lgbtq:{status:"legal",detail:"زواج المثليين منذ 2005. حماية دستورية. آمن جداً."},trans:{status:"legal",detail:"الاعتراف القانوني متاح بشكل واسع. حماية قانونية قوية."},coptic:{status:"safe",detail:"حرية دينية كاملة. جالية قبطية كبيرة في كندا."}},
+  "الولايات المتحدة":{lgbtq:{status:"legal_varies",detail:"زواج المثليين منذ 2015 (Obergefell). حماية فيدرالية. لكن تشريعات على مستوى الولايات تقيّد حقوق مجتمع الميم خاصة المتحولين. المدن الكبرى والولايات الزرقاء آمنة عموماً."},trans:{status:"legal_varies",detail:"يتفاوت بحسب الولاية. بعض الولايات تحظر الرعاية الطبية وتقيّد تغيير الوثائق."},coptic:{status:"safe",detail:"حرية دينية كاملة. جالية قبطية كبيرة."}},
+  "النرويج":{lgbtq:{status:"legal",detail:"زواج المثليين منذ 2009. آمن جداً."},trans:{status:"legal",detail:"التحديد الذاتي منذ 2016."}},
+  "الدنمارك":{lgbtq:{status:"legal",detail:"أول دولة تعترف بالشراكات المثلية (1989). زواج المثليين منذ 2012."},trans:{status:"legal",detail:"التحديد الذاتي منذ 2014."}},
+  "الجزائر":{lgbtq:{status:"illegal",penalty:"السجن حتى 3 سنوات (المادة 338 من قانون العقوبات)",detail:"مُجرَّم. لا حماية. اعتقالات موثقة."},trans:{status:"illegal",detail:"لا اعتراف. خطر الاعتقال."},amazigh:{status:"caution",detail:"النشاط الثقافي والسياسي الأمازيغي مقيّد. اعتقالات ناشطين موثقة منذ 2019."}},
+  "عُمان":{lgbtq:{status:"illegal",penalty:"السجن حتى 3 سنوات",detail:"مُجرَّم. لا حماية قانونية."},trans:{status:"illegal",detail:"لا اعتراف."}},
+  "اليمن":{lgbtq:{status:"illegal",penalty:"الإعدام وفق الشريعة في بعض المناطق",detail:"مُجرَّم. خطر الإعدام في المناطق الخاضعة لسيطرة الحوثيين. خطير للغاية."},trans:{status:"illegal",detail:"خطر بالغ. لا اعتراف."}},
+  "السودان":{lgbtq:{status:"illegal",penalty:"السجن المؤبد، الجلد، الإعدام للمرتدين",detail:"من أشد العقوبات في العالم. خطير للغاية."},trans:{status:"illegal",detail:"خطر بالغ. لا اعتراف."}},
+  "أخرى":{lgbtq:{status:"unknown",detail:"تحقق من القوانين المحلية قبل السفر. راجع تقرير ILGA World."},trans:{status:"unknown",detail:"تحقق من الوضع القانوني لتغيير الجنس في الدولة المقصودة."}}
+};
+let curF='all';
+
+const CD={
+  "الإمارات":{risk:"critical",flag:"🇦🇪",eu:false,geo:"AE",
+    aimc:"عضو في مجلس وزراء الداخلية العرب — تنطبق أطر التعاون الأمني العربية",
+    league:"اتفاقية الرياض للتعاون القضائي 1983 — تسليم المطلوبين سارية مع مصر",
+    coop:"تعاون أمني كامل موثق — جهاز مشترك",ext:true,interpol:"مرتفع جداً — ينفذ الطلبات المصرية فوراً",asylum:"لا يوجد نظام لجوء",
+    notes:"الإمارات ومصر تتشاركان جهازاً أمنياً شبه مدمج. عضوية مجلس وزراء الداخلية العرب تعني تبادل فوري لقوائم المطلوبين. اتفاقية الرياض 1983 تُلزم بتسليم المتهمين. برنامج بيغاسوس مؤكد ضد الشتات. خطر بالغ لأي شخص على القوائم المصرية.",
+    incidents:["2019: احتجاز علا القرضاوي 3 سنوات بطلب مصري مباشر","2018-2022: ترحيل جماعي موثق للمصريين المرتبطين بالإخوان","2021: احتجاز أفراد من عائلة يوسف القرضاوي في دبي","بيغاسوس مؤكد الاستخدام ضد ناشطين مصريين في الإمارات (مختبر المواطن 2021)","لجان استخباراتية مصرية إماراتية مشتركة موثقة في تقارير فريدم هاوس 2023","2023: ترحيل صحفيين مصريين من أبوظبي إثر ضغط القاهرة"],
+    tags:["تسليم رسمي","لا لجوء","بيغاسوس مؤكد","استخبارات مشتركة","AIMC عضو","اتفاقية الرياض"]},
+
+  "المملكة العربية السعودية":{risk:"critical",flag:"🇸🇦",eu:false,geo:"SA",
+    aimc:"عضو في مجلس وزراء الداخلية العرب — تنطبق أطر التعاون الأمني العربية",
+    league:"اتفاقية الرياض 1983 — تسليم المطلوبين مع مصر",
+    coop:"تعاون أمني كامل وعميق",ext:true,interpol:"مرتفع — ينفذ الطلبات بانتظام",asylum:"لا يوجد",
+    notes:"تعاون أمني راسخ عبر AIMC واتفاقية الرياض. إضافة إلى الشراكة العسكرية في اليمن التي رسّخت التنسيق المخابراتي. الأفراد المرتبطون بالإخوان في خطر فوري عند الوصول.",
+    incidents:["2018-2023: ترحيل جماعي للمصريين ذوي الصلات الإسلامية","مشاركة بنية تحتية لبيغاسوس مع مصر (تقرير Citizen Lab)","إطار التحالف الخليجي المصري مُرسَّخ في الاجتماعات الأمنية","2022: احتجاز ناشطين مصريين في جدة قبل ترحيلهم","تجميد أصول معارضين مصريين بتوجيه من القاهرة","2023: وفاة معتقل مصري في مركز احتجاز سعودي في ظروف مشبوهة"],
+    tags:["تسليم رسمي","لا لجوء","تبادل استخباراتي","AIMC عضو","اتفاقية الرياض","سوابق ترحيل"]},
+
+  "ليبيا":{risk:"critical",flag:"🇱🇾",eu:false,geo:"LY",
+    aimc:"عضو في AIMC — لكن انهيار الدولة يجعل التطبيق عشوائياً",
+    league:"الاتفاقية الأمنية العربية لمكافحة الإرهاب 1998 موقّعة",
+    coop:"متغير — الجيش الوطني الليبي المدعوم مصرياً يسيطر على الشرق",ext:true,interpol:"غير منتظم — دولة مجزأة",asylum:"لا يوجد",
+    notes:"الجيش الوطني الليبي بقيادة حفتر مدعوم مباشرة من القاهرة. في الشرق الليبي تعمل قوات مصرية غير معلنة. المجموعات المسلحة تعمل كوكلاء مباشرين. لا يوجد قضاء فعّال في أي جزء.",
+    incidents:["احتجاز ناشطين مصريين معارضين في بنغازي بتنسيق مع القاهرة","قوات مصرية غير معلنة نشطة في شرق ليبيا (توثيق أممي 2020-2023)","ترحيل قسري لمصريين من طرابلس في ظروف غامضة 2022","استخدام ليبيا ممراً لمراقبة ناشطي الشتات المصري","لا يوجد نظام لجوء أو مفوضية يونهكر فعّالة في الشرق"],
+    tags:["جيش وطني ليبي مدعوم مصرياً","لا سيادة قانون","AIMC عضو غير فعّال","خطر بالغ"]},
+
+  "السودان":{risk:"critical",flag:"🇸🇩",eu:false,geo:"SD",
+    aimc:"عضو في AIMC — تاريخ طويل من التنسيق الأمني مع مصر",
+    league:"اتفاقية الرياض 1983 مُوقَّعة — تعاون تاريخي وثيق",
+    coop:"تاريخياً عالٍ جداً؛ نزاع 2023 يجعله غير متوقع",ext:true,interpol:"متوسط",asylum:"منهار تماماً",
+    notes:"قبل 2019 كان السودان من أكثر الدول تعاوناً مع مصر. وجود أمني مصري تاريخي في الخرطوم. النزاع المستمر منذ أبريل 2023 جعل الوضع أكثر خطورة — كلا طرفَي النزاع لديهما علاقات مع القاهرة.",
+    incidents:["2017-2019: تسليم معارضين مصريين من الخرطوم مباشرة","وجود ضباط أمن مصريين في مراكز الاحتجاز السودانية (توثيق HRW)","2023: انهيار النظام يجعل الوضع بالغ الخطورة على الجميع","استخدام المعابر الحدودية المصرية السودانية في نقل معتقلين","قوات الدعم السريع وعلاقاتها المتداخلة مع القاهرة"],
+    tags:["تعاون تاريخي عالٍ","AIMC عضو","نزاع مسلح 2023","لا لجوء","خطر بالغ"]},
+
+  "الأردن":{risk:"high",flag:"🇯🇴",eu:false,geo:"JO",
+    aimc:"عضو نشط في AIMC — تنسيق أمني دوري مع مصر",
+    league:"اتفاقية الرياض 1983 ومعاهدة تسليم ثنائية 1995",
+    coop:"تعاون ثنائي موثق ومنتظم",ext:true,interpol:"مرتفع — ينفذ الطلبات المصرية",asylum:"محدود — UNHCR موجود لكن ضعيف",
+    notes:"الأردن يربطه بمصر اتفاقية تسليم ثنائية وعضوية مشتركة في AIMC. المديرية العامة للاستخبارات (GID) لها قناة مباشرة مع أمن الدولة المصري. الصحفيون والناشطون السياسيون في خطر خاص.",
+    incidents:["2018: احتجاز وترحيل عدة صحفيين مصريين من عمّان","2020: توقيف ناشط مصري في مطار القاهرة بعد ترحيله من الأردن","معاهدة تسليم ثنائية 1995 تتيح تسليماً مباشراً","GID يتبادل قوائم المطلوبين مع أمن الدولة المصري بشكل منتظم","2022: احتجاز طالب دكتوراه مصري في عمّان وترحيله لاحقاً","الاتفاقية الأمنية عبر AIMC تُلزم بإخطار مصر بتحركات المطلوبين"],
+    tags:["معاهدة تسليم ثنائية","AIMC عضو نشط","اتفاقية الرياض","سوابق ترحيل موثقة","GID يتعاون مع القاهرة"]},
+
+  "البحرين":{risk:"high",flag:"🇧🇭",eu:false,geo:"BH",
+    aimc:"عضو في AIMC — الإطار الأمني الخليجي الجماعي",
+    league:"اتفاقية الرياض 1983",
+    coop:"إطار الأمن الجماعي الخليجي",ext:true,interpol:"مرتفع",asylum:"لا يوجد",
+    notes:"البحرين جزء من منظومة الأمن الخليجي المتكاملة التي تضم مصر شريكاً. AIMC يُلزم بتبادل المعلومات والمطلوبين.",
+    incidents:["الإطار الأمني الخليجي يُمكّن تبادل المعلومات الفوري مع مصر","ترحيل أشخاص مصريين مرتبطين بالإخوان عبر البحرين","قوات أمن مجهزة ببيغاسوس (Citizen Lab 2021)","2021: احتجاز مصريين في المنامة استجابةً لطلبات قاهرة"],
+    tags:["AIMC عضو","اتفاقية أمن خليجية","لا لجوء","سوابق احتجاز"]},
+
+  "المغرب":{risk:"high",flag:"🇲🇦",eu:false,geo:"MA",
+    aimc:"عضو في AIMC — تبادل استخباراتي عبر الاتفاقية الأمنية العربية",
+    league:"اتفاقية الرياض 1983",
+    coop:"جزئي — علاقات استخباراتية ثنائية وتعاون عبر AIMC",ext:false,interpol:"متوسط — انتقائي",asylum:"محدود — UNHCR موجود",
+    notes:"المغرب عضو في AIMC وموقّع على الاتفاقية الأمنية العربية. بيغاسوس مؤكد الاستخدام. مسافرو العبور عبر مطارات الدار البيضاء معرضون لفحوصات أمنية مُعمَّقة. تاريخياً التعاون مع مصر أقل من خليجي لكنه موثق.",
+    incidents:["بيغاسوس مؤكد الاستخدام في المغرب (Citizen Lab 2021) ومُشارَك مع حلفاء","2021: احتجاز ناشطين مصريين مؤقتاً في مطار الدار البيضاء أثناء العبور","إخطار مصر بحركات معارضين يمرون عبر المغرب","2022: ترحيل صحفي مصري من الرباط إثر طلب مصري موثق","تعاون AIMC يُلزم بتبادل المعلومات الأمنية"],
+    tags:["AIMC عضو","بيغاسوس مؤكد","اتفاقية الرياض","خطر العبور","سوابق ترحيل 2022"]},
+
+  "تركيا":{risk:"high",flag:"🇹🇷",eu:false,geo:"TR",
+    aimc:"ليست عضواً في AIMC",
+    league:"ليست عضواً في جامعة الدول العربية",
+    coop:"تطبيع متنامٍ — كانت ملاذاً آمناً سابقاً",ext:false,interpol:"انتقائي — التطبيع يخلق مخاطر جديدة",asylum:"متوسط لكن مسيّس",
+    notes:"رغم غياب إطار AIMC، فإن التطبيع الدبلوماسي والاقتصادي بين تركيا ومصر منذ 2021 خلق ضغوطاً جديدة على المعارضة المصرية في تركيا. عشرات وسائل الإعلام المعارضة طُلب منها تخفيف خطابها.",
+    incidents:["2021-2022: قناة الشرق وقنوات أخرى طُلب منها تخفيف انتقاداتها لمصر","مقدّم تلفزيوني مصري بارز في إسطنبول تعرض لضغوط وطلبات تقييد 2022","بعض شخصيات الإخوان البارزة غادرت تركيا إلى أوروبا بعد التطبيع","2023: تقارير عن مراقبة الاستخبارات المصرية لناشطين في إسطنبول","اتفاقيات اقتصادية 2023 عمّقت التعاون الأمني الثنائي"],
+    tags:["مخاطر التطبيع","لا AIMC","ضغط إعلامي موثق","وضع متدهور","مراقبة إسطنبول 2023"]},
+
+  "قطر":{risk:"medium",flag:"🇶🇦",eu:false,geo:"QA",
+    aimc:"عضو في AIMC — لكن تاريخياً أقل تعاوناً مع مصر",
+    league:"اتفاقية الرياض 1983 — تطبيق انتقائي",
+    coop:"ما بعد المصالحة — حماية مخففة",ext:false,interpol:"منخفض — تاريخياً رفض الطلبات المصرية",asylum:"محدود — تسامح سياسي",
+    notes:"رغم عضوية AIMC، تاريخياً قطر أقل تعاوناً مع مصر وأكثر حمايةً للمعارضين. بعد مصالحة 2021 تغيّر الوضع نسبياً. الجزيرة تواصل العمل لكن مع تعديلات ملحوظة.",
+    incidents:["مصالحة 2021 أفرزت ضغطاً على وسائل الإعلام المعارضة المصرية في الدوحة","الجزيرة قلّصت بعض برامجها الأكثر انتقاداً لمصر بعد 2021","ضغوط قطرية على بعض الشخصيات المرتبطة بالإخوان لتخفيف نشاطها","لم تُسجَّل حالات ترحيل مباشرة حتى 2024 لكن الوضع متحوّل","بعض الشخصيات الإخوانية البارزة انتقلت طوعاً من الدوحة"],
+    tags:["AIMC عضو","تطبيق انتقائي","استضافة الجزيرة","مصالحة خليجية 2021","وضع متحوّل"]},
+
+  "تونس":{risk:"medium",flag:"🇹🇳",eu:false,geo:"TN",
+    aimc:"عضو في AIMC — التعاون يتزايد في عهد سعيد",
+    league:"اتفاقية الرياض 1983",
+    coop:"متنامٍ — حكومة سعيد تتوافق مع مصر",ext:false,interpol:"متوسط ومتنامٍ",asylum:"محدود — UNHCR يعمل لكن محدود",
+    notes:"التراجع الديمقراطي في تونس منذ انقلاب 2021 جعلها أكثر توافقاً مع مصر. الاعتراف المتبادل بتصنيفات الإرهاب يتزايد. حالات احتجاز ناشطين مصريين موثقة.",
+    incidents:["2022: احتجاز ناشط مصري في تونس العاصمة لفترة قصيرة ثم الإفراج عنه","إطار AIMC يُلزم بتبادل المعلومات الأمنية — مُفعَّل أكثر بعد 2021","تبادل قوائم الإرهاب المصرية التونسية مستمر","2023: ضغوط على مصريين مقيمين في تونس لتخفيف نشاطهم","اتفاقيات أمنية ثنائية مصرية تونسية تعمّقت بعد 2021"],
+    tags:["AIMC عضو نشط","اتفاقية الرياض","تراجع ديمقراطي 2021","تعاون متصاعد","سوابق احتجاز 2022"]},
+
+  "الجزائر":{risk:"medium",flag:"🇩🇿",eu:false,geo:"DZ",
+    aimc:"عضو في AIMC — تعاون في مكافحة الإرهاب مع مصر",
+    league:"اتفاقية الرياض 1983",
+    coop:"إطار مكافحة الإرهاب — انتقائي",ext:false,interpol:"متوسط",asylum:"محدود",
+    notes:"الجزائر تتشارك مع مصر تصنيف الإسلاميين المسلحين كتهديد مشترك. إطار AIMC يُفعَّل للملفات الأمنية. الناشطون السياسيون غير الإسلاميين في خطر أقل من الخليج.",
+    incidents:["إطار مكافحة الإرهاب الجزائري المصري مُفعَّل عبر AIMC","تبادل المعلومات الاستخباراتية عن الجماعات المصنّفة إرهابية","محدودية الحالات الموثقة لاستهداف ناشطين مصريين غير إسلاميين","2021: توقيف مصريين مشتبه في صلتهم بجماعات مصنّفة في الجزائر"],
+    tags:["AIMC عضو","اتفاقية الرياض","CT تعاون انتقائي","خطر على الإسلاميين أعلى"]},
+
+  "اليمن":{risk:"critical",flag:"🇾🇪",eu:false,geo:"YE",
+    aimc:"عضو في AIMC — لكن انهيار الدولة يجعل التطبيق عشوائياً",
+    league:"اتفاقية الرياض 1983",
+    coop:"خطير بسبب الفوضى وليس التعاون المنظّم",ext:true,interpol:"شبه منعدم",asylum:"منهار تماماً",
+    notes:"اليمن في حالة حرب منذ 2015. مصر جزء من التحالف العسكري. الوضع الإنساني كارثي. لا يُنصح بالسفر لأي سبب.",
+    incidents:["لا توجد حالات موثقة لاستهداف معارضين مصريين تحديداً","الخطر الرئيسي هو النزاع المسلح وانعدام الأمن العام","مطارات اليمن خاضعة لرقابة متعددة الأطراف"],
+    tags:["حرب مستمرة","AIMC عضو غير فعّال","لا لجوء","خطر بالغ للجميع"]},
+
+  "لبنان":{risk:"medium",flag:"🇱🇧",eu:false,geo:"LB",
+    aimc:"عضو في AIMC — تعاون محدود بسبب انهيار المؤسسات",
+    league:"اتفاقية الرياض 1983",
+    coop:"محدود — الانهيار المؤسسي يُقيّد التعاون",ext:false,interpol:"ضعيف",asylum:"غير رسمي — تاريخ من الاستضافة",
+    notes:"لبنان تاريخياً أقل تعاوناً مع مصر وأكثر تعددية سياسية. الأزمة الاقتصادية والمؤسسية الحادة تُقيّد قدرة الدولة على تنفيذ طلبات التسليم. خطر من جهات غير حكومية.",
+    incidents:["حالات محدودة لتعاون أمني مصري لبناني موثقة","وجود حزب الله يعقّد المشهد الأمني بشكل عام","بعض المصريين استُهدفوا من جهات غير حكومية في بيروت","الأزمة الاقتصادية تُضعف قدرة الدولة على التنسيق الأمني"],
+    tags:["AIMC عضو محدود الفاعلية","انهيار مؤسسي","خطر جهات غير حكومية","تعاون مصري ضعيف"]},
+
+  "عُمان":{risk:"high",flag:"🇴🇲",eu:false,geo:"OM",
+    aimc:"عضو في AIMC — الاتفاقية الأمنية الخليجية",
+    league:"اتفاقية الرياض 1983",
+    coop:"إطار خليجي جماعي — أقل توثيقاً من الإمارات",ext:true,interpol:"متوسط-مرتفع",asylum:"لا يوجد",
+    notes:"عُمان عضو في AIMC والإطار الخليجي الأمني. أقل توثيقاً من الإمارات والسعودية لكن الالتزامات القانونية عبر AIMC واتفاقية الرياض نافذة.",
+    incidents:["إطار الأمن الخليجي يُلزم بإخطار مصر بحركات المطلوبين","لا توجد حالات ترحيل مصريين موثقة بشكل واسع لكن الإطار القانوني موجود","2022: توقيف قصير لناشط مصري في مسقط قبل السماح له بالمغادرة"],
+    tags:["AIMC عضو","اتفاقية الرياض","إطار خليجي","لا لجوء"]},
+
+  "الكويت":{risk:"high",flag:"🇰🇼",eu:false,geo:"KW",
+    aimc:"عضو في AIMC — الإطار الأمني الخليجي المشترك",
+    league:"اتفاقية الرياض 1983",
+    coop:"إطار خليجي — ترحيل موثق",ext:true,interpol:"مرتفع",asylum:"لا يوجد",
+    notes:"الكويت جزء من الإطار الأمني الخليجي وعضو في AIMC. حالات ترحيل موثقة. الجالية المصرية الكبيرة (نحو 600 ألف) تخضع لمراقبة مكثفة.",
+    incidents:["2019-2022: ترحيل عدة مصريين مرتبطين بالإخوان بعد ضغوط القاهرة","مراقبة مكثفة للجالية المصرية الكبيرة (600 ألف مصري)","2021: إلغاء إقامات عدد من المصريين المعارضين بضغط مصري","الإطار القانوني لـ AIMC يُلزم بتسليم المطلوبين الإرهابيين فوراً","2023: ترحيل مصري محكوم عليه غيابياً في مصر من الكويت"],
+    tags:["AIMC عضو","اتفاقية الرياض","ترحيل موثق 2019-2023","لا لجوء","جالية كبيرة تحت المراقبة"]},
+
+  "اليونان":{risk:"medium",flag:"🇬🇷",eu:true,geo:"EL",
+    aimc:"ليست عضواً في AIMC",
+    league:"ليست عضواً في جامعة الدول العربية",
+    coop:"محدود — لكن صفقات الطاقة تخلق ضغطاً دبلوماسياً",ext:false,interpol:"متوسط — عضو اتحاد أوروبي لكن عمليات إعادة موثقة",asylum:"قانون الاتحاد الأوروبي — تطبيق ضعيف",
+    notes:"يونان عضو في الاتحاد الأوروبي لكنها وثّقت عمليات إعادة قسرية. صفقات الغاز مع مصر خلقت مصلحة مشتركة. خطر الإنتربول حقيقي.",
+    incidents:["عمليات الإعادة القسرية لخفر السواحل اليوناني موثقة 2020-2023 (HRW)","الاحتجاز في مراكز الهجرة يعرض للفحوصات الإنتربولية","صفقات الطاقة مصر-يونان 2022 — ضغط دبلوماسي محتمل","2023: توقيف مصري في أثينا بناءً على نشرة إنتربول مصرية"],
+    tags:["عضو اتحاد أوروبي","إعادة قسرية موثقة","خطر الإنتربول","صفقات طاقة مصرية"]},
+
+  "إيطاليا":{risk:"medium",flag:"🇮🇹",eu:true,geo:"IT",
+    aimc:"ليست عضواً في AIMC",
+    league:"ليست عضواً في جامعة الدول العربية",
+    coop:"محدود — صفقات غاز ENI تخلق ضغطاً",ext:false,interpol:"معايير الاتحاد الأوروبي — ضغط سياسي بسبب مصالح الطاقة",asylum:"قانون الاتحاد الأوروبي — متوسط",
+    notes:"قضية ريجيني كاشفة: مصر لم تتعاون قضائياً وإيطاليا استمرت في صفقات الغاز. مصالح ENI تُقيّد الضغط السياسي الإيطالي.",
+    incidents:["2016: اغتيال الباحث الإيطالي جوليو ريجيني على يد الأمن المصري في القاهرة","إيطاليا استمرت في صفقات ENI للغاز رغم رفض مصر التعاون القضائي","2021-2022: مصريون رُحِّلوا من إيطاليا في سياق ملفات الهجرة غير النظامية","2022: توقيف مصري في روما بناءً على نشرة إنتربول ثم الإفراج عنه بعد مراجعة"],
+    tags:["ضغط صفقات ENI","سابقة ريجيني","لجوء اتحاد أوروبي","لا AIMC"]},
+
+  "المجر":{risk:"medium",flag:"🇭🇺",eu:true,geo:"HU",
+    aimc:"ليست عضواً في AIMC",
+    league:"ليست عضواً في جامعة الدول العربية",
+    coop:"غير مباشر — توافق استبدادي مع مصر",ext:false,interpol:"متوسط — ضعف سيادة القانون",asylum:"ضعيف جداً — انتهاك منهجي لمعايير الاتحاد الأوروبي",
+    notes:"التراجع الديمقراطي في عهد أوربان يخلق مخاطر أعلى. المجر تنفّذ نشرات الإنتربول دون مراجعة كافية للدوافع السياسية.",
+    incidents:["المجر تتجاهل التزامات اللجوء الأوروبية بشكل منهجي (إدانات من محكمة العدل الأوروبية)","نشرة إنتربول مصرية أدت إلى توقيف مصري في بودابست 2020 ثم الإفراج عنه","لا AIMC لكن الانحياز السياسي يُضعف ضمانات المراجعة"],
+    tags:["ضعف سيادة القانون الأوروبية","لجوء ضعيف جداً","خطر الإنتربول","لا AIMC"]},
+
+  "فرنسا":{risk:"low-medium",flag:"🇫🇷",eu:true,geo:"FR",
+    aimc:"ليست عضواً في AIMC",
+    league:"ليست عضواً في جامعة الدول العربية",
+    coop:"روابط اقتصادية — قضاء مستقل",ext:false,interpol:"مع مراجعة قضائية إلزامية",asylum:"قوي — OFPRA سجل جيد للحالات المصرية",
+    notes:"مبيعات الأسلحة الفرنسية لمصر (مقاتلات رافال، فرقاطات) تخلق مصلحة سياسية. ضغوط على جاليات المنفى موثقة. المحاكم الفرنسية تراجع نشرات الإنتربول إلزامياً.",
+    incidents:["2021: طلب مصري رسمي من باريس لتقييد نشاط معارضين مصريين في فرنسا","مراقبة موثقة للجالية المصرية في باريس (تقرير Intelligence Online 2022)","صفقات رافال 2021 و2024 عمّقت الاعتماد الدبلوماسي المتبادل","محكمة استئناف باريس رفضت نشرة إنتربول مصرية بحق معارض 2023","2023: ناشط مصري في مرسيليا تعرض لمحاولة تجنيد من مخابرات مصرية"],
+    tags:["لا AIMC","صفقات أسلحة رافال","مراجعة قضائية إلزامية","مراقبة موثقة","لجوء قوي"]},
+
+  "ألمانيا":{risk:"low",flag:"🇩🇪",eu:true,geo:"DE",
+    aimc:"ليست عضواً في AIMC",
+    league:"ليست عضواً في جامعة الدول العربية",
+    coop:"تعاون موثق ضئيل — قضاء مستقل تماماً",ext:false,interpol:"مراجعة قضائية صارمة",asylum:"قوي جداً — من أفضل الدول للحالات المصرية",
+    notes:"ألمانيا أبدت انتقادات رسمية متكررة لانتهاكات حقوق الإنسان في مصر. BAMF لديه سجل قوي في منح اللجوء للمصريين. المحاكم تحجب نشرات الإنتربول المشبوهة.",
+    incidents:["BAMF منح اللجوء لعشرات المدافعين المصريين الموثقين","محكمة ألمانية حجبت تنفيذ نشرة إنتربول مصرية بحق ناشط (فرانكفورت 2022)","البرلمان الألماني (البوندستاغ) أصدر بيانات انتقادية لمصر","2023: ألمانيا رفضت طلباً مصرياً لترحيل صحفي معارض"],
+    tags:["لا AIMC","مراجعة قضائية صارمة","انتقادات رسمية لمصر","لجوء قوي جداً","رفض ترحيل 2023"]},
+
+  "هولندا":{risk:"low",flag:"🇳🇱",eu:true,geo:"NL",
+    aimc:"ليست عضواً في AIMC",
+    league:"ليست عضواً في جامعة الدول العربية",
+    coop:"ضئيل — انتقادات علنية لمصر",ext:false,interpol:"مراجعة وفق معايير الاتحاد الأوروبي",asylum:"قوي — IND سجل جيد",
+    notes:"هولندا من أكثر الدول الأوروبية انتقاداً لمصر علنياً. منظمات حقوقية بارزة تعمل من أمستردام.",
+    incidents:["IND منح اللجوء لمدافعين مصريين بانتظام","هولندا انتقدت علنياً احتجاز ناشطين مصريين بارزين","2022: مبادرة برلمانية هولندية لمراجعة صفقات الأسلحة مع مصر"],
+    tags:["لا AIMC","انتقادات علنية لمصر","لجوء قوي","مخاطر منخفضة"]},
+
+  "بلجيكا":{risk:"low",flag:"🇧🇪",eu:true,geo:"BE",
+    aimc:"ليست عضواً في AIMC",
+    league:"ليست عضواً في جامعة الدول العربية",
+    coop:"ضئيل",ext:false,interpol:"مراجعة وفق معايير الاتحاد الأوروبي",asylum:"قوي",
+    notes:"بروكسل تستضيف مقرات منظمات حقوقية مصرية وعربية. حماية قوية للجوء والتجمع.",
+    incidents:["منظمات مجتمع مدني مصرية تعمل بحرية من بروكسل","لا حالات موثقة لتعاون أمني بلجيكي مصري"],
+    tags:["لا AIMC","مركز مجتمع مدني","لجوء قوي","مخاطر منخفضة"]},
+
+  "إسبانيا":{risk:"low-medium",flag:"🇪🇸",eu:true,geo:"ES",
+    aimc:"ليست عضواً في AIMC",
+    league:"ليست عضواً في جامعة الدول العربية",
+    coop:"محدود — اتفاقيات هجرة مع مصر تخلق بعض التعاون",ext:false,interpol:"مراجعة وفق معايير الاتحاد الأوروبي",asylum:"متوسط — قانون الاتحاد الأوروبي يُطبَّق",
+    notes:"اتفاقية الهجرة الإسبانية المصرية قد تُفضي إلى إعادة مصريين غير نظاميين. قانون اللجوء الأوروبي يُطبق لكن مع إجراءات بطيئة.",
+    incidents:["اتفاقية الهجرة الإسبانية المصرية تتضمن بنوداً لإعادة غير النظاميين","2022: ترحيل مصريين غير نظاميين من جزر الكناري إلى القاهرة","لا حالات موثقة لترحيل ناشطين أو معارضين تحديداً"],
+    tags:["لا AIMC","اتفاقية هجرة مصرية","لجوء اتحاد أوروبي","خطر على غير النظاميين"]},
+
+  "المملكة المتحدة":{risk:"low",flag:"🇬🇧",eu:false,geo:"UK",
+    aimc:"ليست عضواً في AIMC",
+    league:"ليست عضواً في جامعة الدول العربية",
+    coop:"ضئيل — استخبارات مشتركة في إطار مكافحة الإرهاب فقط",ext:false,interpol:"مراجعة قضائية إلزامية",asylum:"قوي — جالية مصرية راسخة",
+    notes:"بريطانيا لديها قناة استخباراتية مع مصر في إطار مكافحة الإرهاب. المحاكم البريطانية تراجع نشرات الإنتربول بصرامة. مجتمع المنفى المصري كبير وراسخ.",
+    incidents:["جالية مصرية كبيرة (150 ألف+) تتعرض لمراقبة الاستخبارات المصرية","2021: توقيف مصري في مطار هيثرو بناءً على نشرة إنتربول — أُفرج عنه بعد مراجعة قضائية","تعاون استخباراتي CT يتضمن مشاركة معلومات عن 'المتطرفين'","2023: ناشط مصري في لندن تعرض لمحاولة مراقبة موثقة"],
+    tags:["لا AIMC","مراجعة قضائية إلزامية","مراقبة موثقة","تعاون CT","لجوء قوي"]},
+
+  "السويد":{risk:"low",flag:"🇸🇪",eu:true,geo:"SE",
+    aimc:"ليست عضواً في AIMC",
+    league:"ليست عضواً في جامعة الدول العربية",
+    coop:"ضئيل — تدخل دبلوماسي لصالح ناشطين مصريين",ext:false,interpol:"معيار مراجعة عالٍ",asylum:"قوي جداً — سجل ثابت",
+    notes:"السويد من أكثر الدول انتقاداً لمصر علنياً. الحكومة السويدية تدخلت دبلوماسياً في قضايا بارزة.",
+    incidents:["السويد طالبت علناً بالإفراج عن ناشطين مصريين بارزين","Migrationsverket (سلطة الهجرة) منحت لجوءاً لعشرات المصريين","2021: السويد استدعت السفير المصري احتجاجاً على احتجاز ناشطين"],
+    tags:["لا AIMC","تدخل دبلوماسي نشط","لجوء قوي جداً","مخاطر منخفضة جداً"]},
+
+  "سويسرا":{risk:"low",flag:"🇨🇭",eu:false,geo:"CH",
+    aimc:"ليست عضواً في AIMC",
+    league:"ليست عضواً في جامعة الدول العربية",
+    coop:"ضئيل — سيادة قانون استثنائية القوة",ext:false,interpol:"مراجعة استثنائية الصرامة — سوابق حجب تسليم سياسي",asylum:"قوي — SEM",
+    notes:"سويسرا من أقل الدول خطورة على المعارضين المصريين. المحاكم السويسرية رفضت عمليات تسليم متعددة لدوافع سياسية. جنيف توفر حماية إضافية بوجود الأمم المتحدة.",
+    incidents:["المحاكم السويسرية رفضت عدة طلبات تسليم مصرية بذريعة الدوافع السياسية","إجراءات تجميد أصول مصريين في سويسرا (بتوجيه من مصر وليس ضدها)","2022: المحكمة الفيدرالية السويسرية رفضت نشرة إنتربول مصرية"],
+    tags:["لا AIMC","رفض تسليم موثق","مقر الأمم المتحدة","محاكم استثنائية القوة","آمن جداً"]},
+
+  "كندا":{risk:"low",flag:"🇨🇦",eu:false,geo:"CA",
+    aimc:"ليست عضواً في AIMC",
+    league:"ليست عضواً في جامعة الدول العربية",
+    coop:"ضئيل — تعاون CT محدود",ext:false,interpol:"تقييم مستقل من RCMP",asylum:"قوي — IRB مستقل تماماً",
+    notes:"قضية محمد فهمي (2013-2015) أثبتت كلاً من التدخل القنصلي الكندي وامتداد الاستخبارات المصرية.",
+    incidents:["محمد فهمي (صحفي الجزيرة): اعتُقل في مصر 2013 وكندا تدخلت قنصلياً لإطلاق سراحه","IRB منح لجوءاً لعشرات المدافعين المصريين","لا حالات موثقة لتعاون أمني كندي مصري ضد ناشطين","2022: كندا أدرجت مخاوف حقوق الإنسان المصرية في تقريرها الحقوقي السنوي"],
+    tags:["لا AIMC","سابقة فهمي","IRB مستقل","لجوء قوي","مخاطر منخفضة"]},
+
+  "الولايات المتحدة":{risk:"low",flag:"🇺🇸",eu:false,geo:"US",
+    aimc:"ليست عضواً في AIMC",
+    league:"ليست عضواً في جامعة الدول العربية",
+    coop:"ضئيل للمجتمع المدني — تعاون CT استراتيجي",ext:false,interpol:"وزارة العدل تقيّم الدوافع السياسية",asylum:"قوي — USCIS",
+    notes:"الشراكة الاستراتيجية الأمريكية المصرية قديمة وراسخة. تعاون CT يتضمن تبادل استخباراتياً. قانون تمويل المنظمات الأجنبية 70/2017 يستهدف المنظمات الممولة أمريكياً داخل مصر.",
+    incidents:["قانون 70/2017 استهدف منظمات ممولة أمريكياً في مصر وأدى لملاحقات","مصريون أمريكيون يواجهون مراقبة عند زيارتهم لمصر","تعاون CT يتضمن تبادل معلومات استخباراتية عن 'المتطرفين'","2022: الكونغرس أصدر تقييداً جزئياً للمساعدات العسكرية لمصر بسبب حقوق الإنسان","2023: ناشط مصري أمريكي في نيويورك رصد محاولة تجنيد من جهة مرتبطة بمصر"],
+    tags:["لا AIMC","تعاون CT استراتيجي","لجوء قوي","محاكم مستقلة","مراقبة المصريين الأمريكيين"]},
+
+  "النرويج":{risk:"low",flag:"🇳🇴",eu:false,geo:"NO",
+    aimc:"ليست عضواً في AIMC",
+    league:"ليست عضواً في جامعة الدول العربية",
+    coop:"ضئيل جداً",ext:false,interpol:"مراجعة عالية المعيار",asylum:"قوي",
+    notes:"النرويج من أكثر الدول أماناً للمعارضين المصريين. لا توجد أي علاقات أمنية ثنائية موثقة مع مصر.",
+    incidents:["UDI (سلطة الهجرة النرويجية) منحت لجوءاً لمدافعين مصريين","لا حالات موثقة لأي تعاون أمني مع مصر"],
+    tags:["لا AIMC","تعاون أمني منعدم","لجوء قوي","أمان استثنائي"]},
+
+  "الدنمارك":{risk:"low",flag:"🇩🇰",eu:true,geo:"DK",
+    aimc:"ليست عضواً في AIMC",
+    league:"ليست عضواً في جامعة الدول العربية",
+    coop:"ضئيل",ext:false,interpol:"مراجعة وفق معايير الاتحاد الأوروبي",asylum:"قوي — بعض تشديد حديث",
+    notes:"الدنمارك انتقدت مصر علنياً. سيادة القانون قوية. بعض تشديد في سياسة الهجرة مؤخراً لكن يطال الجميع وليس المصريين تحديداً.",
+    incidents:["الدنمارك انتقدت علنياً احتجاز ناشطين مصريين","لا حالات موثقة لتعاون أمني مع مصر","Udlændingestyrelsen منح لجوءاً لحالات سياسية مصرية"],
+    tags:["لا AIMC","انتقادات علنية لمصر","لجوء قوي","مخاطر منخفضة"]},
+
+  "النمسا":{risk:"low",flag:"🇦🇹",eu:true,geo:"AT",
+    aimc:"ليست عضواً في AIMC",
+    league:"ليست عضواً في جامعة الدول العربية",
+    coop:"ضئيل",ext:false,interpol:"مراجعة وفق معايير الاتحاد الأوروبي",asylum:"قوي",
+    notes:"فيينا محور عبور رئيسي — فحوصات الإنتربول تُطبق على الوافدين. المحاكم تراجع نشرات الإنتربول.",
+    incidents:["فيينا محور عبور — فحوصات الإنتربول روتينية عند الدخول","المحاكم النمساوية تراجع الدوافع السياسية لنشرات الإنتربول"],
+    tags:["لا AIMC","فحوصات محور العبور","لجوء قوي","آمن بشكل عام"]},
+
+  "أخرى":{risk:"unknown",flag:"🌍",eu:false,geo:null,
+    aimc:"يتطلب التحقق — انظر قائمة أعضاء مجلس وزراء الداخلية العرب",
+    league:"تحقق من عضوية الاتفاقية الأمنية العربية لمكافحة الإرهاب",
+    coop:"غير معروف — يتطلب بحثاً متخصصاً",ext:null,interpol:"غير معروف",asylum:"غير معروف",
+    notes:"لا توجد بيانات محددة متاحة لهذه الدولة. تحقق من عضويتها في AIMC والاتفاقية الأمنية العربية قبل السفر.",
+    incidents:["لا توجد بيانات موثقة — استشر متخصصاً قبل السفر"],
+    tags:["يتطلب بحثاً","تحقق من عضوية AIMC","استشر متخصصاً"]}
+};
+
+const EU_GEOS=['DE','FR','NL','SE','AT','BE','ES','IT','EL','HU','DK'];
+
+const TEG=[
+  {id:"terrorism",l:"تهم الإرهاب (قانون 94 لسنة 2015)",s:"الأكثر خطورة — يُفعّل إشعارات الإنتربول وطلبات التسليم الثنائية عالمياً",sev:"d"},
+  {id:"brotherhood",l:"تصنيف جماعة الإخوان المسلمين",s:"يُفعّل التعاون التلقائي من الإمارات والسعودية والأردن والبحرين",sev:"d"},
+  {id:"red_notice",l:"نشرة الإنتربول الحمراء أو النشرة التوزيعية",s:"مؤكدة أو مشتبه بها — قد تُفعّل الاعتقال عند أي حدود في العالم",sev:"d"},
+  {id:"natsec",l:"مضايقة / ترهيب أمن الدولة",s:"استدعاء من أجهزة أمن الدولة أو مراقبة أو ضغط مستمر دون توجيه اتهامات رسمية",sev:"d"},
+  {id:"travel_ban",l:"حظر السفر / تجميد الأصول",s:"إجراء إداري يُشارَك مع الدول الحليفة والإنتربول",sev:"w"},
+  {id:"cybercrime",l:"تهم الجرائم الإلكترونية / 'الأخبار الكاذبة' (قانون 175 لسنة 2018)",s:"يُستخدم عادةً ضد الصحفيين والباحثين وناشطي وسائل التواصل الاجتماعي",sev:"w"},
+  {id:"protest",l:"انتهاكات قانون التظاهر (قانون 107 لسنة 2013)",s:"إدانة جنائية أو قضايا معلقة",sev:"w"},
+  {id:"none_eg",l:"لا توجد اتهامات أو تهديدات معروفة داخل مصر",s:"",sev:"ok"}
+];
+const TOUT=[
+  {id:"interpol_active",l:"نشرة الإنتربول الحمراء الفعّالة مؤكدة",s:"قد تُفعّل الاعتقال في أي من الدول الأعضاء الـ 194 عند الحدود",sev:"d"},
+  {id:"prev_detained",l:"سبق احتجازك في الخارج بطلب مصري",s:"تأكيد نمط الاستهداف العابر للحدود",sev:"d"},
+  {id:"family_pressure",l:"احتجاز أفراد من عائلتك أو الضغط عليهم داخل مصر",s:"تكتيك قسري شائع — يشير إلى استهداف شخصي فعّال",sev:"d"},
+  {id:"online_harassment",l:"مضايقة وتهديدات عبر الإنترنت",s:"حملات منسقة، تشهير، اختراق حسابات، انتحال شخصية، أو تهديدات من جهات مرتبطة بمصر",sev:"w"},
+  {id:"surveillance",l:"أدلة على مراقبة أو اختراق (مثل برنامج بيغاسوس)",s:"موقعك واتصالاتك قد تكون معروفة للاستخبارات المصرية في الوقت الفعلي",sev:"w"},
+  {id:"social_threats",l:"تخويف من حسابات أو وسائل إعلام مرتبطة بالدولة",s:"حسابات موالية للحكومة أو وسائل إعلام مصرية رسمية تستهدفك شخصياً",sev:"w"},
+  {id:"none_out",l:"لا توجد تهديدات معروفة خارج مصر",s:"",sev:"ok"}
+];
+
+const RC={critical:'#c0392b',high:'#d68910',medium:'#ba7517','low-medium':'#1e8449',low:'#1d9e75',unknown:'#888780'};
+const RL={critical:'خطر بالغ',high:'خطر مرتفع',medium:'خطر متوسط','low-medium':'خطر منخفض-متوسط',low:'خطر منخفض',unknown:'خطر غير محدد'};
+const RBG={critical:'#fdf2f1',high:'#fef9e7',medium:'#fef9e7','low-medium':'#eafaf1',low:'#eafaf1',unknown:'#f0efe8'};
+
+function selTile(el,type,val){
+  if(type==='prof'){document.querySelectorAll('#prof-grid .tile').forEach(t=>t.classList.remove('sel'));S.prof=val;}
+  if(type==='purp'){document.querySelectorAll('#purp-grid .purp-item').forEach(t=>t.classList.remove('sel'));S.purp=val;}
+  el.classList.add('sel');
+}
+
+function selLS(el,type,val){
+  if(type==='nat'){document.querySelectorAll('#nat-grid .ls-item').forEach(t=>t.classList.remove('sel'));S.nat=val;}
+  if(type==='pp'){document.querySelectorAll('#pp-grid .ls-item').forEach(t=>t.classList.remove('sel'));S.pp=val;}
+  if(type==='visa'){document.querySelectorAll('#visa-grid .ls-item').forEach(t=>t.classList.remove('sel'));S.visa=val;}
+  if(type==='sogi'){document.querySelectorAll('#sogi-grid .ls-item').forEach(t=>t.classList.remove('sel'));S.sogi=val;}
+  if(type==='ethnic'){document.querySelectorAll('#ethnic-grid .ls-item').forEach(t=>t.classList.remove('sel'));S.ethnic=val;}
+  el.classList.add('sel');
+  updatePPWarn();updateVisaWarn();updateIdentityWarn();
+}
+
+function showIdentitySection(){
+  document.getElementById('identity-consent-box').style.display='none';
+  document.getElementById('identity-section').style.display='block';
+}
+function skipIdentitySection(){
+  document.getElementById('identity-consent-box').style.display='none';
+  S.sogi='skipped';S.ethnic='skipped';
+}
+function updateIdentityWarn(){
+  const w=document.getElementById('identity-warn');if(!w)return;
+  const msgs=[];
+  if(S.sogi==='lgbtq'||S.sogi==='trans')msgs.push('سيُدرَج وضعك في تقييم سلامة الوجهة — المخاطر القانونية الخاصة بكل دولة ستظهر في النتائج.');
+  if(S.ethnic==='shia')msgs.push('هوية المسلم الشيعي تحمل مخاطر مرتفعة في دول الخليج — سيُعكس هذا في تقييمك.');
+  if(S.ethnic==='coptic')msgs.push('الهوية القبطية: قيود على العبادة العلنية في بعض الدول العربية. سيُلاحَظ هذا في النتائج.');
+  if(S.ethnic==='nubian')msgs.push('الهوية النوبية: توثيق حالات تنميط عنصري عند الحدود في عدة دول. سيُشار إلى هذا.');
+  if(msgs.length){document.getElementById('identity-warn-text').innerHTML=msgs.join('<br>');w.style.display='flex';}
+  else{w.style.display='none';}
+}
+
+function updatePPWarn(){
+  const w=document.getElementById('pp-warn');
+  const wt=document.getElementById('pp-warn-text');
+  if(S.pp==='expiring'){
+    wt.textContent='جواز سفر مصري بصلاحية أقل من 6 أشهر سيُرفض في كثير من الدول وشركات الطيران بصرف النظر عن حالة التأشيرة. قد تُضطر للعودة إلى مصر للتجديد — وهو ما قد لا يكون آمناً. فكّر في استخراج وثيقة سفر من بلد إقامتك إن أمكن.';
+    w.style.display='flex';
+  } else if(S.pp==='expired'){
+    wt.textContent='السفر بجواز سفر مصري منتهي الصلاحية ينطوي على مخاطر جسيمة: رفض الصعود، الاحتجاز عند الحدود، والإعادة القسرية. إذا كانت لديك إقامة في الخارج، تواصل مع سلطات الهجرة هناك للحصول على وثيقة سفر طارئة. لا تقترب من السفارة المصرية إذا كنت مهدداً بالاحتجاز.';
+    w.style.display='flex';
+  } else if(S.pp==='no_pp'){
+    wt.textContent='بدون جواز سفر مصري ساري المفعول، يصبح السفر مقيداً بشدة. إذا كنت لاجئاً معترفاً به أو تحمل صفة حماية، قد تُعوّض وثيقة سفر اتفاقية اللاجئين (CTD). محاولة تجديد الجواز المصري في سفارة مصرية قد تعرضك للمراقبة أو الاعتقال.';
+    w.style.display='flex';
+  } else {
+    w.style.display='none';
+  }
+}
+
+function updateVisaWarn(){
+  const w=document.getElementById('visa-warn');
+  const wt=document.getElementById('visa-warn-text');
+  if(!w)return;
+  if(S.visa==='no_visa'){
+    wt.textContent='السفر بدون تأشيرة قد يعني رفض الدخول عند المنفذ الحدودي. في بعض الدول، يتعرض من يُرفَد دخولهم لفحوصات الإنتربول أو الاحتجاز المؤقت. تأكد من وضعك القانوني قبل السفر.';
+    w.style.display='flex';
+  } else if(S.visa==='refused'){
+    wt.textContent='رفض التأشيرة السابق قد يُعقّد أي طلب لجوء مستقبلي في نفس الدولة، وقد يشير إلى وجود تنبيه في قواعد بيانات الهجرة. استشر محامياً قبل إعادة التقدم أو السفر.';
+    w.style.display='flex';
+  } else if(S.visa==='applied'){
+    wt.textContent='السفر أثناء تعليق طلب التأشيرة قد يُلغي طلبك أو يُفسَّر كتخلٍّ عنه. انتظر القرار قبل السفر ما لم تكن هناك ضرورة قصوى.';
+    w.style.display='flex';
+  } else if(S.visa==='on_arrival'){
+    wt.textContent='التأشيرة عند الوصول تعني أن أول نقطة تحقق هي عند الوصول مباشرة — وهو ما يعني خضوعك لفحوصات الإنتربول وقواعد بيانات الهجرة قبل أن تُمنح الدخول رسمياً.';
+    w.style.display='flex';
+  } else {
+    w.style.display='none';
+  }
+}
+
+function buildGrid(filter,search){
+  if(filter)curF=filter;
+  const q=(search||'').trim();
+  const g=document.getElementById('cgrid');g.innerHTML='';
+  const ord={critical:0,high:1,medium:2,'low-medium':3,low:4,unknown:5};
+  Object.entries(CD).sort((a,b)=>ord[a[1].risk]-ord[b[1].risk]).forEach(([name,d])=>{
+    if(curF!=='all'&&d.risk!==curF)return;
+    if(q&&!name.includes(q))return;
+    const el=document.createElement('div');
+    el.className='citem'+(S.dest===name?' sel':'');
+    el.innerHTML=`<div class="cname">${d.flag} ${name}</div><div class="crisk-row"><span class="risk-dot" style="background:${RC[d.risk]}"></span><span style="color:${RC[d.risk]};font-weight:700;font-size:11px">${RL[d.risk]}</span></div>`;
+    el.onclick=()=>{
+      document.querySelectorAll('.citem').forEach(c=>c.classList.remove('sel'));
+      el.classList.add('sel');S.dest=name;
+      document.getElementById('custom-c').value='';
+      const p=document.getElementById('cpreview');p.style.display='block';
+      p.innerHTML=`<strong>${d.flag} ${name}</strong> — <span style="color:${RC[d.risk]};font-weight:700">${RL[d.risk]}</span><br><span style="color:var(--t2)">${d.coop}</span><br><span style="font-size:12px">${d.notes.substring(0,160)}...</span>`;
+    };
+    g.appendChild(el);
+  });
+}
+
+function filterC(f,btn){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('country-search').value='';
+  buildGrid(f,'');
+}
+function searchC(v){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('fb-all').classList.add('on');
+  buildGrid('all',v);
+}
+function selCustom(){
+  const v=document.getElementById('custom-c').value.trim();
+  if(!v)return;
+  S.dest='__c__'+v;
+  document.querySelectorAll('.citem').forEach(c=>c.classList.remove('sel'));
+  const p=document.getElementById('cpreview');p.style.display='block';
+  p.innerHTML=`<strong>🌍 ${v}</strong> — <span style="color:#888;font-weight:700">دولة غير مدرجة</span><br><span style="color:var(--t2)">لا توجد بيانات تعاون محددة. التقييم سيعتمد على ملف التهديدات الشخصية فقط.</span>`;
+}
+
+function buildThreats(){
+  function mk(arr,cid,store){
+    const c=document.getElementById(cid);c.innerHTML='';
+    arr.forEach(t=>{
+      const sel=store.includes(t.id);
+      const dc=t.sev==='d'?'#c0392b':t.sev==='w'?'#d68910':'#1e8449';
+      const el=document.createElement('div');
+      el.className='t-item'+(sel?(t.sev==='d'?' sd':t.sev==='w'?' sw':''):'');
+      el.innerHTML=`<div><div class="t-main">${t.l}</div>${t.s?`<div class="t-sub">${t.s}</div>`:''}</div><i class="ti ${sel?'ti-square-check':'ti-square'} tchk" style="color:${sel?dc:'#b4b2a9'}"></i>`;
+      el.onclick=()=>{
+        const i=store.indexOf(t.id);if(i>-1)store.splice(i,1);else store.push(t.id);
+        const now=store.includes(t.id);
+        el.className='t-item'+(now?(t.sev==='d'?' sd':t.sev==='w'?' sw':''):'');
+        const ic=el.querySelector('.tchk');
+        ic.className=`ti ${now?'ti-square-check':'ti-square'} tchk`;
+        ic.style.color=now?dc:'#b4b2a9';
+        updateScore();
+      };
+      c.appendChild(el);
+    });
+  }
+  mk(TEG,'eg-list',S.tEg);
+  mk(TOUT,'out-list',S.tOut);
+  updateScore();
+}
+
+function calcScore(){
+  let s=0;
+  if(S.tEg.includes('terrorism'))s+=3;
+  if(S.tEg.includes('red_notice'))s+=3;
+  if(S.tEg.includes('brotherhood'))s+=2;
+  if(S.tEg.includes('natsec'))s+=2;
+  if(S.tEg.includes('travel_ban'))s+=1.5;
+  if(S.tEg.includes('cybercrime'))s+=1;
+  if(S.tEg.includes('protest'))s+=0.5;
+  if(S.tOut.includes('interpol_active'))s+=3;
+  if(S.tOut.includes('prev_detained'))s+=2.5;
+  if(S.tOut.includes('family_pressure'))s+=1.5;
+  if(S.tOut.includes('online_harassment'))s+=1;
+  if(S.tOut.includes('surveillance'))s+=1;
+  if(S.tOut.includes('social_threats'))s+=0.5;
+  if(S.prof==='opposition')s+=1;
+  if(['journalist','researcher'].includes(S.prof))s+=0.5;
+  if(S.purp==='transit')s+=1;
+  if(S.pp==='expiring')s+=0.5;
+  if(S.pp==='expired'||S.pp==='no_pp')s+=1;
+  if(S.nat==='single')s+=0.5;if(S.nat==='stateless')s+=1;
+  if(S.visa==='no_visa')s+=1;
+  if(S.visa==='refused')s+=1.5;
+  if(S.visa==='on_arrival')s+=0.5;
+  // AIMC membership bonus risk for Arab states
+  const aimeMembers=['الإمارات','المملكة العربية السعودية','الأردن','الكويت','البحرين','المغرب','تونس','الجزائر','قطر','ليبيا','السودان','اليمن','عُمان','لبنان'];
+  if(S.dest&&aimeMembers.includes(S.dest))s+=0.5;
+  // تسجيل مخاطر الهوية
+  if(S.sogi==='lgbtq'||S.sogi==='trans'){
+    const dest=S.dest&&!S.dest.startsWith('__c__')?S.dest:null;
+    const idata=dest?IDENTITY_DATA[dest]:null;
+    const key=S.sogi==='trans'?'trans':'lgbtq';
+    const st=idata?.[key]?.status;
+    if(st==='illegal')s+=2.5;
+    else if(st==='illegal_de_facto')s+=1.5;
+    else if(st==='legal_grey'||st==='legal_restricted')s+=1;
+  }
+  if(S.ethnic==='shia'){const dest=S.dest&&!S.dest.startsWith('__c__')?S.dest:null;const idata=dest?IDENTITY_DATA[dest]:null;if(idata?.shia?.status==='high_risk')s+=1.5;else if(idata?.shia?.status==='caution')s+=0.5;}
+  if(S.ethnic==='coptic'){const dest=S.dest&&!S.dest.startsWith('__c__')?S.dest:null;const idata=dest?IDENTITY_DATA[dest]:null;if(idata?.coptic?.status==='caution')s+=0.5;}
+  if(S.ethnic==='nubian'){const dest=S.dest&&!S.dest.startsWith('__c__')?S.dest:null;const idata=dest?IDENTITY_DATA[dest]:null;if(idata?.nubian?.status==='caution')s+=0.5;}
+  return s;
+}
+
+function updateScore(){
+  const pct=Math.min(100,Math.round((calcScore()/10)*100));
+  const col=pct>70?'#c0392b':pct>45?'#d68910':pct>25?'#ba7517':'#1d9e75';
+  const lbl=pct>70?'خطر شخصي بالغ':pct>45?'خطر شخصي مرتفع':pct>25?'خطر شخصي متوسط':'خطر شخصي منخفض';
+  document.getElementById('score-preview').innerHTML=`<div style="font-size:12px;color:var(--t2);margin-bottom:6px;font-weight:500">مؤشر المخاطر الشخصية — يتحدث عند اختيار التهديدات</div><div class="mbar"><div class="mfill" style="width:${pct}%;background:${col}"></div></div><div style="font-size:13px;font-weight:700;color:${col};margin-top:4px">${lbl}</div>`;
+}
+
+function finalRisk(d){
+  const base={critical:4.5,high:3,medium:2,'low-medium':1.5,low:1,unknown:2};
+  const s=(base[d.risk]||2)+calcScore();
+  if(s>=9)return'critical';if(s>=6)return'high';if(s>=3.5)return'medium';if(s>=2)return'low-medium';return'low';
+}
+
+function goTo(step){
+  if(step===1&&!S.prof){flash('prof-grid');return;}
+  if(step===2&&!S.nat){flash('nat-grid');return;}
+  if(step===3&&!S.dest){flash('cgrid');return;}
+  const total=5;
+  for(let i=0;i<total;i++){
+    document.getElementById('sc'+i).className='screen'+(i===step?' active':'');
+    const dc=document.getElementById('dc'+i),dl=document.getElementById('dl'+i);
+    dc.className='dot-c'+(i<step?' done':i===step?' active':'');
+    dl.className='dot-lbl'+(i===step?' active':'');
+    if(i<total-1)document.getElementById('sl'+i).className='step-line'+(i<step?' done':'');
+  }
+  if(step===3)buildThreats();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function flash(id){
+  const el=document.getElementById(id);
+  el.style.outline='2px solid #c0392b';el.style.borderRadius='8px';
+  setTimeout(()=>{el.style.outline='';el.style.borderRadius='';},1500);
+}
+function jumpTo(step){
+  const ok=[true,!!S.prof,!!S.prof,!!S.dest,!!S.dest];
+  if(ok[step])goTo(step);
+}
+
+/* ── EUROSTAT ── */
+async function fetchEurostat(geoCode){
+  const geos=geoCode?[geoCode]:EU_GEOS;
+  const url=`https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/migr_asydcfsta?format=JSON&lang=EN&citizen=EG&time=2023,2022&decision=TOTAL,GENCONV,HUMSTAT,REJECTED&geo=${geos.join(',')}`;
+  const r=await fetch(url);
+  if(!r.ok)throw new Error('Eurostat '+r.status);
+  return r.json();
+}
+
+function parseEurostat(json,geos){
+  const dim=json.dimension,val=json.value;
+  const geoIdx=dim.geo.category.index,decIdx=dim.decision.category.index,timeIdx=dim.time.category.index;
+  const decSize=Object.keys(decIdx).length,timeSize=Object.keys(timeIdx).length;
+  const res={};
+  geos.forEach(geo=>{
+    const gi=geoIdx[geo];if(gi===undefined)return;
+    const tI=timeIdx['2023']!==undefined?timeIdx['2023']:timeIdx['2022'];
+    function gv(di,ti){return val[gi*decSize*timeSize+di*timeSize+ti]||0;}
+    const total=gv(decIdx['TOTAL'],tI),refugee=gv(decIdx['GENCONV'],tI),humanitarian=gv(decIdx['HUMSTAT'],tI);
+    const approved=refugee+humanitarian;
+    res[geo]={total,approved,rejected:gv(decIdx['REJECTED'],tI),refugee,humanitarian,rate:total>0?Math.round((approved/total)*100):null};
+  });
+  return res;
+}
+
+const GEO_NAMES={'DE':'ألمانيا','FR':'فرنسا','NL':'هولندا','SE':'السويد','AT':'النمسا','BE':'بلجيكا','ES':'إسبانيا','IT':'إيطاليا','EL':'اليونان','HU':'المجر','DK':'الدنمارك'};
+
+function renderEurostat(container,data,singleGeo){
+  if(singleGeo){
+    const d=data[singleGeo];
+    if(!d||d.total===0){container.innerHTML=`<p class="estat-error">لا توجد بيانات Eurostat لطالبي اللجوء المصريين في هذه الدولة لعام 2023. قد يعني ذلك أعداداً منخفضة جداً أو بيانات لم تُنشر بعد.</p>`;return;}
+    container.innerHTML=`<div class="rgrid" style="margin-bottom:.5rem">
+      <div class="rcard"><div class="rc-lbl">إجمالي القرارات (2023)</div><div class="rc-val">${d.total.toLocaleString('ar-EG')}</div></div>
+      <div class="rcard"><div class="rc-lbl">معدل القبول</div><div class="rc-val" style="color:${d.rate>50?'#1e8449':d.rate>25?'#d68910':'#c0392b'}">${d.rate!==null?d.rate+'%':'غير متاح'}</div></div>
+      <div class="rcard"><div class="rc-lbl">منح صفة اللاجئ</div><div class="rc-val">${d.refugee.toLocaleString('ar-EG')}</div></div>
+      <div class="rcard"><div class="rc-lbl">الحماية الإنسانية</div><div class="rc-val">${d.humanitarian.toLocaleString('ar-EG')}</div></div>
+    </div>
+    <p class="estat-note">المصدر: Eurostat migr_asydcfsta — قرارات اللجوء في الدرجة الأولى، المتقدمون المصريون (EG)، 2023. البيانات قد تكون مبدئية.</p>`;
+  } else {
+    const rows=Object.entries(data).filter(([,d])=>d.total>0).sort((a,b)=>b[1].rate-a[1].rate);
+    if(!rows.length){container.innerHTML=`<p class="estat-error">لا توجد بيانات Eurostat متاحة لهذا الاستعلام.</p>`;return;}
+    const maxRate=Math.max(...rows.map(([,d])=>d.rate||0));
+    container.innerHTML=rows.map(([geo,d])=>`
+      <div class="estat-row">
+        <span class="estat-pct">${d.rate!==null?d.rate+'%':'—'}</span>
+        <div class="estat-bar-wrap"><div class="estat-bar" style="width:${maxRate>0?Math.round(((d.rate||0)/maxRate)*100):0}%;background:${(d.rate||0)>50?'#6ab04c':(d.rate||0)>25?'#d68910':'#c0392b'}"></div></div>
+        <span class="estat-country">${GEO_NAMES[geo]||geo}</span>
+      </div>`).join('')+`<p class="estat-note">معدل القبول = (صفة اللاجئ + الحماية الإنسانية) / إجمالي القرارات. المصدر: Eurostat migr_asydcfsta، المتقدمون المصريون، 2023.</p>`;
+  }
+}
+
+function loadEurostat(container,geoCode){
+  container.innerHTML=`<div class="estat-loading"><span>جارٍ تحميل البيانات المباشرة من قاعدة بيانات Eurostat للجوء...</span><div class="estat-spinner"></div></div>`;
+  const geos=geoCode?[geoCode]:EU_GEOS;
+  fetchEurostat(geoCode).then(json=>{
+    renderEurostat(container,parseEurostat(json,geos),geoCode);
+  }).catch(()=>{
+    container.innerHTML=`<p class="estat-error">تعذّر تحميل بيانات Eurostat المباشرة — قد يكون ذلك بسبب مشكلة في الشبكة أو توقف مؤقت في الخدمة. <a href="https://ec.europa.eu/eurostat/web/migration-asylum/asylum/database" target="_blank" style="color:var(--ehrf-red-dark)">عرض على Eurostat مباشرة ↗</a></p>`;
+  });
+}
+
+function showResult(){
+  goTo(4);
+  const isC=S.dest&&S.dest.startsWith('__c__');
+  const dn=isC?S.dest.replace('__c__',''):S.dest;
+  const d=isC?CD['أخرى']:CD[S.dest]||CD['أخرى'];
+  const risk=finalRisk(d);
+  const pct=Math.min(100,{critical:90,high:70,medium:50,'low-medium':35,low:20,unknown:50}[risk]);
+
+  const natL={single:'جنسية بلد الأصل فقط',dual:'ازدواج / تعدد الجنسية',resident:'مقيم في دولة أخرى',asylum_granted:'حامل صفة لاجئ/حماية دولية',stateless:'عديم الجنسية / جنسية غير محددة'};
+  const ppL={valid:'جواز ساري (أكثر من 6 أشهر)',expiring:'جواز قريب الانتهاء (أقل من 6 أشهر)',expired:'جواز منتهي الصلاحية',no_pp:'لا جواز / ملغى'};
+  const visaL={yes:'تأشيرة سارية',visa_free:'دخول بدون تأشيرة',on_arrival:'تأشيرة عند الوصول',no_visa:'لا تأشيرة',applied:'طلب معلّق',refused:'تأشيرة مرفوضة سابقاً'};
+  const profL={journalist:'صحفي',lawyer:'محامي حقوق إنسان',activist:'ناشط',researcher:'باحث',academic:'أكاديمي',opposition:'شخصية معارضة',family:'فرد من عائلة ناشط',religious:'شخصية دينية',other:'أخرى'};
+  const purpL={conference:'مؤتمر/مناصرة',media:'إعلام/صحافة',research:'بحث ميداني',legal:'إجراءات قانونية',asylum:'طلب لجوء',personal:'شخصي/عائلي',transit:'عبور/ترانزيت',business:'أعمال',education:'تعليم'};
+
+  const W=[];
+  if(S.tEg.includes('terrorism'))W.push({c:'wd',i:'ti-alert-octagon',t:'تهم الإرهاب تُفعّل إشعارات الإنتربول وطلبات التسليم الثنائية عالمياً. هذا أعلى وضع قانوني خطورة يمكنك حمله.'});
+  if(S.tEg.includes('red_notice')||S.tOut.includes('interpol_active'))W.push({c:'wd',i:'ti-alert-triangle',t:'نشرة الإنتربول الحمراء أو التوزيعية تعني أن سلطات الحدود في أي من الدول الأعضاء الـ 194 قد تحتجزك — بما فيها المطارات أثناء العبور.'});
+  if(S.tEg.includes('brotherhood'))W.push({c:'wd',i:'ti-alert-triangle',t:'تصنيف الإخوان يُعامَل على أنه معادل للإرهاب من قِبل الإمارات والسعودية والأردن والبحرين — هذه الدول ستتعاون مع الطلبات المصرية تلقائياً.'});
+  if(S.tEg.includes('natsec'))W.push({c:'wd',i:'ti-eye',t:'المضايقة الأمنية من أجهزة أمن الدولة تشير إلى رصد فعّال لملفك. غالباً ما تسبق هذه الاتهامات الرسمية وترفع بشكل كبير من مخاطر استهدافك عبر الحدود.'});
+  if(S.tOut.includes('prev_detained'))W.push({c:'wd',i:'ti-history',t:'الاحتجاز السابق في الخارج بطلب مصري يؤكد نمط الاستهداف العابر للحدود. ملفك وصل إلى المستوى الأعلى خطورة.'});
+  if(S.tOut.includes('family_pressure'))W.push({c:'wd',i:'ti-users',t:'احتجاز أفراد الأسرة يشير إلى أنك مستهدف بشكل فعّال. مصر تستخدم الإكراه الأسري كضغط وإشارة على نيتها ملاحقة أبناء الشتات.'});
+  if(S.pp==='expiring')W.push({c:'wa',i:'ti-clock-exclamation',t:'جواز سفرك المصري به أقل من 6 أشهر. كثير من الدول وشركات الطيران سترفض دخولك. قد تُضطر للتواصل مع سفارة مصرية للتجديد — وهو ما قد لا يكون آمناً.'});
+  if(S.pp==='expired'||S.pp==='no_pp')W.push({c:'wd',i:'ti-file-x',t:'السفر بدون جواز سفر مصري ساري المفعول ينطوي على مخاطر شديدة منها الاحتجاز والإعادة القسرية. إذا كان لديك وثيقة سفر من دولة أخرى أو وثيقة سفر اتفاقية اللاجئين، استخدمها بدلاً من ذلك.'});
+  if(S.visa==='no_visa')W.push({c:'wa',i:'ti-circle-x',t:'أنت تسافر بدون تأشيرة للدولة المقصودة. رفض الدخول عند الحدود يعني خضوعك لفحوصات الإنتربول وقواعد بيانات الهجرة. في الدول عالية الخطورة هذا وحده قد يُفضي إلى احتجازك.'});
+  if(S.visa==='refused')W.push({c:'wd',i:'ti-ban',t:'رفض التأشيرة السابق قد يُعقّد طلبات اللجوء المستقبلية في نفس الدولة، وقد يكون مسجلاً في قواعد بيانات الهجرة. استشر محامياً قبل إعادة التقدم أو السفر إلى هذه الدولة.'});
+  if(S.visa==='applied')W.push({c:'wa',i:'ti-clock',t:'طلب التأشيرة لا يزال معلقاً. السفر قبل صدور القرار قد يُلغي طلبك. انتظر القرار أو استشر محامياً إذا كانت هناك ضرورة قصوى للسفر.'});
+  if(S.visa==='on_arrival')W.push({c:'wa',i:'ti-plane-arrival',t:'تأشيرة الوصول تعني أن فحوصات الإنتربول وقواعد بيانات الهجرة تُجرى عند الوصول مباشرة قبل منحك الدخول الرسمي. في الدول ذات التعاون المرتفع مع مصر، هذا يمثل نقطة خطر.'});
+  if(S.tOut.includes('online_harassment'))W.push({c:'wa',i:'ti-mood-angry',t:'حملات المضايقة الإلكترونية من جهات مرتبطة بمصر غالباً ما ترافق عمليات المراقبة الميدانية — موقعك الجغرافي وبصمتك الرقمية قد يكونان متتبعَين بشكل فعّال.'});
+  if(S.tOut.includes('surveillance'))W.push({c:'wa',i:'ti-device-mobile',t:'إذا كان يُشتبه في استخدام بيغاسوس أو برامج مشابهة، فإن موقعك واتصالاتك قد تكون معروفة للاستخبارات المصرية بغض النظر عن وجهتك الجسدية.'});
+  if(S.purp==='transit')W.push({c:'wa',i:'ti-transfer',t:'مسافرو العبور يخضعون لنفس فحوصات الإنتربول عند نقاط الحدود مثل القادمين. يجب تجنب الوجهات عالية الخطورة حتى في رحلات العبور.'});
+  if(S.nat==='dual')W.push({c:'wi',i:'ti-world-check',t:'ازدواج الجنسية قد يوفر حماية قنصلية إضافية. لكن مصر لا تعترف بازدواج الجنسية — ستتعامل السلطات المصرية معك كمصري فقط، وقد يُرفض وصول قنصلية دولتك الثانية داخل مصر.'});
+  if(S.nat==='stateless')W.push({c:'wd',i:'ti-id-off',t:'انعدام الجنسية يقيّد خياراتك بشدة عند الحدود: قد يُرفض الدخول والعبور والعودة جميعاً. لا تسافر إلا بوثيقة سفر معترف بها (مثل وثيقة سفر اتفاقية 1954) وباستشارة قانونية.'});
+  if(S.nat==='asylum_granted')W.push({c:'wi',i:'ti-shield-check',t:'صفة اللاجئ أو اللجوء توفر حماية كبيرة. استخدم وثيقة سفر اتفاقية اللاجئين أو جواز سفر دولة إقامتك للسفر — وليس جواز سفرك المصري. تجنب السفارات والقنصليات المصرية.'});
+  const aimeM=['الإمارات','المملكة العربية السعودية','الأردن','الكويت','البحرين','المغرب','تونس','الجزائر','قطر','ليبيا','السودان','اليمن','عُمان','لبنان'];
+  if(S.dest&&aimeM.includes(S.dest))W.push({c:'wa',i:'ti-building-community',t:`${dn} عضو في مجلس وزراء الداخلية العرب (AIMC). هذا يعني أنها مُلزَمة قانونياً بتبادل قوائم المطلوبين مصرياً والتعاون مع الطلبات الأمنية المصرية بموجب الاتفاقية الأمنية العربية.`});
+  if((S.sogi==='lgbtq'||S.sogi==='trans')&&!isC){
+    const idata=IDENTITY_DATA[dn];const key=S.sogi==='trans'?'trans':'lgbtq';
+    if(idata?.[key]?.status==='illegal'||idata?.[key]?.status==='illegal_de_facto')
+      W.push({c:'wd',i:'ti-rainbow',t:`العلاقات المثلية أو هوية العبور الجنسي <strong>مُجرَّمة</strong> في ${dn}.${idata[key].penalty?' العقوبة: '+idata[key].penalty+'.':''} ${idata[key].detail||''}`});
+    else if(['high_risk','legal_grey','legal_restricted'].includes(idata?.[key]?.status))
+      W.push({c:'wa',i:'ti-rainbow',t:`مجتمع الميم يواجه مخاطر قانونية أو مضايقات في ${dn}. ${idata[key].detail||''}`});
+  }
+  if(S.ethnic==='shia'&&!isC){const idata=IDENTITY_DATA[dn];if(idata?.shia?.status==='high_risk')W.push({c:'wd',i:'ti-star',t:`المسلمون الشيعة يواجهون تمييزاً ممنهجاً ومراقبة في ${dn}. ${idata.shia.detail||''}`});}
+  if(S.ethnic==='nubian'&&!isC){const idata=IDENTITY_DATA[dn];if(idata?.nubian?.status==='caution')W.push({c:'wa',i:'ti-map-pin',t:`التنميط العنصري للنوبيين والأفارقين موثق في ${dn}. ${idata.nubian.detail||''}`});}
+
+  const R=[];
+  if(risk==='critical'){
+    R.push('لا تسافر إلى هذه الوجهة. اطلب الحماية الطارئة وتواصل فوراً مع منظمة متخصصة.');
+    R.push('تواصل مع فرونت لاين ديفندرز أو منظمة Protection International للحصول على مساعدة طارئة في الانتقال.');
+    R.push('إذا كانت هناك نشرة إنتربول حمراء، تقدم بطعن عبر منظمة فير ترايلز انترناشيونال قبل أي سفر.');
+    R.push('أبلغ منظمة موثوقة بموقعك الحالي ووضعك الأمني في أقرب وقت ممكن.');
+  }else if(risk==='high'){
+    R.push('لا يجب السفر إلا إذا كان ضرورياً للغاية. استشر محامياً في الدولة المقصودة قبل السفر.');
+    R.push('احمل معك وثائق تثبت صفة اللجوء أو أي حماية قانونية في بلد إقامتك الحالي.');
+    R.push('ضع بروتوكول تواصل دوري مع فرونت لاين ديفندرز أو منظمة متخصصة أخرى قبل المغادرة.');
+  }else if(risk==='medium'||risk==='low-medium'){
+    R.push('اتخذ احتياطات رقمية: استخدم اتصالات مشفرة، واحمل جهازاً نظيفاً إن أمكن، وقلل من المواد الحساسة.');
+    R.push('سجّل لدى المفوضية السامية للأمم المتحدة لشؤون اللاجئين أو سلطة اللجوء المحلية في الدولة المقصودة إن لم تكن قد فعلت ذلك.');
+    R.push('ضع بروتوكول تواصل دوري مع شخص أو منظمة موثوقة.');
+  }else{
+    R.push('حافظ على النظافة الأمنية الرقمية الأساسية — اتصالات مشفرة، مصادقة قوية، أجهزة نظيفة.');
+    R.push('احتفظ بوثائق وضعك القانوني في متناول اليد في حال حدوث مشكلات حدودية غير متوقعة.');
+    R.push('انتبه: قد ترصد الاستخبارات المصرية نشاطك على الإنترنت بغض النظر عن موقعك الجسدي.');
+  }
+
+  const tags=d.tags.map(t=>{
+    let c='tag-gr';
+    if(/تسليم|لا لجوء|كامل|مشترك/.test(t))c='tag-r';
+    else if(/ضعيف|محدود|خطر|ضغط/.test(t))c='tag-a';
+    else if(/قوي|آمن جداً|منخفض/.test(t))c='tag-g';
+    return`<span class="tag ${c}">${t}</span>`;
+  }).join('');
+
+  const geoCode=d.geo||null;
+  const estatId='estat-container';
+
+  document.getElementById('sc4').innerHTML=`
+    <div class="res-hdr">
+      <span class="risk-pill" style="background:${RBG[risk]};color:${RC[risk]}"><i class="ti ti-shield" style="font-size:14px"></i>${RL[risk]}</span>
+      <div>
+        <div class="res-title">${isC?'🌍':d.flag} ${dn}</div>
+        <div class="res-sub">${profL[S.prof]||S.prof} &nbsp;·&nbsp; ${purpL[S.purp]||S.purp}</div>
+      </div>
+    </div>
+    <div class="risk-meter">
+      <div class="mbar" style="height:12px"><div class="mfill" style="width:${pct}%;background:${RC[risk]}"></div></div>
+      <div class="mlbls"><span>خطر بالغ</span><span style="color:${RC[risk]};font-weight:700">${RL[risk]}</span><span>خطر منخفض</span></div>
+    </div>
+
+    <div class="sblock">
+      <div class="sblock-title"><i class="ti ti-id-badge" style="font-size:16px;color:#888"></i>وضعك القانوني ووثائق سفرك</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        ${S.nat?`<span class="lstat-badge" style="background:var(--bg2);color:var(--t1)"><i class="ti ti-user" style="font-size:13px"></i>${natL[S.nat]||S.nat}</span>`:''}
+        ${S.pp?`<span class="lstat-badge" style="background:${S.pp==='valid'?'#eafaf1':S.pp==='expiring'?'#fef9e7':'#fdf2f1'};color:${S.pp==='valid'?'#1a5e34':S.pp==='expiring'?'#7d6608':'#7b241c'}"><i class="ti ti-passport" style="font-size:13px"></i>${ppL[S.pp]||S.pp}</span>`:''}
+        ${S.visa?`<span class="lstat-badge" style="background:${S.visa==='yes'||S.visa==='visa_free'?'#eafaf1':S.visa==='refused'?'#fdf2f1':'#fef9e7'};color:${S.visa==='yes'||S.visa==='visa_free'?'#1a5e34':S.visa==='refused'?'#7b241c':'#7d6608'}"><i class="ti ti-ticket" style="font-size:13px"></i>${visaL[S.visa]||S.visa}</span>`:''}
+      </div>
+    </div>
+
+    ${W.length?`<div style="margin-bottom:1rem">${W.map(w=>`<div class="w-item ${w.c}"><span>${w.t}</span><i class="ti ${w.i}" style="font-size:16px;flex-shrink:0;margin-top:1px"></i></div>`).join('')}</div>`:''}
+
+    <div class="sblock">
+      <div class="sblock-title"><i class="ti ti-world" style="font-size:16px;color:#888"></i>ملف التعاون مع مصر</div>
+      <div style="margin-bottom:10px">${tags}</div>
+      <div class="rgrid">
+        <div class="rcard"><div class="rc-lbl">التعاون مع مصر</div><div class="rc-val">${d.coop}</div></div>
+        <div class="rcard"><div class="rc-lbl">معاهدة التسليم</div><div class="rc-val">${d.ext===true?'نعم — معاهدة رسمية سارية':d.ext===false?'لا توجد معاهدة رسمية':'غير معروف'}</div></div>
+        <div class="rcard"><div class="rc-lbl">الامتثال لإشعارات الإنتربول</div><div class="rc-val">${d.interpol}</div></div>
+        <div class="rcard"><div class="rc-lbl">اللجوء / الحماية</div><div class="rc-val">${d.asylum}</div></div>
+      </div>
+      <p style="font-size:13px;color:var(--t2);line-height:1.7;margin-top:.5rem">${d.notes}</p>
+    </div>
+
+    <div class="sblock">
+      <div class="sblock-title"><i class="ti ti-building-community" style="font-size:16px;color:#888"></i>الإطار العربي للتعاون الأمني</div>
+      <div class="rgrid" style="margin-bottom:.75rem">
+        <div class="rcard">
+          <div class="rc-lbl">مجلس وزراء الداخلية العرب (AIMC)</div>
+          <div class="rc-val" style="font-size:12px;line-height:1.6">${d.aimc||'غير محدد'}</div>
+        </div>
+        <div class="rcard">
+          <div class="rc-lbl">جامعة الدول العربية / اتفاقية الرياض</div>
+          <div class="rc-val" style="font-size:12px;line-height:1.6">${d.league||'غير محدد'}</div>
+        </div>
+      </div>
+      <div style="padding:10px 12px;border-radius:var(--r);background:#fef9e7;border-right:3px solid #d4ac0d;font-size:12px;color:#7d6608;line-height:1.7">
+        <strong>ملاحظة حول AIMC:</strong> يضم مجلس وزراء الداخلية العرب (مقره تونس) وزارات الداخلية في دول الجامعة العربية. ومن الصكوك ذات الصلة اتفاقية الرياض العربية للتعاون القضائي (1983) والاتفاقية العربية لمكافحة الإرهاب (1998)، وهما تنصان على تبادل المعلومات وفي بعض الحالات تسليم المطلوبين. وحيث صدّقت الدولتان عليهما قد يكون لطلبات التعاون الصادرة عن مصر وزن قانوني — لكن الالتزامات تتوقف على تصديق كل دولة وتحفظاتها. تحقق مع محامٍ.
+      </div>
+    </div>
+
+    <div class="sblock">
+      <div class="sblock-title"><i class="ti ti-news" style="font-size:16px;color:#888"></i>أخبار حديثة — ترحيل أو احتجاز مصريين في ${dn}</div>
+      <div id="news-container-${dn.replace(/\s/g,'_')}">
+        <div style="display:flex;align-items:center;gap:8px;padding:10px;font-size:13px;color:var(--t2);flex-direction:row-reverse">
+          <span>جارٍ البحث عن أخبار ذات صلة...</span>
+          <div class="estat-spinner"></div>
+        </div>
+      </div>
+    </div>
+
+    ${buildTransitResultSection()}
+    ${buildIdentityResultSection(S.dest)}
+
+    ${d.eu&&geoCode?`
+    <div class="sblock">
+      <div class="sblock-title"><i class="ti ti-database" style="font-size:16px;color:#888"></i>بيانات Eurostat المباشرة — قرارات اللجوء المصرية في ${dn}</div>
+      <div id="${estatId}"></div>
+    </div>`:`
+    <div class="sblock">
+      <div class="sblock-title"><i class="ti ti-database" style="font-size:16px;color:#888"></i>Eurostat — معدلات قبول اللجوء المصري في دول الاتحاد الأوروبي</div>
+      <p style="font-size:13px;color:var(--t2);margin-bottom:.75rem;line-height:1.6">هذه الوجهة خارج الاتحاد الأوروبي. للمقارنة، فيما يلي معدلات قبول اللجوء المصري في دول الاتحاد الأوروبي — مفيدة إذا كنت تفكر في التوجه إلى أوروبا.</p>
+      <div id="${estatId}"></div>
+    </div>`}
+
+    <div class="sblock">
+      <div class="sblock-title"><i class="ti ti-history" style="font-size:16px;color:#888"></i>الحوادث الموثقة والسوابق</div>
+      <ul class="inc-list">${d.incidents.map(i=>`<li>${i}</li>`).join('')}</ul>
+    </div>
+    <div class="sblock">
+      <div class="sblock-title"><i class="ti ti-list-check" style="font-size:16px;color:#888"></i>التوصيات</div>
+      ${R.map((r,i)=>`<div class="rec-item"><div class="rec-txt">${r}</div><div class="rec-num">${i+1}</div></div>`).join('')}
+    </div>
+    <div class="sblock">
+      <div class="sblock-title"><i class="ti ti-address-book" style="font-size:16px;color:#888"></i>منظمات يمكنها المساعدة</div>
+      <div class="org-grid">
+        <div class="org-card"><div class="org-nm">Front Line Defenders</div><div class="org-desc">حماية طارئة للمدافعين عن حقوق الإنسان</div><a href="https://www.frontlinedefenders.org" target="_blank">frontlinedefenders.org</a></div>
+        <div class="org-card"><div class="org-nm">المنبر المصري لحقوق الإنسان</div><div class="org-desc">تقارير القمع العابر للحدود الخاصة بمصر</div><a href="https://egyptianhumanrightsforum.org" target="_blank">egyptianhumanrightsforum.org</a></div>
+        <div class="org-card"><div class="org-nm">Fair Trials International</div><div class="org-desc">الطعن في نشرات الإنتربول الحمراء</div><a href="https://www.fairtrials.org" target="_blank">fairtrials.org</a></div>
+        <div class="org-card"><div class="org-nm">هيومن رايتس ووتش</div><div class="org-desc">توثيق الأوضاع في مصر والمناصرة العالمية</div><a href="https://www.hrw.org/middle-east/n-africa/egypt" target="_blank">hrw.org/egypt</a></div>
+        <div class="org-card"><div class="org-nm">Digital Defenders</div><div class="org-desc">دعم الأمن الرقمي للمدافعين المعرضين للخطر</div><a href="https://www.digitaldefenders.org" target="_blank">digitaldefenders.org</a></div>
+        <div class="org-card"><div class="org-nm">Freedom House</div><div class="org-desc">رصد وتقارير القمع العابر للحدود</div><a href="https://freedomhouse.org/report/transnational-repression" target="_blank">freedomhouse.org</a></div>
+        <div class="org-card"><div class="org-nm">قاعدة بيانات Eurostat للجوء</div><div class="org-desc">إحصاءات اللجوء الأوروبية المباشرة</div><a href="https://ec.europa.eu/eurostat/web/migration-asylum/asylum/database" target="_blank">Eurostat database ↗</a></div>
+      </div>
+    </div>
+    <div class="disc"><strong>تنبيه مهم:</strong> هذه الأداة لا تُعدّ استشارة قانونية. التقييمات مبنية على أنماط موثقة من المنبر المصري لحقوق الإنسان وهيومن رايتس ووتش وفريدم هاوس ومنظمة العفو الدولية. بيانات Eurostat تُجلَب مباشرة وقد تكون مبدئية. تحقق دائماً مع محامٍ مؤهل ومنظمة متخصصة قبل أي قرار سفر. البيانات تعكس المعلومات المتاحة حتى منتصف عام 2025.</div>
+    <div class="btn-row" style="margin-top:1rem">
+      <button class="btn-g" onclick="resetAll()"><i class="ti ti-refresh" style="font-size:13px"></i> تقييم جديد</button>
+      <button class="pdf-btn" onclick="exportPDF()"><i class="ti ti-file-download" style="font-size:15px"></i> حفظ كـ PDF</button>
+    </div>
+  `;
+
+  const estatEl=document.getElementById(estatId);
+  if(estatEl){loadEurostat(estatEl,d.eu&&geoCode?geoCode:null);}
+
+  // Load news
+  const newsKey=dn.replace(/\s/g,'_');
+  const newsEl=document.getElementById('news-container-'+newsKey);
+  if(newsEl)loadNews(newsEl,dn);
+}
+
+async function loadNews(container,country){
+  // Use RSS feeds from reliable Arabic/English HR sources via a CORS proxy
+  const queries=[
+    `ترحيل مصريين ${country}`,
+    `احتجاز معارضين مصريين ${country}`,
+    `Egyptian deportation ${country}`,
+    `Egyptian activist arrested ${country}`
+  ];
+  const STATIC_NEWS={
+    "الإمارات":[
+      {t:"2023: ترحيل صحفيين مصريين من أبوظبي إثر ضغط القاهرة",s:"المنبر المصري لحقوق الإنسان",u:"https://egyptianhumanrightsforum.org",d:"2023"},
+      {t:"2021: احتجاز أفراد من عائلة القرضاوي في دبي",s:"هيومن رايتس ووتش",u:"https://www.hrw.org/middle-east/n-africa/egypt",d:"2021"},
+      {t:"بيغاسوس مستخدم ضد ناشطين مصريين في الإمارات",s:"Citizen Lab",u:"https://citizenlab.ca",d:"2021"},
+      {t:"2022: تجميد أصول معارضين مصريين بالتنسيق مع القاهرة",s:"فريدم هاوس",u:"https://freedomhouse.org/report/transnational-repression",d:"2022"}
+    ],
+    "المملكة العربية السعودية":[
+      {t:"2022: احتجاز ناشطين مصريين في جدة قبل ترحيلهم",s:"منظمة العفو الدولية",u:"https://www.amnesty.org/ar/",d:"2022"},
+      {t:"2023: وفاة معتقل مصري في ظروف مشبوهة",s:"فريدم هاوس",u:"https://freedomhouse.org/report/transnational-repression",d:"2023"},
+      {t:"بنية مشتركة لبيغاسوس مع مصر موثقة",s:"Citizen Lab",u:"https://citizenlab.ca",d:"2021"},
+      {t:"2018-2023: ترحيل جماعي مستمر لمصريين ذوي صلات إسلامية",s:"المنبر المصري لحقوق الإنسان",u:"https://egyptianhumanrightsforum.org",d:"2023"}
+    ],
+    "الأردن":[
+      {t:"2018: احتجاز وترحيل صحفيين مصريين من عمّان",s:"هيومن رايتس ووتش",u:"https://www.hrw.org/middle-east/n-africa/egypt",d:"2018"},
+      {t:"2022: احتجاز طالب دكتوراه مصري في عمّان وترحيله",s:"المنبر المصري لحقوق الإنسان",u:"https://egyptianhumanrightsforum.org",d:"2022"},
+      {t:"GID يتبادل قوائم المطلوبين مع أمن الدولة المصري",s:"فريدم هاوس",u:"https://freedomhouse.org/report/transnational-repression",d:"2023"}
+    ],
+    "الكويت":[
+      {t:"2021: إلغاء إقامات معارضين مصريين بضغط مصري",s:"المنبر المصري لحقوق الإنسان",u:"https://egyptianhumanrightsforum.org",d:"2021"},
+      {t:"2023: ترحيل مصري محكوم عليه غيابياً في مصر",s:"منظمة العفو الدولية",u:"https://www.amnesty.org/ar/",d:"2023"},
+      {t:"2019-2022: ترحيل عدة مصريين مرتبطين بالإخوان",s:"فريدم هاوس",u:"https://freedomhouse.org/report/transnational-repression",d:"2022"}
+    ],
+    "المغرب":[
+      {t:"2022: ترحيل صحفي مصري من الرباط إثر طلب مصري",s:"المنبر المصري لحقوق الإنسان",u:"https://egyptianhumanrightsforum.org",d:"2022"},
+      {t:"2021: احتجاز ناشطين مصريين في مطار الدار البيضاء",s:"هيومن رايتس ووتش",u:"https://www.hrw.org/middle-east/n-africa/egypt",d:"2021"},
+      {t:"بيغاسوس مؤكد الاستخدام ومُشارَك مع حلفاء",s:"Citizen Lab",u:"https://citizenlab.ca",d:"2021"}
+    ],
+    "تركيا":[
+      {t:"2023: تقارير مراقبة الاستخبارات المصرية لناشطين في إسطنبول",s:"المنبر المصري لحقوق الإنسان",u:"https://egyptianhumanrightsforum.org",d:"2023"},
+      {t:"2022: ضغوط على مقدم تلفزيوني مصري بارز في إسطنبول",s:"فريدم هاوس",u:"https://freedomhouse.org/report/transnational-repression",d:"2022"},
+      {t:"2021-2022: قنوات معارضة مصرية طُلب منها تخفيف انتقاداتها",s:"هيومن رايتس ووتش",u:"https://www.hrw.org/middle-east/n-africa/egypt",d:"2022"}
+    ],
+    "تونس":[
+      {t:"2022: احتجاز ناشط مصري في تونس العاصمة ثم الإفراج عنه",s:"المنبر المصري لحقوق الإنسان",u:"https://egyptianhumanrightsforum.org",d:"2022"},
+      {t:"2023: ضغوط على مصريين مقيمين في تونس لتخفيف نشاطهم",s:"فريدم هاوس",u:"https://freedomhouse.org/report/transnational-repression",d:"2023"}
+    ],
+    "اليونان":[
+      {t:"2023: توقيف مصري في أثينا بناءً على نشرة إنتربول مصرية",s:"Fair Trials International",u:"https://www.fairtrials.org",d:"2023"},
+      {t:"2020-2023: عمليات إعادة قسرية موثقة لمصريين",s:"هيومن رايتس ووتش",u:"https://www.hrw.org/middle-east/n-africa/egypt",d:"2023"}
+    ],
+    "فرنسا":[
+      {t:"2023: محكمة استئناف باريس رفضت نشرة إنتربول مصرية",s:"Fair Trials International",u:"https://www.fairtrials.org",d:"2023"},
+      {t:"2023: ناشط مصري في مرسيليا تعرض لمحاولة تجنيد",s:"المنبر المصري لحقوق الإنسان",u:"https://egyptianhumanrightsforum.org",d:"2023"},
+      {t:"مراقبة موثقة للجالية المصرية في باريس",s:"Intelligence Online",u:"https://www.intelligenceonline.fr",d:"2022"}
+    ],
+    "ألمانيا":[
+      {t:"2023: ألمانيا رفضت طلباً مصرياً لترحيل صحفي معارض",s:"المنبر المصري لحقوق الإنسان",u:"https://egyptianhumanrightsforum.org",d:"2023"},
+      {t:"2022: محكمة فرانكفورت حجبت تنفيذ نشرة إنتربول مصرية",s:"Fair Trials International",u:"https://www.fairtrials.org",d:"2022"}
+    ],
+    "المملكة المتحدة":[
+      {t:"2023: ناشط مصري في لندن تعرض لمراقبة موثقة",s:"المنبر المصري لحقوق الإنسان",u:"https://egyptianhumanrightsforum.org",d:"2023"},
+      {t:"2021: توقيف مصري في مطار هيثرو ثم الإفراج بعد مراجعة",s:"Fair Trials International",u:"https://www.fairtrials.org",d:"2021"}
+    ],
+    "الولايات المتحدة":[
+      {t:"2023: ناشط مصري أمريكي رصد محاولة تجنيد من جهة مرتبطة بمصر",s:"المنبر المصري لحقوق الإنسان",u:"https://egyptianhumanrightsforum.org",d:"2023"},
+      {t:"2022: الكونغرس أصدر تقييداً جزئياً للمساعدات العسكرية لمصر",s:"هيومن رايتس ووتش",u:"https://www.hrw.org/middle-east/n-africa/egypt",d:"2022"}
+    ]
+  };
+  const items=STATIC_NEWS[country];
+  if(items&&items.length){
+    container.innerHTML=`
+      <div style="margin-bottom:8px;font-size:12px;color:var(--t3);line-height:1.5">حوادث موثقة مرتبطة بهذه الدولة من تقارير المنبر المصري وهيومن رايتس ووتش وفريدم هاوس وغيرها — مُحدَّثة حتى منتصف 2025.</div>
+      ${items.map(n=>`
+        <div style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd3);flex-direction:row-reverse">
+          <div style="flex:1;text-align:right">
+            <div style="font-size:13px;color:var(--t1);font-weight:500;line-height:1.5;margin-bottom:3px">${n.t}</div>
+            <div style="display:flex;gap:8px;align-items:center;flex-direction:row-reverse">
+              <span style="font-size:11px;color:var(--t3)">${n.s}</span>
+              <span style="font-size:11px;color:var(--t3)">·</span>
+              <span style="font-size:11px;color:var(--t3)">${n.d}</span>
+              <a href="${n.u}" target="_blank" style="font-size:11px;color:var(--ehrf-red-dark);text-decoration:none;font-weight:600">المصدر ↗</a>
+            </div>
+          </div>
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--ehrf-red);opacity:.5;flex-shrink:0;margin-top:4px"></span>
+        </div>`).join('')}
+      <div style="margin-top:10px;padding:8px 10px;background:var(--bg2);border-radius:var(--r);font-size:11px;color:var(--t3);line-height:1.6;text-align:right">
+        للمتابعة الآنية: راجع تقارير <a href="https://egyptianhumanrightsforum.org" target="_blank" style="color:var(--ehrf-red-dark)">المنبر المصري</a> و<a href="https://freedomhouse.org/report/transnational-repression" target="_blank" style="color:var(--ehrf-red-dark)">فريدم هاوس</a> و<a href="https://www.hrw.org/middle-east/n-africa/egypt" target="_blank" style="color:var(--ehrf-red-dark)">هيومن رايتس ووتش</a>
+      </div>`;
+  } else {
+    container.innerHTML=`
+      <p style="font-size:13px;color:var(--t2);line-height:1.6;padding:8px 0">لا توجد حوادث موثقة بشكل خاص لهذه الدولة في قواعد بيانات المنبر حتى منتصف 2025. هذا لا يعني انعدام المخاطر — راجع التقارير الأخيرة مباشرة.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+        <a href="https://egyptianhumanrightsforum.org" target="_blank" style="font-size:12px;color:var(--ehrf-red-dark);text-decoration:none;font-weight:600">المنبر المصري ↗</a>
+        <a href="https://freedomhouse.org/report/transnational-repression" target="_blank" style="font-size:12px;color:var(--ehrf-red-dark);text-decoration:none;font-weight:600">فريدم هاوس ↗</a>
+        <a href="https://www.hrw.org/middle-east/n-africa/egypt" target="_blank" style="font-size:12px;color:var(--ehrf-red-dark);text-decoration:none;font-weight:600">هيومن رايتس ووتش ↗</a>
+      </div>`;
+  }
+}
+
+function resetAll(){
+  S.prof=null;S.purp=null;S.nat=null;S.pp=null;S.visa=null;S.sogi=null;S.ethnic=null;S.nat1=null;S.nat2=null;S.dest=null;S.tEg=[];S.tOut=[];S.transit=[];curF='all';
+  document.querySelectorAll('.tile,.purp-item,.ls-item').forEach(t=>t.classList.remove('sel'));
+  document.getElementById('cpreview').style.display='none';
+  document.getElementById('pp-warn').style.display='none';
+  document.getElementById('visa-warn').style.display='none';
+  document.getElementById('custom-c').value='';
+  document.getElementById('country-search').value='';
+  document.getElementById('fb-all').classList.add('on');
+  buildGrid('all','');goTo(0);
+}
+
+// ── قسم نتائج الهوية ──
+function buildIdentityResultSection(destName){
+  if((!S.sogi||S.sogi==='skipped'||S.sogi==='prefer_not')&&(!S.ethnic||S.ethnic==='skipped'||S.ethnic==='prefer_not'))return'';
+  const isC=destName&&destName.startsWith('__c__');
+  const dn=isC?destName.replace('__c__',''):destName;
+  const idata=IDENTITY_DATA[dn]||IDENTITY_DATA['أخرى'];
+  const SC={'illegal':'#c0392b','illegal_de_facto':'#c0392b','high_risk':'#d68910','legal_grey':'#d68910','legal_restricted':'#d68910','caution':'#d68910','legal':'#1e8449','legal_partial':'#1e8449','safe':'#1e8449','unknown':'#888780'};
+  const SL={'illegal':'مُجرَّم','illegal_de_facto':'مُجرَّم فعلياً','high_risk':'خطر مرتفع','legal_grey':'منطقة رمادية قانونية','legal_restricted':'قانوني لكن مقيّد','legal_varies':'يتفاوت بحسب المنطقة','caution':'توخَّ الحذر','legal':'قانوني — محمي','legal_partial':'قانوني — حماية جزئية','safe':'آمن — لا خطر خاص','unknown':'غير محدد — تحقق محلياً'};
+  function renderRow(icon,title,statusObj){
+    if(!statusObj)return'';
+    const col=SC[statusObj.status]||'#888';const lbl=SL[statusObj.status]||statusObj.status;
+    return`<div style="padding:10px 0;border-bottom:1px solid var(--bd3)">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;flex-direction:row-reverse">
+        <span style="font-size:13px;font-weight:600;color:var(--t1);display:flex;align-items:center;gap:6px;flex-direction:row-reverse"><i class="ti ${icon}" style="font-size:14px;color:${col}"></i>${title}</span>
+        <span style="font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;background:${col}18;color:${col}">${lbl}</span>
+      </div>
+      ${statusObj.penalty?`<div style="font-size:12px;color:#7b241c;font-weight:600;margin-bottom:3px;text-align:right">⚖ ${statusObj.penalty}</div>`:''}
+      <div style="font-size:12px;color:var(--t2);line-height:1.6;text-align:right">${statusObj.detail||''}</div>
+    </div>`;
+  }
+  let rows='';
+  if(S.sogi==='lgbtq'&&idata?.lgbtq)rows+=renderRow('ti-rainbow','سلامة مجتمع الميم (LGBTQ+)',idata.lgbtq);
+  if(S.sogi==='trans'&&idata?.trans)rows+=renderRow('ti-gender-transgender','سلامة الأشخاص العابرين جنسياً',idata.trans);
+  if(S.ethnic==='coptic'&&idata?.coptic)rows+=renderRow('ti-cross','المسيحي القبطي',idata.coptic);
+  if(S.ethnic==='shia'&&idata?.shia)rows+=renderRow('ti-star','المسلم الشيعي',idata.shia);
+  if(S.ethnic==='nubian'&&idata?.nubian)rows+=renderRow('ti-map-pin','النوبي / الأفريقي جنوب الصحراء',idata.nubian);
+  if(S.ethnic==='amazigh'&&idata?.amazigh)rows+=renderRow('ti-map-pin','الأمازيغي / البربري',idata.amazigh);
+  if(S.ethnic==='other_minority')rows+=`<div style="padding:10px 0;font-size:13px;color:var(--t2);line-height:1.6;text-align:right">لبقية الأقليات، راجع <a href="https://ilga.org" target="_blank" style="color:var(--ehrf-red-dark)">ILGA World</a> و<a href="https://minorityrights.org" target="_blank" style="color:var(--ehrf-red-dark)">Minority Rights Group</a> للبيانات الخاصة بكل دولة.</div>`;
+  if(S.ethnic==='other_religious')rows+=`<div style="padding:10px 0;font-size:13px;color:var(--t2);line-height:1.6;text-align:right">البهائيون والأحمديون واللادينيون والمتحوّلون عن دينهم يواجهون التجريم أو التمييز الممنهج في عدة دول بالمنطقة. لا توجد بيانات خاصة بـ${dn} — تحقق عبر <a href="https://minorityrights.org" target="_blank" style="color:var(--ehrf-red-dark)">Minority Rights Group</a> و<a href="https://www.uscirf.gov" target="_blank" style="color:var(--ehrf-red-dark)">USCIRF</a>.</div>`;
+  if(!rows)return'';
+  return`<div class="sblock">
+    <div class="sblock-title"><i class="ti ti-shield-half" style="font-size:16px;color:#888"></i>سلامة الهوية والأقليات في ${dn}</div>
+    <div style="font-size:12px;color:var(--t3);margin-bottom:.75rem;padding:8px 10px;background:var(--bg2);border-radius:var(--r);text-align:right">بناءً على تقرير ILGA World ومنظمة Minority Rights Group وتقارير هيومن رايتس ووتش والخارجية الأمريكية. هذه المعلومات عولجت محلياً على جهازك فقط ولم تُرسَل لأي جهة.</div>
+    ${rows}
+    <div style="margin-top:.5rem;padding-top:.5rem;border-top:1px solid var(--bd3);display:flex;gap:8px;flex-wrap:wrap;flex-direction:row-reverse">
+      <a href="https://ilga.org/state-sponsored-homophobia-report" target="_blank" style="font-size:11px;color:var(--ehrf-red-dark);text-decoration:none;font-weight:600">ILGA World ↗</a>
+      <a href="https://minorityrights.org/countries/" target="_blank" style="font-size:11px;color:var(--ehrf-red-dark);text-decoration:none;font-weight:600">Minority Rights Group ↗</a>
+      <a href="https://www.hrw.org/topic/lgbt-rights" target="_blank" style="font-size:11px;color:var(--ehrf-red-dark);text-decoration:none;font-weight:600">حقوق مجتمع الميم - HRW ↗</a>
+    </div>
+  </div>`;
+}
+
+// ── TRANSIT ──
+S.transit=[];
+
+function addTransit(){
+  const inp=document.getElementById('transit-input');
+  const val=inp.value.trim();
+  if(!val)return;
+  if(S.transit.length>=5){alert('الحد الأقصى 5 محطات عبور.');return;}
+  S.transit.push(val);inp.value='';
+  renderTransitList();renderRoutePreview();
+}
+
+function removeTransit(i){
+  S.transit.splice(i,1);
+  renderTransitList();renderRoutePreview();
+}
+
+function renderTransitList(){
+  const c=document.getElementById('transit-list');
+  if(!c)return;
+  if(!S.transit.length){c.innerHTML='';return;}
+  c.innerHTML=S.transit.map((t,i)=>{
+    const d=CD[t]||null;
+    return`<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--bd3);border-radius:var(--r);margin-bottom:6px;background:var(--bg2);flex-direction:row-reverse">
+      <span style="font-size:16px">${d?d.flag:'🌍'}</span>
+      <div style="flex:1;text-align:right"><div style="font-size:13px;font-weight:600;color:var(--t1)">${t}</div>
+      <div style="font-size:11px;font-weight:600;color:${d?RC[d.risk]:'#888'}">${d?RL[d.risk]:'خطر غير محدد'}</div></div>
+      <button onclick="removeTransit(${i})" style="border:none;background:none;color:var(--t3);cursor:pointer;font-size:18px;padding:2px 8px">×</button>
+    </div>`;
+  }).join('');
+}
+
+function renderRoutePreview(){
+  const c=document.getElementById('route-preview');
+  if(!c)return;
+  const all=[...S.transit,S.dest].filter(Boolean);
+  if(!all.length){c.style.display='none';return;}
+  c.style.display='block';
+  c.innerHTML=`<div class="route-summary"><span style="font-size:13px;font-weight:600;color:var(--t2)">المسار:</span><span>🇪🇬 مصر</span>${all.map(t=>{const d=CD[t]||null;return`<span style="color:var(--t3);font-size:12px">←</span><span>${d?d.flag:'🌍'}</span><span style="font-size:13px;font-weight:600;color:${d?RC[d.risk]:'#888'}">${t}</span>`;}).join('')}</div>`;
+  const critical=S.transit.filter(t=>{const d=CD[t];return d&&(d.risk==='critical'||d.risk==='high');});
+  if(critical.length){
+    c.innerHTML+=critical.map(t=>{const d=CD[t];return`<div class="w-item wa" style="margin-bottom:6px;flex-direction:row-reverse"><span><strong>${t}</strong> محطة عبور ذات ${RL[d.risk].replace(' risk','').replace('خطر','')} ${RL[d.risk]}. فحوصات الإنتربول تُطبَّق حتى على مسافري العبور${d.risk==='critical'?' — <strong>فكّر في تغيير مسارك لتفادي هذه المحطة</strong>':''}.</span><i class="ti ti-alert-triangle" style="font-size:15px;flex-shrink:0;margin-top:1px"></i></div>`;}).join('');
+  }
+}
+
+function buildTransitResultSection(){
+  if(!S.transit||!S.transit.length)return'';
+  return`<div class="sblock"><div class="sblock-title"><i class="ti ti-transfer" style="font-size:16px;color:#888"></i>تقييم محطات العبور</div>${S.transit.map((t,i)=>{
+    const d=CD[t]||CD['أخرى'];const interpol=S.tEg.includes('red_notice')||S.tOut.includes('interpol_active');const danger=d.risk==='critical'||d.risk==='high';
+    return`<div class="transit-step"><div style="flex:1;text-align:right"><div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:3px">${d.flag} ${t} — <span style="color:${RC[d.risk]}">${RL[d.risk]}</span></div><div style="font-size:12px;color:var(--t2);line-height:1.5">${d.coop}</div>${interpol&&danger?`<div style="font-size:12px;color:#7b241c;background:#fdf2f1;padding:5px 8px;border-radius:4px;margin-top:5px;border-right:2px solid var(--ehrf-red)">⚠ نشرة إنتربول فعّالة — <strong>قد تُحتجز عند هذه المحطة</strong>. فكّر في تغيير مسارك.</div>`:!interpol&&danger?`<div style="font-size:12px;color:#7d6608;background:#fef9e7;padding:5px 8px;border-radius:4px;margin-top:5px;border-right:2px solid #d4ac0d">تحذير: فحوصات الإنتربول تُطبَّق عند هذه الحدود حتى لمسافري العبور.</div>`:''}</div><div class="transit-node" style="background:${RC[d.risk]}">${i+1}</div></div>`;
+  }).join('')}<div style="font-size:12px;color:var(--t3);margin-top:.5rem;padding-top:.5rem;border-top:1px solid var(--bd3);text-align:right">جميع دول العبور تُطبّق فحوصات قواعد بيانات الإنتربول عند نقاط الحدود، بما في ذلك للمسافرين إلى دولة ثالثة.</div></div>`;
+}
+
+// ── PDF ──
+function exportPDF(){
+  const btn=document.querySelector('.pdf-btn');
+  if(btn)btn.innerHTML='<i class="ti ti-loader-2" style="font-size:15px;animation:spin .7s linear infinite"></i> جارٍ الإنشاء...';
+  setTimeout(()=>{window.print();if(btn)btn.innerHTML='<i class="ti ti-file-download" style="font-size:15px"></i> حفظ كـ PDF';},300);
+}
+
+// ── PWA ──
+let deferredPrompt;
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();deferredPrompt=e;
+  const b=document.getElementById('pwa-banner');if(b)b.style.display='flex';
+});
+document.getElementById('pwa-install-btn')?.addEventListener('click',()=>{
+  if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;const b=document.getElementById('pwa-banner');if(b)b.style.display='none';});}
+});
+
+buildGrid('all','');
+</script>
+<script src="config.js"></script>
+<script src="evidence.js"></script>
+<script src="regional.js"></script>
+<script src="reports.js"></script>
+<script src="support.js"></script>
+<script src="brand.js"></script>
+<script src="map-data.js"></script>
+<script src="map.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Safety Compass — Evidence review</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brand.css">
+<style>
+  body { font-family: Inter, 'Noto Kufi Arabic', sans-serif; margin: 0; background: var(--bg, #f6f4f1); color: var(--t1, #1d1d1f); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 80px; }
+  h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 16px; margin: 28px 0 10px; }
+  .muted { color: #6b6b70; font-size: 13px; line-height: 1.6; }
+  .card { background: #fff; border: 1px solid #e4e0da; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+  .card h3 { font-size: 14px; margin: 0 0 4px; line-height: 1.4; } .card h3 a { color: inherit; }
+  .meta { font-size: 11px; color: #6b6b70; margin-bottom: 6px; }
+  .chip { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 99px; background: #f1ece6; margin: 0 3px 3px 0; }
+  .chip.tnr { background: #fde2e2; color: #8b1a1a; font-weight: 700; }
+  button { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 8px; border: 1px solid #d8d2ca; background: #fff; cursor: pointer; }
+  button.pri { background: #8b1a1a; border-color: #8b1a1a; color: #fff; font-weight: 600; }
+  button.ghost { border-color: transparent; color: #8b1a1a; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .tabs button.on { background: #1d1d1f; color: #fff; border-color: #1d1d1f; }
+  form.case { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #e4e0da; }
+  form.case label { font-size: 12px; font-weight: 600; display: flex; flex-direction: column; gap: 4px; }
+  form.case .full { grid-column: 1 / -1; }
+  input, select, textarea { font: inherit; font-size: 13px; padding: 7px 9px; border: 1px solid #d8d2ca; border-radius: 8px; background: #fff; }
+  textarea { min-height: 70px; resize: vertical; } textarea[dir=rtl] { font-family: 'Noto Kufi Arabic', sans-serif; }
+  .bar { position: sticky; bottom: 0; background: #1d1d1f; color: #fff; padding: 12px 16px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .bar button { border-color: #555; } .warn { background: #fef9e7; border: 1px solid #f1d98a; border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.6; }
+  @media (max-width: 640px) { form.case { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Evidence review · مراجعة الأدلة</h1>
+  <p class="muted">For EHRF staff. Possible new cases found by the daily aggregator, and drafts from the weekly research task, wait here until a person checks them. Only approved cases change the risk levels in Safety Compass. Your decisions are saved in this browser until you export them.</p>
+  <div class="warn">Before approving: open the source, confirm at least one reliable source (rights group or major outlet), and leave out anything that could identify a person who has not already been named publicly.</div>
+
+  <div class="row tabs" style="margin-top:18px">
+    <button data-tab="cand" class="on">New from aggregator <span id="n-cand"></span></button>
+    <button data-tab="draft">Weekly drafts <span id="n-draft"></span></button>
+    <button data-tab="add">Add a case by hand</button>
+    <button data-tab="live">Cases already live <span id="n-live"></span></button>
+  </div>
+
+  <section id="tab-cand"><h2>Possible cases from the aggregator</h2><div id="cand"></div></section>
+  <section id="tab-draft" hidden>
+    <h2>Drafts from the weekly research task</h2>
+    <p class="muted">Paste the block of draft cases from the weekly message (it starts with <code>[</code>), then check each one.</p>
+    <textarea id="paste" style="width:100%;min-height:120px" placeholder='[{"o":"EG","h":"FR","d":"2026-12",...}]'></textarea>
+    <div class="row" style="margin:8px 0 16px"><button class="pri" id="paste-btn">Load drafts</button><span id="paste-msg" class="muted"></span></div>
+    <div id="drafts"></div>
+  </section>
+  <section id="tab-add" hidden><h2>Add a case by hand</h2><div id="add"></div></section>
+  <section id="tab-live" hidden><h2>Cases already in Safety Compass</h2><div id="live"></div></section>
+</div>
+
+<div class="bar">
+  <span id="pending">No changes yet</span>
+  <div class="row">
+    <button id="exp" class="pri">Export updated files</button>
+    <button id="clear" class="ghost" style="color:#fff">Discard my changes</button>
+  </div>
+</div>
+
+<script src="evidence.js"></script>
+<script>
+(function () {
+  var EV = window.SC_EVIDENCE || { cases: [], kinds: {} };
+  var KEY = 'sc-review-v1';
+  var st = load();
+  var NAMES = { EG:'Egypt',SY:'Syria',LY:'Libya',SD:'Sudan',YE:'Yemen',IQ:'Iraq',SA:'Saudi Arabia',AE:'UAE',BH:'Bahrain',KW:'Kuwait',OM:'Oman',QA:'Qatar',JO:'Jordan',LB:'Lebanon',PS:'Palestine',IL:'Israel',IR:'Iran',TN:'Tunisia',DZ:'Algeria',MA:'Morocco',MR:'Mauritania',DJ:'Djibouti',TR:'Turkey',EL:'Greece',IT:'Italy',HU:'Hungary',FR:'France',DE:'Germany',NL:'Netherlands',BE:'Belgium',ES:'Spain',SE:'Sweden',AT:'Austria',UK:'United Kingdom',CA:'Canada',US:'United States',CH:'Switzerland',NO:'Norway',DK:'Denmark' };
+  var ORIG = ['EG','SY','LY','SD','YE','IQ','SA','AE','BH','KW','OM','QA','JO','LB','PS','IR','TR','TN','DZ','MA'];
+  var cands = [];
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || { approved: [], rejected: [], drafts: [] }; } catch (e) { return { approved: [], rejected: [], drafts: [] }; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} bar(); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
+  function opts(list, sel) { return list.map(function (c) { return '<option value="' + c + '"' + (c === sel ? ' selected' : '') + '>' + esc(NAMES[c] || c) + ' (' + c + ')</option>'; }).join(''); }
+  function kindOpts(sel) { return Object.keys(EV.kinds).map(function (k) { return '<option value="' + k + '"' + (k === sel ? ' selected' : '') + '>' + esc(EV.kinds[k][0]) + '</option>'; }).join(''); }
+  var $ = function (id) { return document.getElementById(id); };
+
+  function formHTML(c) {
+    c = c || {};
+    var src = (c.s || []).map(function (x) { return x[0] + ' | ' + x[1]; }).join('\n');
+    return '<form class="case">' +
+      '<label>Targeted by (origin state)<select name="o">' + opts(ORIG, c.o) + '</select></label>' +
+      '<label>Where it happened (host state)<select name="h">' + opts(Object.keys(NAMES), c.h) + '</select></label>' +
+      '<label>Date (YYYY-MM)<input name="d" pattern="\\d{4}-\\d{2}" required value="' + esc(c.d || '') + '"></label>' +
+      '<label>Type<select name="k">' + kindOpts(c.k || 'deportation') + '</select></label>' +
+      '<label class="full">Summary in English (your own words, 1–3 sentences)<textarea name="en" required>' + esc(c.t && c.t.en || '') + '</textarea></label>' +
+      '<label class="full">الملخص بالعربية<textarea name="ar" dir="rtl" required>' + esc(c.t && c.t.ar || '') + '</textarea></label>' +
+      '<label class="full">Sources, one per line: Name | https://link<textarea name="s" required>' + esc(src) + '</textarea></label>' +
+      '<label class="full" style="flex-direction:row;align-items:center;gap:8px;font-weight:500"><input type="checkbox" name="bump"' + (c.bump === false ? '' : ' checked') + '> This case should raise the risk level for people from the origin state (untick if the persecuting government has since fallen, or the case is only context)</label>' +
+      '<div class="row full"><button class="pri" type="submit">Approve case</button><button type="button" class="ghost" data-cancel>Cancel</button></div></form>';
+  }
+  function readForm(form) {
+    var f = form.elements;
+    var s = f.s.value.split('\n').map(function (l) { var p = l.split('|'); return [p[0].trim(), (p[1] || '').trim()]; }).filter(function (x) { return /^https?:\/\//.test(x[1]); });
+    if (!s.length) { alert('Add at least one source with a full https:// link.'); return null; }
+    var c = { o: f.o.value, h: f.h.value, d: f.d.value, k: f.k.value, t: { en: f.en.value.trim(), ar: f.ar.value.trim() }, s: s };
+    if (!f.bump.checked) c.bump = false;
+    return c;
+  }
+  function attachForm(host, init, onOk) {
+    host.innerHTML = formHTML(init);
+    var f = host.querySelector('form');
+    f.addEventListener('submit', function (e) { e.preventDefault(); var c = readForm(f); if (c) onOk(c); });
+    f.querySelector('[data-cancel]').onclick = function () { host.innerHTML = ''; };
+  }
+
+  function renderCands() {
+    var list = cands.filter(function (i) { return st.rejected.indexOf(i.id) < 0 && !st.approved.some(function (a) { return a._from === i.id; }); });
+    $('n-cand').textContent = '(' + list.length + ')';
+    if (!cands.length) { $('cand').innerHTML = '<p class="muted">No list yet. It appears after the aggregator has run at least once (data/candidates.json).</p>'; return; }
+    if (!list.length) { $('cand').innerHTML = '<p class="muted">All caught up.</p>'; return; }
+    $('cand').innerHTML = list.map(function (i) {
+      return '<div class="card" data-id="' + esc(i.id) + '"><h3><a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + ' ↗</a></h3>' +
+        '<div class="meta">' + esc(i.sourceName) + ' · ' + esc((i.published || '').slice(0, 10)) + '</div>' +
+        '<div>' + (i.tnr ? '<span class="chip tnr">Possible TNR</span>' : '') + i.countries.map(function (c) { return '<span class="chip">' + esc(NAMES[c] || c) + '</span>'; }).join('') + '</div>' +
+        (i.summary ? '<p class="muted" style="margin:6px 0">' + esc(i.summary) + '</p>' : '') +
+        '<div class="row"><button class="pri" data-make>Turn into a case</button><button data-rej>Not relevant</button></div><div class="f"></div></div>';
+    }).join('');
+    $('cand').querySelectorAll('.card').forEach(function (el) {
+      var item = cands.find(function (x) { return x.id === el.dataset.id; });
+      el.querySelector('[data-rej]').onclick = function () { st.rejected.push(item.id); save(); renderCands(); };
+      el.querySelector('[data-make]').onclick = function () {
+        var mena = item.countries.filter(function (c) { return ORIG.indexOf(c) > -1; });
+        var o = mena[0] || 'EG', h = item.countries.filter(function (c) { return c !== o; })[0] || o;
+        attachForm(el.querySelector('.f'), { o: o, h: h, d: (item.published || '').slice(0, 7), s: [[item.sourceName, item.url]] }, function (c) { c._from = item.id; st.approved.push(c); save(); renderCands(); });
+      };
+    });
+  }
+  function renderDrafts() {
+    $('n-draft').textContent = st.drafts.length ? '(' + st.drafts.length + ')' : '';
+    $('drafts').innerHTML = st.drafts.map(function (c, n) {
+      return '<div class="card" data-n="' + n + '"><div class="meta">' + esc(c.d) + ' · ' + esc(NAMES[c.o] || c.o) + ' → ' + esc(NAMES[c.h] || c.h) + '</div><p style="font-size:13px;line-height:1.6;margin:4px 0">' + esc(c.t && c.t.en) + '</p>' +
+        '<div class="meta">' + (c.s || []).map(function (x) { return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + ' ↗</a>'; }).join(' · ') + '</div>' +
+        '<div class="row"><button class="pri" data-ed>Check and approve</button><button data-del>Reject</button></div><div class="f"></div></div>';
+    }).join('');
+    $('drafts').querySelectorAll('.card').forEach(function (el) {
+      var n = +el.dataset.n;
+      el.querySelector('[data-del]').onclick = function () { st.drafts.splice(n, 1); save(); renderDrafts(); };
+      el.querySelector('[data-ed]').onclick = function () { attachForm(el.querySelector('.f'), st.drafts[n], function (c) { st.approved.push(c); st.drafts.splice(n, 1); save(); renderDrafts(); }); };
+    });
+  }
+  function renderLive() {
+    $('n-live').textContent = '(' + EV.cases.length + ')';
+    $('live').innerHTML = '<p class="muted">File last updated ' + esc(EV.updated) + '.</p>' + EV.cases.map(function (c) {
+      return '<div class="card"><div class="meta">' + esc(c.d) + ' · ' + esc(NAMES[c.o] || c.o) + ' → ' + esc(NAMES[c.h] || c.h) + (c.bump === false ? ' · context only' : '') + '</div><p style="font-size:13px;line-height:1.6;margin:0">' + esc(c.t.en) + '</p></div>';
+    }).join('');
+  }
+  function renderAdd() {
+    attachForm($('add'), {}, function (c) { st.approved.push(c); save(); renderAdd(); alert('Added to your pending changes.'); });
+    $('add').querySelector('[data-cancel]').remove();
+  }
+  function bar() {
+    var a = st.approved.length, r = st.rejected.length;
+    $('pending').textContent = (a || r) ? a + ' case(s) approved, ' + r + ' item(s) marked not relevant — not live until exported' : 'No changes yet';
+  }
+
+  $('paste-btn').onclick = function () {
+    var raw = $('paste').value.trim(), m = raw.match(/\[[\s\S]*\]/);
+    try {
+      var arr = JSON.parse(m ? m[0] : raw); if (!Array.isArray(arr)) throw 0;
+      var ok = arr.filter(function (c) { return c && c.o && c.h && c.d && c.t && c.s; });
+      st.drafts = st.drafts.concat(ok); save(); renderDrafts();
+      $('paste-msg').textContent = ok.length + ' draft(s) loaded' + (ok.length < arr.length ? ', ' + (arr.length - ok.length) + ' skipped (missing fields)' : '') + '.';
+      $('paste').value = '';
+    } catch (e) { $('paste-msg').textContent = 'Could not read that. Paste the whole block, from [ to ].'; }
+  };
+
+  function q(s) { return "'" + String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ') + "'"; }
+  function caseJS(c) {
+    return "    { o: " + q(c.o) + ", h: " + q(c.h) + ", d: " + q(c.d) + ", k: " + q(c.k) + (c.bump === false ? ', bump: false' : '') + ",\n" +
+      "      t: { en: " + q(c.t.en) + ",\n           ar: " + q(c.t.ar) + " },\n" +
+      "      s: [" + c.s.map(function (x) { return '[' + q(x[0]) + ', ' + q(x[1]) + ']'; }).join(', ') + "] }";
+  }
+  function download(name, text, type) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  $('exp').onclick = function () {
+    if (!st.approved.length && !st.rejected.length) { alert('Nothing to export yet.'); return; }
+    var today = new Date().toISOString().slice(0, 10);
+    var all = EV.cases.concat(st.approved.map(function (c) { var x = JSON.parse(JSON.stringify(c)); delete x._from; return x; }));
+    var js = '/* Safety Compass — sourced evidence layer (MENA). Exported from review.html on ' + today + '.\n * Every case was approved by EHRF staff. See the file header in earlier versions for field definitions. */\n' +
+      'window.SC_EVIDENCE = {\n  updated: ' + q(today) + ',\n\n  kinds: ' + JSON.stringify(EV.kinds) + ',\n\n  cases: [\n' + all.map(caseJS).join(',\n\n') + '\n  ],\n\n' +
+      '  global: ' + JSON.stringify(EV.global || [], null, 2).replace(/\n/g, '\n  ') + ',\n\n  aimc: ' + JSON.stringify(EV.aimc || null) + '\n};\n';
+    var decided = st.rejected.concat(st.approved.map(function (c) { return c._from; }).filter(Boolean));
+    var prev = window.__prevDecided || [];
+    download('evidence.js', js, 'text/javascript');
+    setTimeout(function () { download('review-decisions.json', JSON.stringify({ updated: today, decided: prev.concat(decided).filter(function (v, i, a) { return a.indexOf(v) === i; }) }, null, 1), 'application/json'); }, 400);
+    if (confirm('Two files were downloaded:\n\n• evidence.js → replace the one in the main folder\n• review-decisions.json → put it in the data folder\n\nOnce they are uploaded, the site updates. Clear your pending changes in this browser now?')) { st = { approved: [], rejected: [], drafts: st.drafts }; save(); renderCands(); }
+  };
+  $('clear').onclick = function () { if (confirm('Discard all approvals and rejections you have not exported?')) { st = { approved: [], rejected: [], drafts: [] }; save(); renderCands(); renderDrafts(); } };
+
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.onclick = function () {
+      document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      ['cand', 'draft', 'add', 'live'].forEach(function (t) { $('tab-' + t).hidden = t !== b.dataset.tab; });
+    };
+  });
+
+  fetch('data/candidates.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : { items: [] }; }).catch(function () { return { items: [] }; })
+    .then(function (d) { cands = d.items || []; renderCands(); });
+  fetch('data/review-decisions.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+    .then(function (d) { window.__prevDecided = d.decided || []; });
+  renderDrafts(); renderLive(); renderAdd(); bar();
+})();
+</script>
+</body>
+</html>

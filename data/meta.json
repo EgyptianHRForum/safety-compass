@@ -1,0 +1,260 @@
+{
+ "generatedAt": null,
+ "windowDays": 730,
+ "itemCount": 0,
+ "tnrCount": 0,
+ "sourceCount": 0,
+ "sourcesOk": 0,
+ "countries": {
+  "EG": {
+   "en": "Egypt",
+   "ar": "مصر",
+   "region": "MENA"
+  },
+  "SY": {
+   "en": "Syria",
+   "ar": "سوريا",
+   "region": "MENA"
+  },
+  "LY": {
+   "en": "Libya",
+   "ar": "ليبيا",
+   "region": "MENA"
+  },
+  "SD": {
+   "en": "Sudan",
+   "ar": "السودان",
+   "region": "MENA"
+  },
+  "YE": {
+   "en": "Yemen",
+   "ar": "اليمن",
+   "region": "MENA"
+  },
+  "IQ": {
+   "en": "Iraq",
+   "ar": "العراق",
+   "region": "MENA"
+  },
+  "SA": {
+   "en": "Saudi Arabia",
+   "ar": "السعودية",
+   "region": "MENA"
+  },
+  "AE": {
+   "en": "UAE",
+   "ar": "الإمارات",
+   "region": "MENA"
+  },
+  "BH": {
+   "en": "Bahrain",
+   "ar": "البحرين",
+   "region": "MENA"
+  },
+  "KW": {
+   "en": "Kuwait",
+   "ar": "الكويت",
+   "region": "MENA"
+  },
+  "OM": {
+   "en": "Oman",
+   "ar": "عُمان",
+   "region": "MENA"
+  },
+  "QA": {
+   "en": "Qatar",
+   "ar": "قطر",
+   "region": "MENA"
+  },
+  "JO": {
+   "en": "Jordan",
+   "ar": "الأردن",
+   "region": "MENA"
+  },
+  "LB": {
+   "en": "Lebanon",
+   "ar": "لبنان",
+   "region": "MENA"
+  },
+  "PS": {
+   "en": "Palestine",
+   "ar": "فلسطين",
+   "region": "MENA"
+  },
+  "IL": {
+   "en": "Israel",
+   "ar": "إسرائيل",
+   "region": "MENA"
+  },
+  "IR": {
+   "en": "Iran",
+   "ar": "إيران",
+   "region": "MENA"
+  },
+  "TN": {
+   "en": "Tunisia",
+   "ar": "تونس",
+   "region": "MENA"
+  },
+  "DZ": {
+   "en": "Algeria",
+   "ar": "الجزائر",
+   "region": "MENA"
+  },
+  "MA": {
+   "en": "Morocco",
+   "ar": "المغرب",
+   "region": "MENA"
+  },
+  "MR": {
+   "en": "Mauritania",
+   "ar": "موريتانيا",
+   "region": "MENA"
+  },
+  "DJ": {
+   "en": "Djibouti",
+   "ar": "جيبوتي",
+   "region": "MENA"
+  },
+  "TR": {
+   "en": "Turkey",
+   "ar": "تركيا",
+   "region": "MENA"
+  },
+  "EL": {
+   "en": "Greece",
+   "ar": "اليونان",
+   "region": "DEST"
+  },
+  "IT": {
+   "en": "Italy",
+   "ar": "إيطاليا",
+   "region": "DEST"
+  },
+  "HU": {
+   "en": "Hungary",
+   "ar": "المجر",
+   "region": "DEST"
+  },
+  "FR": {
+   "en": "France",
+   "ar": "فرنسا",
+   "region": "DEST"
+  },
+  "DE": {
+   "en": "Germany",
+   "ar": "ألمانيا",
+   "region": "DEST"
+  },
+  "NL": {
+   "en": "Netherlands",
+   "ar": "هولندا",
+   "region": "DEST"
+  },
+  "BE": {
+   "en": "Belgium",
+   "ar": "بلجيكا",
+   "region": "DEST"
+  },
+  "ES": {
+   "en": "Spain",
+   "ar": "إسبانيا",
+   "region": "DEST"
+  },
+  "SE": {
+   "en": "Sweden",
+   "ar": "السويد",
+   "region": "DEST"
+  },
+  "AT": {
+   "en": "Austria",
+   "ar": "النمسا",
+   "region": "DEST"
+  },
+  "UK": {
+   "en": "United Kingdom",
+   "ar": "المملكة المتحدة",
+   "region": "DEST"
+  },
+  "CA": {
+   "en": "Canada",
+   "ar": "كندا",
+   "region": "DEST"
+  },
+  "US": {
+   "en": "United States",
+   "ar": "الولايات المتحدة",
+   "region": "DEST"
+  },
+  "CH": {
+   "en": "Switzerland",
+   "ar": "سويسرا",
+   "region": "DEST"
+  },
+  "NO": {
+   "en": "Norway",
+   "ar": "النرويج",
+   "region": "DEST"
+  },
+  "DK": {
+   "en": "Denmark",
+   "ar": "الدنمارك",
+   "region": "DEST"
+  }
+ },
+ "topics": {
+  "tnr": {
+   "en": "Transnational repression",
+   "ar": "القمع العابر للحدود"
+  },
+  "deportation": {
+   "en": "Deportation / return",
+   "ar": "الترحيل / الإعادة"
+  },
+  "detention": {
+   "en": "Arrest & detention",
+   "ar": "الاعتقال والاحتجاز"
+  },
+  "surveillance": {
+   "en": "Surveillance & hacking",
+   "ar": "المراقبة والاختراق"
+  },
+  "online": {
+   "en": "Online harassment",
+   "ar": "المضايقة الإلكترونية"
+  },
+  "family": {
+   "en": "Pressure on families",
+   "ar": "الضغط على العائلات"
+  },
+  "asylum": {
+   "en": "Asylum & migration",
+   "ar": "اللجوء والهجرة"
+  },
+  "expression": {
+   "en": "Press & expression",
+   "ar": "الصحافة والتعبير"
+  },
+  "torture": {
+   "en": "Torture & death penalty",
+   "ar": "التعذيب وعقوبة الإعدام"
+  },
+  "lgbtq": {
+   "en": "LGBTQ+",
+   "ar": "مجتمع الميم"
+  },
+  "minorities": {
+   "en": "Minorities",
+   "ar": "الأقليات"
+  },
+  "defenders": {
+   "en": "Defenders & civil society",
+   "ar": "المدافعون والمجتمع المدني"
+  },
+  "conflict": {
+   "en": "Conflict & humanitarian",
+   "ar": "النزاع والوضع الإنساني"
+  }
+ },
+ "note": "Not yet generated. Run the aggregator (see aggregator/README.md)."
+}

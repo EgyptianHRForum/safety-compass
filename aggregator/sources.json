@@ -1,0 +1,54 @@
+{
+  "_readme": "Each source is fetched politely (robots.txt respected). 'home' is used to auto-discover the RSS/Atom feed, or set 'feeds' explicitly. scope 'intl' keeps only items tagged with a MENA country; 'region' keeps everything on MENA topics. 'focus' adds a default country. Add or remove sources freely — the health report (data/health.json) shows which ones respond.",
+  "sources": [
+    { "id": "hrw", "name": "Human Rights Watch", "home": "https://www.hrw.org", "scope": "intl", "kind": "report", "maxFeeds": 3 },
+    { "id": "amnesty", "name": "Amnesty International", "home": "https://www.amnesty.org", "scope": "intl", "kind": "report" },
+    { "id": "ohchr", "name": "UN OHCHR", "home": "https://www.ohchr.org", "scope": "intl", "kind": "report" },
+    { "id": "freedomhouse", "name": "Freedom House", "home": "https://freedomhouse.org", "scope": "intl", "kind": "report" },
+    { "id": "fld", "name": "Front Line Defenders", "home": "https://www.frontlinedefenders.org", "scope": "intl", "kind": "report" },
+    { "id": "accessnow", "name": "Access Now", "home": "https://www.accessnow.org", "scope": "intl", "kind": "report" },
+    { "id": "citizenlab", "name": "Citizen Lab", "home": "https://citizenlab.ca", "scope": "intl", "kind": "report" },
+    { "id": "cpj", "name": "Committee to Protect Journalists", "home": "https://cpj.org", "scope": "intl", "kind": "report" },
+    { "id": "rsf", "name": "Reporters Without Borders", "home": "https://rsf.org", "scope": "intl", "kind": "report" },
+    { "id": "fairtrials", "name": "Fair Trials", "home": "https://www.fairtrials.org", "scope": "intl", "kind": "report" },
+    { "id": "ilga", "name": "ILGA World", "home": "https://ilga.org", "scope": "intl", "kind": "report" },
+    { "id": "mrg", "name": "Minority Rights Group", "home": "https://minorityrights.org", "scope": "intl", "kind": "report" },
+    { "id": "icj", "name": "International Commission of Jurists", "home": "https://www.icj.org", "scope": "intl", "kind": "report" },
+    { "id": "fidh", "name": "FIDH", "home": "https://www.fidh.org", "scope": "intl", "kind": "report" },
+    { "id": "reprieve", "name": "Reprieve", "home": "https://reprieve.org", "scope": "intl", "kind": "report" },
+
+    { "id": "euromed", "name": "Euro-Med Human Rights Monitor", "home": "https://euromedmonitor.org", "scope": "region", "kind": "report" },
+    { "id": "menarights", "name": "MENA Rights Group", "home": "https://www.menarights.org", "scope": "region", "kind": "report" },
+    { "id": "alkarama", "name": "Alkarama", "home": "https://www.alkarama.org", "scope": "region", "kind": "report" },
+    { "id": "gc4hr", "name": "Gulf Centre for Human Rights", "home": "https://www.gc4hr.org", "scope": "region", "kind": "report" },
+    { "id": "smex", "name": "SMEX", "home": "https://smex.org", "scope": "region", "kind": "report" },
+    { "id": "cihrs", "name": "Cairo Institute for Human Rights Studies", "home": "https://cihrs.org", "scope": "region", "kind": "report", "focus": ["EG"] },
+
+    { "id": "eipr", "name": "Egyptian Initiative for Personal Rights", "home": "https://eipr.org", "scope": "region", "kind": "report", "focus": ["EG"] },
+    { "id": "egyptianfront", "name": "Egyptian Front for Human Rights", "home": "https://egyptianfront.org", "scope": "region", "kind": "report", "focus": ["EG"] },
+    { "id": "cfjustice", "name": "Committee for Justice", "home": "https://www.cfjustice.org", "scope": "region", "kind": "report", "focus": ["EG"] },
+    { "id": "alqst", "name": "ALQST", "home": "https://www.alqst.org", "scope": "region", "kind": "report", "focus": ["SA"] },
+    { "id": "adhrb", "name": "ADHRB", "home": "https://www.adhrb.org", "scope": "region", "kind": "report", "focus": ["BH"] },
+    { "id": "bird", "name": "Bahrain Institute for Rights and Democracy", "home": "https://birdbh.org", "scope": "region", "kind": "report", "focus": ["BH"] },
+    { "id": "snhr", "name": "Syrian Network for Human Rights", "home": "https://snhr.org", "scope": "region", "kind": "report", "focus": ["SY"] },
+    { "id": "stj", "name": "Syrians for Truth and Justice", "home": "https://stj-sy.org", "scope": "region", "kind": "report", "focus": ["SY"] },
+    { "id": "mwatana", "name": "Mwatana for Human Rights", "home": "https://mwatana.org", "scope": "region", "kind": "report", "focus": ["YE"] },
+    { "id": "ftdes", "name": "FTDES", "home": "https://ftdes.net", "scope": "region", "kind": "report", "focus": ["TN"] },
+    { "id": "legalagenda", "name": "Legal Agenda", "home": "https://legal-agenda.com", "scope": "region", "kind": "report", "focus": ["LB"] },
+
+    {
+      "id": "gdelt", "name": "GDELT news monitor", "type": "gdelt", "kind": "news", "scope": "intl", "timespan": "7d",
+      "queries": [
+        "\"transnational repression\" (Egypt OR Egyptian)",
+        "\"transnational repression\" (Saudi OR Emirati OR Bahrain OR Kuwait OR Qatar OR Oman)",
+        "\"transnational repression\" (Syria OR Syrian OR Iraq OR Iraqi OR Yemen OR Lebanon OR Jordan)",
+        "\"transnational repression\" (Libya OR Sudan OR Tunisia OR Algeria OR Morocco)",
+        "(deported OR extradited OR \"red notice\") (activist OR journalist OR dissident) (Egyptian OR Syrian OR Saudi OR Libyan OR Sudanese OR Algerian OR Moroccan OR Tunisian)",
+        "\"القمع العابر للحدود\" sourcelang:arabic",
+        "(ترحيل OR تسليم OR \"نشرة حمراء\") (معارض OR ناشط OR صحفي) sourcelang:arabic",
+        "\"répression transnationale\" (Égypte OR Syrie OR Maroc OR Algérie OR Tunisie OR Arabie) sourcelang:french"
+      ]
+    },
+    { "id": "reliefweb", "name": "ReliefWeb (protection & human rights)", "type": "reliefweb", "kind": "report", "scope": "intl", "limit": 100 }
+  ]
+}

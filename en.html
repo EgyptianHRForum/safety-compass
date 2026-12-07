@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safety Compass — EHRF Transnational Repression Risk Monitor (MENA)</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#c0392b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SafetyCompass">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --ehrf-red:#c0392b;--ehrf-red-dark:#922b21;--ehrf-red-light:#fdf2f1;
+  --ehrf-navy:#1a2a3a;--ehrf-navy-mid:#22354a;--ehrf-gold:#d4a017;
+  --bg:#fff;--bg2:#f7f6f4;--t1:#1a1a18;--t2:#5f5e5a;--t3:#888780;
+  --bd2:rgba(0,0,0,0.16);--bd3:rgba(0,0,0,0.09);
+  --r:8px;--rl:12px;--rxl:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e8e6e0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--t1);min-height:100vh;padding:2rem 1rem}
+.wrap{max-width:740px;margin:0 auto;background:var(--bg);border-radius:var(--rxl);border:1px solid rgba(0,0,0,0.1);overflow:hidden}
+.hdr{background:var(--ehrf-navy)}
+.hdr-inner{padding:1.75rem 2rem 1.5rem}
+.org-row{display:flex;align-items:center;gap:10px;margin-bottom:1.1rem}
+.ehrf-badge{background:var(--ehrf-red);border-radius:5px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#fff}
+.org-sep{width:1px;height:14px;background:rgba(255,255,255,0.18)}
+.org-full{font-size:12px;color:rgba(255,255,255,0.45);font-weight:500}
+.tool-nm{font-size:30px;font-weight:800;color:#fff;line-height:1.1;margin-bottom:.4rem;letter-spacing:-.4px}
+.tool-nm em{color:var(--ehrf-gold);font-style:normal}
+.tool-tag{font-size:13px;color:rgba(255,255,255,0.42);font-weight:500;margin-bottom:.8rem}
+.tool-desc{font-size:13px;color:rgba(255,255,255,0.55);line-height:1.65;max-width:560px}
+.src-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.08)}
+.src-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.11);border-radius:20px;padding:3px 9px;font-size:11px;color:rgba(255,255,255,0.45);font-weight:500}
+.hdr-bar{background:var(--ehrf-navy-mid);padding:9px 2rem;display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--ehrf-gold);line-height:1.5;border-top:1px solid rgba(255,255,255,0.07)}
+.content{padding:2rem}
+.screen{display:none}.screen.active{display:block}
+.step-nav{display:flex;align-items:center;margin-bottom:2rem}
+.step-dot{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;cursor:pointer}
+.dot-c{width:32px;height:32px;border-radius:50%;border:1px solid var(--bd2);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--t2);transition:all .2s}
+.dot-c.done{background:#eaf5e8;border-color:#6ab04c;color:#2d7a1f}
+.dot-c.active{background:var(--ehrf-red-light);border-color:var(--ehrf-red);color:var(--ehrf-red-dark)}
+.dot-lbl{font-size:10px;color:var(--t3);white-space:nowrap;font-weight:500}
+.dot-lbl.active{color:var(--ehrf-red);font-weight:700}
+.step-line{flex:1;height:1px;background:var(--bd3);margin-bottom:18px;transition:background .3s}
+.step-line.done{background:#6ab04c}
+.slbl{font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem}
+.qtitle{font-size:20px;font-weight:700;color:var(--t1);margin-bottom:.35rem}
+.qsub{font-size:14px;color:var(--t2);margin-bottom:1.25rem;line-height:1.55}
+.tile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:9px;margin-bottom:1.5rem}
+.tile{border:1px solid var(--bd3);border-radius:var(--rl);padding:13px 9px;cursor:pointer;background:var(--bg);transition:all .15s;text-align:center}
+.tile:hover{border-color:var(--bd2);background:var(--bg2)}
+.tile.sel{border:2px solid var(--ehrf-red);background:var(--ehrf-red-light)}
+.tile-ico{font-size:22px;margin-bottom:5px;color:var(--t2)}
+.tile.sel .tile-ico{color:var(--ehrf-red-dark)}
+.tile-lbl{font-size:12px;font-weight:700;color:var(--t1);line-height:1.3}
+.tile-sub{font-size:10px;color:var(--t2);margin-top:3px;line-height:1.3}
+.purp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(134px,1fr));gap:8px;margin-bottom:1.5rem}
+.purp-item{border:1px solid var(--bd3);border-radius:var(--r);padding:10px 12px;cursor:pointer;background:var(--bg);transition:all .15s;display:flex;align-items:center;gap:8px}
+.purp-item:hover{background:var(--bg2)}
+.purp-item.sel{border:2px solid var(--ehrf-red);background:var(--ehrf-red-light)}
+.purp-item .ti{font-size:15px;color:var(--t2);flex-shrink:0}
+.purp-item.sel .ti{color:var(--ehrf-red-dark)}
+.purp-item span{font-size:12px;color:var(--t1);line-height:1.3;font-weight:500}
+.lstatus-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem}
+.ls-item{border:1px solid var(--bd3);border-radius:var(--r);padding:12px;cursor:pointer;background:var(--bg);transition:all .15s}
+.ls-item:hover{background:var(--bg2)}
+.ls-item.sel{border:2px solid var(--ehrf-red);background:var(--ehrf-red-light)}
+.ls-icon{font-size:20px;color:var(--t2);margin-bottom:5px}
+.ls-item.sel .ls-icon{color:var(--ehrf-red-dark)}
+.ls-label{font-size:13px;font-weight:700;color:var(--t1);margin-bottom:3px}
+.ls-sub{font-size:11px;color:var(--t2);line-height:1.4}
+.pp-warn{display:none;gap:8px;padding:10px 12px;border-radius:var(--r);background:#fef9e7;border-left:3px solid #d4ac0d;font-size:13px;color:#7d6608;margin-top:.5rem;line-height:1.5;font-weight:500}
+.csearch-wrap{position:relative;margin-bottom:.75rem}
+.csearch-wrap .ti{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--t3);pointer-events:none}
+.csearch{width:100%;padding:9px 12px 9px 33px;border:1px solid var(--bd2);border-radius:var(--r);font-size:13px;color:var(--t1);background:var(--bg)}
+.csearch:focus{outline:none;border-color:var(--ehrf-red);box-shadow:0 0 0 2px rgba(192,57,43,0.1)}
+.filter-row{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:.75rem}
+.fbtn{padding:4px 10px;border-radius:20px;border:1px solid var(--bd2);background:var(--bg);font-size:12px;color:var(--t2);cursor:pointer;font-weight:500;transition:all .15s;display:flex;align-items:center;gap:4px}
+.fbtn:hover{background:var(--bg2)}
+.fbtn.on{background:var(--ehrf-red-light);border-color:var(--ehrf-red);color:var(--ehrf-red-dark);font-weight:700}
+.rdot{display:inline-block;width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(134px,1fr));gap:8px;margin-bottom:.75rem}
+.citem{border:1px solid var(--bd3);border-radius:var(--r);padding:10px 12px;cursor:pointer;background:var(--bg);transition:all .15s}
+.citem:hover{background:var(--bg2)}
+.citem.sel{border:2px solid var(--ehrf-red);background:var(--ehrf-red-light)}
+.cname{font-size:13px;font-weight:600;color:var(--t1)}
+.crisk-row{font-size:11px;margin-top:3px;display:flex;align-items:center;gap:4px}
+.risk-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.cpreview{border:1px solid var(--bd3);border-radius:var(--r);padding:11px 14px;background:var(--bg2);margin-bottom:.75rem;font-size:13px;color:var(--t2);line-height:1.6;display:none}
+.unlisted-box{border:1px dashed var(--bd2);border-radius:var(--r);padding:12px 14px;background:var(--bg2)}
+.unlisted-lbl{font-size:12px;font-weight:700;color:var(--t2);margin-bottom:7px;display:flex;align-items:center;gap:5px}
+.unlisted-row{display:flex;gap:8px}
+.unlisted-input{flex:1;padding:8px 11px;border:1px solid var(--bd2);border-radius:var(--r);font-size:13px;color:var(--t1);background:var(--bg)}
+.unlisted-input:focus{outline:none;border-color:var(--ehrf-red)}
+.unlisted-btn{padding:8px 13px;border-radius:var(--r);border:1px solid var(--ehrf-red);background:var(--ehrf-red-light);color:var(--ehrf-red-dark);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.unlisted-hint{font-size:11px;color:var(--t3);margin-top:6px}
+.grp-lbl{font-size:12px;font-weight:700;color:var(--t2);margin:.75rem 0 .5rem;padding-bottom:4px;border-bottom:1px solid var(--bd3);display:flex;align-items:center;gap:5px}
+.t-item{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;border:1px solid var(--bd3);border-radius:var(--r);cursor:pointer;background:var(--bg);transition:all .15s;margin-bottom:7px}
+.t-item:hover{background:var(--bg2)}
+.t-item.sd{border:2px solid var(--ehrf-red);background:var(--ehrf-red-light)}
+.t-item.sw{border:2px solid #d68910;background:#fef9e7}
+.tchk{font-size:18px;flex-shrink:0;margin-top:1px}
+.t-main{font-size:13px;font-weight:600;color:var(--t1);line-height:1.3}
+.t-sub{font-size:12px;color:var(--t2);margin-top:3px;line-height:1.4}
+.score-wrap{margin-top:1rem;padding:12px 14px;background:var(--bg2);border-radius:var(--r);border:1px solid var(--bd3)}
+.mbar{height:10px;border-radius:5px;background:#dddbd5;overflow:hidden;margin:6px 0}
+.mfill{height:100%;border-radius:5px;transition:width .5s ease}
+.mlbls{display:flex;justify-content:space-between;font-size:11px;color:var(--t3)}
+.btn-row{display:flex;gap:10px;margin-top:1.5rem}
+.btn-p{flex:1;padding:12px;border-radius:var(--r);border:none;background:var(--ehrf-red);color:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s}
+.btn-p:hover{background:var(--ehrf-red-dark)}
+.btn-g{padding:12px 18px;border-radius:var(--r);border:1px solid var(--bd2);background:var(--bg);color:var(--t2);font-size:14px;cursor:pointer;font-weight:500}
+.btn-g:hover{background:var(--bg2)}
+.res-hdr{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:1.25rem}
+.res-title{font-size:22px;font-weight:800;color:var(--t1);margin-bottom:3px}
+.res-sub{font-size:13px;color:var(--t2)}
+.risk-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700}
+.risk-meter{margin:0 0 1.25rem}
+.w-item{display:flex;gap:10px;padding:10px 12px;border-radius:0 var(--r) var(--r) 0;border-left:3px solid;margin-bottom:6px;font-size:13px;line-height:1.5;font-weight:500}
+.wd{background:#fdf2f1;color:#7b241c;border-color:var(--ehrf-red)}
+.wa{background:#fef9e7;color:#7d6608;border-color:#d4ac0d}
+.wi{background:#eaf5fb;color:#0c447c;border-color:#378add}
+.sblock{background:var(--bg);border:1px solid var(--bd3);border-radius:var(--rl);padding:1.1rem 1.25rem;margin-bottom:.75rem}
+.sblock-title{font-size:14px;font-weight:700;color:var(--t1);margin-bottom:.75rem;display:flex;align-items:center;gap:8px}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:.75rem}
+.rcard{background:var(--bg2);border-radius:var(--r);padding:12px}
+.rc-lbl{font-size:10px;color:var(--t3);margin-bottom:4px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.rc-val{font-size:13px;font-weight:600;color:var(--t1);line-height:1.4}
+.tag{display:inline-block;padding:3px 9px;border-radius:10px;font-size:11px;font-weight:700;margin:2px}
+.tag-r{background:#fdf2f1;color:#7b241c}
+.tag-a{background:#fef9e7;color:#7d6608}
+.tag-g{background:#eafaf1;color:#1a5e34}
+.tag-gr{background:#f0ede8;color:var(--t2)}
+.inc-list{margin:0;padding:0;list-style:none}
+.inc-list li{font-size:13px;color:var(--t2);padding:8px 0;border-bottom:1px solid var(--bd3);line-height:1.5;display:flex;gap:8px}
+.inc-list li:last-child{border-bottom:none}
+.inc-list li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ehrf-red);opacity:.4;flex-shrink:0;margin-top:6px}
+.rec-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd3)}
+.rec-item:last-child{border-bottom:none}
+.rec-num{width:24px;height:24px;border-radius:50%;background:var(--ehrf-red);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0;margin-top:1px}
+.rec-txt{font-size:13px;color:var(--t1);line-height:1.6}
+.org-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.org-card{border:1px solid var(--bd3);border-radius:var(--r);padding:10px 12px;background:var(--bg2)}
+.org-nm{font-size:13px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.org-desc{font-size:11px;color:var(--t2);line-height:1.4;margin-bottom:6px}
+.org-card a{font-size:11px;color:var(--ehrf-red-dark);text-decoration:none;font-weight:600}
+.org-card a:hover{text-decoration:underline}
+.disc{font-size:11px;color:var(--t3);line-height:1.6;padding:10px 12px;background:var(--bg2);border-radius:var(--r);margin-top:.75rem;border:1px solid var(--bd3)}
+.estat-loading{display:flex;align-items:center;gap:8px;padding:12px;font-size:13px;color:var(--t2)}
+.estat-spinner{width:16px;height:16px;border:2px solid var(--bd3);border-top-color:var(--ehrf-red);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.estat-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd3);font-size:13px}
+.estat-row:last-child{border-bottom:none}
+.estat-country{color:var(--t1);font-weight:500}
+.estat-bar-wrap{flex:1;margin:0 12px;height:6px;background:var(--bd3);border-radius:3px;overflow:hidden}
+.estat-bar{height:100%;border-radius:3px;transition:width .6s ease}
+.estat-pct{font-size:12px;font-weight:700;color:var(--t1);min-width:36px;text-align:right}
+.estat-note{font-size:11px;color:var(--t3);margin-top:8px;line-height:1.5}
+.estat-error{font-size:13px;color:var(--t3);padding:8px 0;line-height:1.5}
+.lstat-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:600;margin-top:6px}
+.news-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd3)}
+.news-item:last-of-type{border-bottom:none}
+.news-dot{width:8px;height:8px;border-radius:50%;background:var(--ehrf-red);opacity:.45;flex-shrink:0;margin-top:4px}
+
+/* Transit checker */
+.transit-step{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd3)}
+.transit-step:last-child{border-bottom:none}
+.transit-node{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.transit-input-row{display:flex;gap:8px;margin-bottom:.75rem}
+.transit-input{flex:1;padding:8px 11px;border:1px solid var(--bd2);border-radius:var(--r);font-size:13px;color:var(--t1);background:var(--bg)}
+.transit-input:focus{outline:none;border-color:var(--ehrf-red)}
+.transit-add-btn{padding:8px 14px;border-radius:var(--r);border:1px solid var(--ehrf-red);background:var(--ehrf-red-light);color:var(--ehrf-red-dark);font-size:13px;font-weight:700;cursor:pointer}
+.route-summary{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px;background:var(--bg2);border-radius:var(--r);font-size:13px;margin-bottom:.75rem}
+.route-arrow{color:var(--t3);font-size:12px}
+.route-flag{font-size:16px}
+
+/* PWA install banner */
+.pwa-banner{display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#eaf5fb;border:1px solid #b5d4f4;border-radius:var(--r);margin-bottom:1rem}
+.pwa-banner-txt{font-size:12px;color:#0c447c;line-height:1.5}
+.pwa-install-btn{padding:6px 14px;border-radius:20px;border:none;background:var(--ehrf-red);color:#fff;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
+
+/* PDF export */
+.pdf-btn{padding:10px 18px;border-radius:var(--r);border:1px solid var(--bd2);background:var(--bg2);color:var(--t2);font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.pdf-btn:hover{background:var(--bg);border-color:var(--bd2)}
+
+@media print{
+  body{background:#fff!important;padding:0!important}
+  .wrap{border-radius:0!important;border:none!important;max-width:100%!important}
+  .hdr-bar,.step-nav,.btn-row,.pwa-banner,.pdf-btn,.org-grid,#news-container,#estat-container{display:none!important}
+  .hdr{background:#1a2a3a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sblock{break-inside:avoid;border:1px solid #ddd!important}
+  .w-item{break-inside:avoid}
+  .rec-item{break-inside:avoid}
+}
+@media(max-width:560px){
+  body{padding:1rem .25rem}
+  .content{padding:1.25rem}
+  .hdr-inner{padding:1.25rem}
+  .hdr-bar{padding:9px 1.25rem}
+  .rgrid,.lstatus-grid{grid-template-columns:1fr}
+  .tile-grid{grid-template-columns:repeat(auto-fit,minmax(98px,1fr))}
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="hdr-inner">
+      <div class="org-row">
+        <span class="ehrf-badge">EHRF</span>
+        <span class="org-sep"></span>
+        <span class="org-full">Egyptian Human Rights Forum</span>
+      </div>
+      <div class="tool-nm">Safety <em>Compass</em></div>
+      <div class="tool-tag">Transnational Repression Risk Monitor for Human Rights Defenders — Middle East &amp; North Africa (MENA)</div>
+      <div class="tool-desc">An interactive assessment tool for human rights defenders, journalists, lawyers, researchers, and activists from the Middle East and North Africa (MENA) — based on documented repression patterns, AIMC/Arab League security frameworks, bilateral cooperation data, EU asylum statistics, and international protection levels.</div>
+      <div class="src-row">
+        <span class="src-pill"><i class="ti ti-file-text" style="font-size:11px"></i>EHRF Reports</span>
+        <span class="src-pill"><i class="ti ti-file-text" style="font-size:11px"></i>Human Rights Watch</span>
+        <span class="src-pill"><i class="ti ti-file-text" style="font-size:11px"></i>Freedom House</span>
+        <span class="src-pill"><i class="ti ti-file-text" style="font-size:11px"></i>Amnesty International</span>
+        <span class="src-pill"><i class="ti ti-database" style="font-size:11px"></i>Eurostat Asylum DB</span>
+        <span class="src-pill"><i class="ti ti-building-community" style="font-size:11px"></i>AIMC / Arab League</span>
+      </div>
+    </div>
+    <div class="hdr-bar">
+      <i class="ti ti-alert-triangle" style="font-size:14px;flex-shrink:0;margin-top:1px"></i>
+      <span>This tool does not constitute legal advice. Always consult a qualified lawyer and specialist organization before any travel decision. Data reflects documented patterns up to mid-2025.</span>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="step-nav">
+      <div class="step-dot" onclick="jumpTo(0)"><div class="dot-c active" id="dc0"><i class="ti ti-user" style="font-size:13px"></i></div><span class="dot-lbl active" id="dl0">Profile</span></div>
+      <div class="step-line" id="sl0"></div>
+      <div class="step-dot" onclick="jumpTo(1)"><div class="dot-c" id="dc1"><i class="ti ti-id-badge" style="font-size:13px"></i></div><span class="dot-lbl" id="dl1">Legal status</span></div>
+      <div class="step-line" id="sl1"></div>
+      <div class="step-dot" onclick="jumpTo(2)"><div class="dot-c" id="dc2"><i class="ti ti-plane" style="font-size:13px"></i></div><span class="dot-lbl" id="dl2">Route</span></div>
+      <div class="step-line" id="sl2"></div>
+      <div class="step-dot" onclick="jumpTo(3)"><div class="dot-c" id="dc3"><i class="ti ti-alert-triangle" style="font-size:13px"></i></div><span class="dot-lbl" id="dl3">Threats</span></div>
+      <div class="step-line" id="sl3"></div>
+      <div class="step-dot" onclick="jumpTo(4)"><div class="dot-c" id="dc4"><i class="ti ti-shield" style="font-size:13px"></i></div><span class="dot-lbl" id="dl4">Assessment</span></div>
+    </div>
+
+    <!-- PWA Install Banner -->
+    <div class="pwa-banner" id="pwa-banner">
+      <div class="pwa-banner-txt">📲 <strong>Install for offline use</strong> — use this tool without internet at border crossings or in low-connectivity areas</div>
+      <button class="pwa-install-btn" id="pwa-install-btn">Install app</button>
+    </div>
+
+    <!-- STEP 0 -->
+    <div class="screen active" id="sc0">
+      <p class="slbl">Step 1 of 4 — Your profile</p>
+      <p class="qtitle">What is your role?</p>
+      <p class="qsub">Select the option that best describes your work or identity as a national or diaspora member of a Middle East or North Africa country.</p>
+      <div class="tile-grid" id="prof-grid">
+        <div class="tile" onclick="selT(this,'prof','journalist')"><div class="tile-ico"><i class="ti ti-microphone-2"></i></div><div class="tile-lbl">Journalist</div><div class="tile-sub">Media, blogger, photographer</div></div>
+        <div class="tile" onclick="selT(this,'prof','lawyer')"><div class="tile-ico"><i class="ti ti-scale"></i></div><div class="tile-lbl">HR lawyer</div><div class="tile-sub">Legal defender, advocate</div></div>
+        <div class="tile" onclick="selT(this,'prof','activist')"><div class="tile-ico"><i class="ti ti-speakerphone"></i></div><div class="tile-lbl">Activist</div><div class="tile-sub">Civil society, NGO</div></div>
+        <div class="tile" onclick="selT(this,'prof','researcher')"><div class="tile-ico"><i class="ti ti-search"></i></div><div class="tile-lbl">Researcher</div><div class="tile-sub">HR researcher, investigator</div></div>
+        <div class="tile" onclick="selT(this,'prof','academic')"><div class="tile-ico"><i class="ti ti-book"></i></div><div class="tile-lbl">Academic</div><div class="tile-sub">Professor, scholar</div></div>
+        <div class="tile" onclick="selT(this,'prof','opposition')"><div class="tile-ico"><i class="ti ti-building-bank"></i></div><div class="tile-lbl">Opposition</div><div class="tile-sub">Political figure</div></div>
+        <div class="tile" onclick="selT(this,'prof','family')"><div class="tile-ico"><i class="ti ti-users"></i></div><div class="tile-lbl">Family member</div><div class="tile-sub">Relative of activist</div></div>
+        <div class="tile" onclick="selT(this,'prof','religious')"><div class="tile-ico"><i class="ti ti-star"></i></div><div class="tile-lbl">Religious figure</div><div class="tile-sub">Cleric, scholar</div></div>
+        <div class="tile" onclick="selT(this,'prof','other')"><div class="tile-ico"><i class="ti ti-dots"></i></div><div class="tile-lbl">Other</div><div class="tile-sub">Businessperson, student</div></div>
+      </div>
+      <p class="qtitle">Purpose of travel</p>
+      <p class="qsub" style="margin-bottom:.75rem">Why are you travelling to this destination?</p>
+      <div class="purp-grid" id="purp-grid">
+        <div class="purp-item" onclick="selT(this,'purp','conference')"><i class="ti ti-podium"></i><span>Conference / advocacy</span></div>
+        <div class="purp-item" onclick="selT(this,'purp','media')"><i class="ti ti-camera"></i><span>Media / journalism</span></div>
+        <div class="purp-item" onclick="selT(this,'purp','research')"><i class="ti ti-search"></i><span>Research / fieldwork</span></div>
+        <div class="purp-item" onclick="selT(this,'purp','legal')"><i class="ti ti-gavel"></i><span>Legal / testimony</span></div>
+        <div class="purp-item" onclick="selT(this,'purp','asylum')"><i class="ti ti-home-heart"></i><span>Seeking asylum</span></div>
+        <div class="purp-item" onclick="selT(this,'purp','personal')"><i class="ti ti-heart"></i><span>Personal / family</span></div>
+        <div class="purp-item" onclick="selT(this,'purp','transit')"><i class="ti ti-transfer"></i><span>Transit / connection</span></div>
+        <div class="purp-item" onclick="selT(this,'purp','business')"><i class="ti ti-briefcase"></i><span>Business / work</span></div>
+        <div class="purp-item" onclick="selT(this,'purp','education')"><i class="ti ti-school"></i><span>Education</span></div>
+      </div>
+      <div class="btn-row"><button class="btn-p" onclick="goTo(1)">Continue — legal status <i class="ti ti-arrow-right" style="font-size:13px"></i></button></div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="screen" id="sc1">
+      <p class="slbl">Step 2 of 4 — Legal &amp; travel document status</p>
+      <p class="qtitle">What is your current legal status?</p>
+      <p class="qsub">Your nationality, residency, and travel documents significantly affect your protection level and border risk.</p>
+      <p class="sc-static" style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:.6rem">Nationality / citizenship</p>
+      <div class="sc-static" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:.5rem">
+        <div><label for="nat-select" style="display:block;font-size:11px;font-weight:700;color:var(--t3);margin-bottom:4px">Nationality you hold</label><select id="nat-select" class="unlisted-input" style="width:100%" onchange="setNat1(this.value)"></select></div>
+        <div><label for="nat2-select" style="display:block;font-size:11px;font-weight:700;color:var(--t3);margin-bottom:4px">Second nationality (if any)</label><select id="nat2-select" class="unlisted-input" style="width:100%" onchange="setNat2(this.value)"><option value="">— none —</option></select></div>
+      </div>
+      <div class="unlisted-hint sc-static" style="margin:0 0 .75rem">Choose from the list; your country of origin is pre-selected. Dual or multiple nationals: add the second one.</div>
+      <p class="sc-static" style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:.6rem">Citizenship &amp; residence status</p>
+      <div class="lstatus-grid sc-static" id="nat-grid">
+        <div class="ls-item" onclick="selLS(this,'nat','single')"><div class="ls-icon"><i class="ti ti-id-badge-2"></i></div><div class="ls-label">Nationality of my country of origin only</div><div class="ls-sub">No residence rights elsewhere</div></div>
+        <div class="ls-item" onclick="selLS(this,'nat','dual')"><div class="ls-icon"><i class="ti ti-world-check"></i></div><div class="ls-label">Dual / multiple nationality</div><div class="ls-sub">I hold more than one passport</div></div>
+        <div class="ls-item" onclick="selLS(this,'nat','resident')"><div class="ls-icon"><i class="ti ti-home-check"></i></div><div class="ls-label">Resident of another country</div><div class="ls-sub">Legal residency / long-term permit abroad</div></div>
+        <div class="ls-item" onclick="selLS(this,'nat','asylum_granted')"><div class="ls-icon"><i class="ti ti-shield-check"></i></div><div class="ls-label">Asylum / refugee status granted</div><div class="ls-sub">Recognised refugee or humanitarian protection holder</div></div>
+        <div class="ls-item" onclick="selLS(this,'nat','stateless')"><div class="ls-icon"><i class="ti ti-id-off"></i></div><div class="ls-label">Stateless / undetermined nationality</div><div class="ls-sub">No recognised citizenship or documents in dispute</div></div>
+      </div>
+      <p class="sc-static" style="font-size:12px;font-weight:700;color:var(--t2);margin:.75rem 0 .6rem">Passport of your country of origin</p>
+      <div class="lstatus-grid" id="pp-grid">
+        <div class="ls-item" onclick="selLS(this,'pp','valid')"><div class="ls-icon"><i class="ti ti-file-check"></i></div><div class="ls-label">Valid — more than 6 months remaining</div><div class="ls-sub">No immediate document issues</div></div>
+        <div class="ls-item" onclick="selLS(this,'pp','expiring')"><div class="ls-icon"><i class="ti ti-clock-exclamation"></i></div><div class="ls-label">Expiring — less than 6 months remaining</div><div class="ls-sub">May cause entry refusal or forced return</div></div>
+        <div class="ls-item" onclick="selLS(this,'pp','expired')"><div class="ls-icon"><i class="ti ti-file-x"></i></div><div class="ls-label">Expired passport (country of origin)</div><div class="ls-sub">Renewal requires embassy contact</div></div>
+        <div class="ls-item" onclick="selLS(this,'pp','no_pp')"><div class="ls-icon"><i class="ti ti-file-off"></i></div><div class="ls-label">No passport / cancelled</div><div class="ls-sub">Confiscated, revoked, or never issued</div></div>
+      </div>
+      <div class="pp-warn" id="pp-warn"><i class="ti ti-alert-triangle" style="font-size:15px;flex-shrink:0;margin-top:1px"></i><span id="pp-warn-text"></span></div>
+      <p style="font-size:12px;font-weight:700;color:var(--t2);margin:.75rem 0 .6rem">Do you have a visa for the destination country?</p>
+      <div class="lstatus-grid" id="visa-grid">
+        <div class="ls-item" onclick="selLS(this,'visa','yes')"><div class="ls-icon"><i class="ti ti-circle-check"></i></div><div class="ls-label">Yes — valid visa</div><div class="ls-sub">Issued and approved for destination</div></div>
+        <div class="ls-item" onclick="selLS(this,'visa','visa_free')"><div class="ls-icon"><i class="ti ti-passport"></i></div><div class="ls-label">No visa required</div><div class="ls-sub">Entry permitted without prior visa</div></div>
+        <div class="ls-item" onclick="selLS(this,'visa','on_arrival')"><div class="ls-icon"><i class="ti ti-plane-arrival"></i></div><div class="ls-label">Visa on arrival / e-visa</div><div class="ls-sub">Obtainable on arrival or online</div></div>
+        <div class="ls-item" onclick="selLS(this,'visa','no_visa')"><div class="ls-icon"><i class="ti ti-circle-x"></i></div><div class="ls-label">No — no visa obtained</div><div class="ls-sub">Not yet obtained or application rejected</div></div>
+        <div class="ls-item" onclick="selLS(this,'visa','applied')"><div class="ls-icon"><i class="ti ti-clock"></i></div><div class="ls-label">Application pending</div><div class="ls-sub">Applied — decision not yet received</div></div>
+        <div class="ls-item" onclick="selLS(this,'visa','refused')"><div class="ls-icon"><i class="ti ti-ban"></i></div><div class="ls-label">Visa previously refused</div><div class="ls-sub">Prior application rejected by this country</div></div>
+      </div>
+      <div class="pp-warn" id="visa-warn" style="display:none;border-left-color:#378add;background:#eaf5fb;color:#0c447c;"><i class="ti ti-info-circle" style="font-size:15px;flex-shrink:0;margin-top:1px;color:#378add"></i><span id="visa-warn-text"></span></div>
+
+      <!-- IDENTITY & MINORITY SECTION -->
+      <div style="height:1px;background:var(--bd3);margin:1rem 0"></div>
+      <div id="identity-consent-box" style="padding:14px;border:1px solid var(--bd2);border-radius:var(--rl);background:var(--bg2)">
+        <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px">
+          <i class="ti ti-lock" style="font-size:18px;color:var(--ehrf-red);flex-shrink:0;margin-top:2px"></i>
+          <div>
+            <p style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:4px">Identity &amp; minority background <span style="font-weight:400;color:var(--t3);font-size:12px">(optional)</span></p>
+            <p style="font-size:12px;color:var(--t2);line-height:1.6">This section asks about sexual orientation, gender identity, ethnicity, and religious minority status. This information <strong>never leaves your device</strong> — it is processed entirely in your browser and used only to add relevant safety context to your assessment. You may skip this section entirely.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button onclick="showIdentitySection()" style="padding:8px 16px;border-radius:var(--r);border:1px solid var(--ehrf-red);background:var(--ehrf-red-light);color:var(--ehrf-red-dark);font-size:13px;font-weight:700;cursor:pointer">I understand — show these questions</button>
+          <button onclick="skipIdentitySection()" style="padding:8px 16px;border-radius:var(--r);border:1px solid var(--bd2);background:var(--bg);color:var(--t2);font-size:13px;cursor:pointer">Skip this section</button>
+        </div>
+      </div>
+
+      <div id="identity-section" style="display:none">
+        <p style="font-size:12px;font-weight:700;color:var(--t2);margin:.75rem 0 .5rem">Sexual orientation &amp; gender identity</p>
+        <div class="lstatus-grid" id="sogi-grid">
+          <div class="ls-item" onclick="selLS(this,'sogi','lgbtq')"><div class="ls-icon"><i class="ti ti-rainbow"></i></div><div class="ls-label">LGBTQ+</div><div class="ls-sub">Lesbian, gay, bisexual, transgender, queer, or other sexual/gender minority</div></div>
+          <div class="ls-item" onclick="selLS(this,'sogi','trans')"><div class="ls-icon"><i class="ti ti-gender-transgender"></i></div><div class="ls-label">Transgender / non-binary</div><div class="ls-sub">Gender identity differs from sex assigned at birth</div></div>
+          <div class="ls-item" onclick="selLS(this,'sogi','straight')"><div class="ls-icon"><i class="ti ti-user-check"></i></div><div class="ls-label">Heterosexual / cisgender</div><div class="ls-sub">No elevated SOGI-based risk applies</div></div>
+          <div class="ls-item" onclick="selLS(this,'sogi','prefer_not')"><div class="ls-icon"><i class="ti ti-eye-off"></i></div><div class="ls-label">Prefer not to say</div><div class="ls-sub">Assessment will proceed without this factor</div></div>
+        </div>
+
+        <p style="font-size:12px;font-weight:700;color:var(--t2);margin:.75rem 0 .5rem">Ethnic &amp; religious background</p>
+        <div class="lstatus-grid" id="ethnic-grid">
+          <div class="ls-item" onclick="selLS(this,'ethnic','arab_sunni')"><div class="ls-icon"><i class="ti ti-user"></i></div><div class="ls-label">Majority background</div><div class="ls-sub">Part of the majority ethnic/religious group of my country of origin</div></div>
+          <div class="ls-item" onclick="selLS(this,'ethnic','coptic')"><div class="ls-icon"><i class="ti ti-cross"></i></div><div class="ls-label">Christian</div><div class="ls-sub">Coptic, Maronite, Assyrian/Chaldean, Protestant, other</div></div>
+          <div class="ls-item" onclick="selLS(this,'ethnic','shia')"><div class="ls-icon"><i class="ti ti-star"></i></div><div class="ls-label">Shia Muslim / Alawite</div><div class="ls-sub">Religious minority in several Gulf and Levant states</div></div>
+          <div class="ls-item" onclick="selLS(this,'ethnic','other_religious')"><div class="ls-icon"><i class="ti ti-moon-stars"></i></div><div class="ls-label">Other religious minority</div><div class="ls-sub">Baha'i, Yazidi, Druze, Ahmadi, Jewish, non-believer or convert</div></div>
+          <div class="ls-item" onclick="selLS(this,'ethnic','amazigh')"><div class="ls-icon"><i class="ti ti-map-pin"></i></div><div class="ls-label">Ethnic minority</div><div class="ls-sub">Amazigh / Berber, Kurdish, Turkmen, Sahrawi, other</div></div>
+          <div class="ls-item" onclick="selLS(this,'ethnic','nubian')"><div class="ls-icon"><i class="ti ti-map-pin"></i></div><div class="ls-label">Black / Sub-Saharan African descent</div><div class="ls-sub">Nubian, Sudanese, Afro-Arab — racial profiling documented in several states</div></div>
+          <div class="ls-item" onclick="selLS(this,'ethnic','other_minority')"><div class="ls-icon"><i class="ti ti-dots"></i></div><div class="ls-label">Other minority background</div><div class="ls-sub">Other ethnic, religious or linguistic minority</div></div>
+          <div class="ls-item" onclick="selLS(this,'ethnic','prefer_not')"><div class="ls-icon"><i class="ti ti-eye-off"></i></div><div class="ls-label">Prefer not to say</div><div class="ls-sub"></div></div>
+        </div>
+
+        <div class="pp-warn" id="identity-warn" style="display:none;border-left-color:#378add;background:#eaf5fb;color:#0c447c">
+          <i class="ti ti-info-circle" style="font-size:15px;flex-shrink:0;margin-top:1px;color:#378add"></i>
+          <span id="identity-warn-text"></span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-g" onclick="goTo(0)"><i class="ti ti-arrow-left" style="font-size:13px"></i> Back</button>
+        <button class="btn-p" onclick="goTo(2)">Continue — destination <i class="ti ti-arrow-right" style="font-size:13px"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 2: ROUTE BUILDER -->
+    <div class="screen" id="sc2">
+      <p class="slbl">Step 3 of 4 — Travel route</p>
+      <p class="qtitle">Where are you travelling?</p>
+      <p class="qsub sc-static">Risk ranking for your country of origin — documented cases for Egypt; structural factors (Arab League / AIMC frameworks, asylum protection, judicial review of Interpol notices) for other countries. Select your final destination, then add any transit stops.</p>
+
+      <p style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:.5rem">Final destination</p>
+      <div class="csearch-wrap"><i class="ti ti-search"></i><input class="csearch" type="text" id="country-search" placeholder="Search countries..." oninput="searchC(this.value)"></div>
+      <div class="filter-row">
+        <button class="fbtn on" id="fb-all" onclick="filterC('all',this)">All</button>
+        <button class="fbtn" onclick="filterC('critical',this)"><span class="rdot" style="background:#c0392b"></span>Critical</button>
+        <button class="fbtn" onclick="filterC('high',this)"><span class="rdot" style="background:#d68910"></span>High</button>
+        <button class="fbtn" onclick="filterC('medium',this)"><span class="rdot" style="background:#ba7517"></span>Medium</button>
+        <button class="fbtn" onclick="filterC('low',this)"><span class="rdot" style="background:#1d9e75"></span>Lower</button>
+      </div>
+      <div class="cgrid" id="cgrid"></div>
+      <div class="cpreview" id="cpreview"></div>
+      <div class="unlisted-box" style="margin-bottom:.75rem">
+        <div class="unlisted-lbl"><i class="ti ti-world-question" style="font-size:13px"></i>Country not listed?</div>
+        <div class="unlisted-row"><input type="text" class="unlisted-input" id="custom-c" placeholder="Type country name..."><button class="unlisted-btn" onclick="selCustom()">Use this country</button></div>
+        <div class="unlisted-hint">Unlisted countries receive a general assessment based on your personal threat profile only.</div>
+      </div>
+
+      <div style="height:1px;background:var(--bd3);margin:.75rem 0"></div>
+
+      <p style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:.4rem"><i class="ti ti-transfer" style="font-size:13px;vertical-align:-1px;margin-right:4px"></i>Transit stops <span style="font-weight:400;color:var(--t3)">(optional — add layovers, connecting flights, or land border crossings)</span></p>
+      <div class="transit-input-row">
+        <input type="text" class="transit-input" id="transit-input" placeholder="e.g. Turkey, Greece, Jordan..." list="country-datalist">
+        <datalist id="country-datalist"></datalist>
+        <button class="transit-add-btn" onclick="addTransit()"><i class="ti ti-plus" style="font-size:13px"></i> Add stop</button>
+      </div>
+      <div id="transit-list"></div>
+      <div id="route-preview" style="display:none"></div>
+
+      <div class="btn-row">
+        <button class="btn-g" onclick="goTo(1)"><i class="ti ti-arrow-left" style="font-size:13px"></i> Back</button>
+        <button class="btn-p" onclick="goTo(3)">Continue — threats <i class="ti ti-arrow-right" style="font-size:13px"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="screen" id="sc3">
+      <p class="slbl">Step 4 of 4 — Threats &amp; legal situation</p>
+      <p class="qtitle">What threats are you facing?</p>
+      <p class="qsub">Select all that apply. These shape your personal risk score independently of the destination country.</p>
+      <p class="grp-lbl sc-static"><i class="ti ti-map-pin" style="font-size:13px"></i>Inside your country of origin — legal &amp; security threats</p>
+      <div id="eg-list"></div>
+      <p class="grp-lbl sc-static" style="margin-top:1rem"><i class="ti ti-world" style="font-size:13px"></i>Outside your country of origin — transnational threats</p>
+      <div id="out-list"></div>
+      <div id="score-preview"></div>
+      <div class="btn-row">
+        <button class="btn-g" onclick="goTo(2)"><i class="ti ti-arrow-left" style="font-size:13px"></i> Back</button>
+        <button class="btn-p" onclick="showResult()"><i class="ti ti-shield" style="font-size:13px"></i> Generate assessment</button>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="screen" id="sc4"></div>
+  </div>
+</div>
+
+<script>
+const S={prof:null,purp:null,nat:null,pp:null,visa:null,sogi:null,ethnic:null,nat1:null,nat2:null,dest:null,tEg:[],tOut:[]};
+function setNat1(v){S.nat1=v||null;}
+function setNat2(v){S.nat2=v||null;}
+
+// Country identity safety data
+const IDENTITY_DATA={
+  "UAE":{lgbtq:{status:"illegal",penalty:"Up to 10 years imprisonment + deportation",detail:"Federal law criminalises same-sex relations. Transgender identity not recognised. No legal protections. Arrests documented including of foreigners."},trans:{status:"illegal",detail:"Gender reassignment not recognised. Documents cannot be updated. Arrest risk."},coptic:{status:"caution",detail:"Christian identity generally tolerated but may attract attention in security contexts."},shia:{status:"high_risk",detail:"Shia Islam viewed with suspicion due to Iran associations. Monitoring documented."},nubian:{status:"caution",detail:"Racial profiling of sub-Saharan Africans documented at UAE borders and police stops."}},
+  "Saudi Arabia":{lgbtq:{status:"illegal",penalty:"Corporal punishment, imprisonment, death penalty possible",detail:"Same-sex relations are capital offences under Sharia law. Deportation of foreigners common. No legal protections whatsoever."},trans:{status:"illegal",detail:"Completely criminalised. No legal recognition. Arrest, imprisonment, and deportation documented."},coptic:{status:"caution",detail:"Public practice of Christianity prohibited. Bibles and crosses may be confiscated. Private worship tolerated."},shia:{status:"high_risk",detail:"Shia Muslims face systematic discrimination. Eastern Province Shia community heavily monitored. Arrests documented."},nubian:{status:"caution",detail:"Racial profiling documented. Sub-Saharan Africans face discrimination in employment and movement."}},
+  "Jordan":{lgbtq:{status:"legal_grey",penalty:"No specific law but prosecuted under 'public morality' codes",detail:"Technically not criminalised but prosecuted under public indecency laws. Police harassment and detention documented. Asylum claims based on SOGI not consistently recognised."},trans:{status:"high_risk",detail:"No legal recognition. Documents cannot be changed. Police harassment documented."},coptic:{status:"safe",detail:"Christian minorities generally accepted and protected in Jordan."},shia:{status:"caution",detail:"Shia minority faces some social discrimination but generally tolerated legally."}},
+  "Turkey":{lgbtq:{status:"legal_restricted",penalty:"Legal but Istanbul Pride banned since 2015, police disperse gatherings",detail:"Same-sex relations legal since 1858 but no legal recognition of partnerships or anti-discrimination protections. Pride events banned since 2015. Political climate has deteriorated significantly under Erdogan."},trans:{status:"legal_grey",detail:"Gender reassignment legal but highly restricted since 2022 court rulings. Trans women face violence and police harassment."},coptic:{status:"safe",detail:"Christian minorities generally tolerated."},shia:{status:"safe",detail:"Alevi and Shia communities generally tolerated."}},
+  "Qatar":{lgbtq:{status:"illegal",penalty:"Up to 7 years imprisonment",detail:"Same-sex relations criminalised. World Cup 2022 raised visibility but no protections were granted. Arrests documented. Foreign LGBTQ+ visitors faced police targeting."},trans:{status:"illegal",detail:"No legal recognition. Arrest risk."},coptic:{status:"caution",detail:"Christian practice tolerated privately. Public proselytising prohibited."},shia:{status:"caution",detail:"Shia minority tolerated but monitored."}},
+  "Morocco":{lgbtq:{status:"illegal",penalty:"Up to 3 years imprisonment (Article 489 Penal Code)",detail:"Article 489 criminalises 'lewd or unnatural acts'. Arrests of both locals and foreigners documented. No legal protections."},trans:{status:"illegal",detail:"No legal recognition. Documents cannot be changed."},coptic:{status:"safe",detail:"Christian foreigners generally tolerated."},amazigh:{status:"caution",detail:"Amazigh cultural rights improved since 2011 constitution but political expression restricted."}},
+  "Tunisia":{lgbtq:{status:"illegal",penalty:"Up to 3 years imprisonment (Article 230 Penal Code)",detail:"Article 230 criminalises 'sodomy'. Invasive anal examinations used as 'evidence'. Police entrapment documented. Saied government has increased anti-LGBTQ rhetoric since 2021."},trans:{status:"illegal",detail:"No legal recognition. Arrest risk."},coptic:{status:"safe",detail:"Christian foreigners generally tolerated. Local converts face more risk."}},
+  "Libya":{lgbtq:{status:"illegal",penalty:"Imprisonment under Penal Code + risk from armed groups",detail:"Criminalised under Penal Code. Additional risk from armed groups with no rule of law. Extremely dangerous."},trans:{status:"illegal",detail:"No legal recognition. Extreme danger from armed groups."}},
+  "Sudan":{lgbtq:{status:"illegal",penalty:"Up to life imprisonment, flogging, death penalty for repeat offenders",detail:"Among the most severe legal penalties in the world. Death penalty applicable for repeat offences. Extremely dangerous."},trans:{status:"illegal",detail:"Extreme danger. No recognition."}},
+  "Bahrain":{lgbtq:{status:"illegal",penalty:"Up to 10 years imprisonment",detail:"Criminalised. No protections. Arrests documented including of foreigners."},trans:{status:"illegal",detail:"No recognition. Arrest risk."},shia:{status:"high_risk",detail:"Shia majority faces systematic discrimination. Post-2011 crackdown targeted Shia community specifically."}},
+  "Oman":{lgbtq:{status:"illegal",penalty:"Up to 3 years imprisonment",detail:"Criminalised. No legal protections."},trans:{status:"illegal",detail:"No recognition."}},
+  "Kuwait":{lgbtq:{status:"illegal",penalty:"Up to 7 years imprisonment",detail:"Criminalised under Penal Code. Trans women specifically targeted in 2007 law. Arrests frequent."},trans:{status:"illegal",detail:"Specifically criminalised under 2007 law. Arrests well documented."},shia:{status:"caution",detail:"Shia minority (30% of population) faces some discrimination but generally tolerated."}},
+  "Lebanon":{lgbtq:{status:"legal_grey",penalty:"Article 534 — 'contradicting nature' — up to 1 year",detail:"Article 534 used against LGBTQ+ people. Some courts have ruled it does not apply to same-sex relations, creating inconsistency. Beirut has most visible LGBTQ+ scene in Arab world but political instability increased risk since 2019."},trans:{status:"legal_grey",detail:"Some court rulings allowed gender marker changes but inconsistent. No stable legal framework."},coptic:{status:"safe",detail:"Lebanon is among the most religiously pluralistic Arab states. Christians well represented politically."},shia:{status:"caution",detail:"Shia community represented by Hezbollah — political complexity rather than persecution risk."} },
+  "Greece":{lgbtq:{status:"legal",detail:"Same-sex civil unions legal since 2015. Same-sex marriage legalised 2024. Anti-discrimination laws. Generally safe, especially in urban areas and islands."},trans:{status:"legal",detail:"Gender recognition law allows self-identification since 2017. Legal protections exist."},nubian:{status:"caution",detail:"Racial profiling of Black and sub-Saharan African migrants documented by police."}},
+  "Italy":{lgbtq:{status:"legal_partial",detail:"Civil unions since 2016. Same-sex marriage not yet legal. Anti-discrimination protections exist. Generally safe in urban areas. Far-right political pressure has increased."},trans:{status:"legal",detail:"Gender marker change possible through court process. Legal protections exist."},coptic:{status:"safe",detail:"Christian identity — no specific risk."}},
+  "Hungary":{lgbtq:{status:"legal_restricted",penalty:"Legal but systematic legal discrimination since 2021",detail:"Same-sex relations legal but 2021 law bans 'promotion' of homosexuality. Same-sex partnerships not fully recognised. Orbán government uses anti-LGBTQ rhetoric systematically. Pride events face harassment."},trans:{status:"illegal_de_facto",detail:"2020 law bans gender recognition for trans people. Legal recognition completely blocked."}},
+  "France":{lgbtq:{status:"legal",detail:"Full marriage equality since 2013. Strong anti-discrimination laws. Generally very safe. Some incidents in rural areas."},trans:{status:"legal",detail:"Gender recognition available through administrative procedure since 2017."},coptic:{status:"safe",detail:"Religious freedom well protected."},nubian:{status:"caution",detail:"Racial profiling by police documented (Défenseur des droits reports). Generally safe legally."}},
+  "Germany":{lgbtq:{status:"legal",detail:"Marriage equality since 2017. Strong anti-discrimination laws. Very safe overall. Hate crime law includes sexual orientation and gender identity."},trans:{status:"legal",detail:"New self-identification law (SBGG) since 2024 — streamlined gender recognition."},coptic:{status:"safe",detail:"Religious freedom strongly protected."},nubian:{status:"safe",detail:"Anti-discrimination laws apply. Incidents occur but legal protections strong."}},
+  "Netherlands":{lgbtq:{status:"legal",detail:"First country to legalise same-sex marriage (2001). Very safe. Strong legal protections."},trans:{status:"legal",detail:"Self-identification for gender recognition since 2014."},coptic:{status:"safe",detail:"Full religious freedom."}},
+  "United Kingdom":{lgbtq:{status:"legal",detail:"Marriage equality since 2014 (England/Wales). Strong Equality Act protections. Generally very safe."},trans:{status:"legal_contested",detail:"Gender Recognition Act allows gender recognition but reform has stalled. Legal protections exist but political debate is intense."},coptic:{status:"safe",detail:"Full religious freedom."},nubian:{status:"caution",detail:"Racial disparities in stop and search documented. Legally well protected."}},
+  "Sweden":{lgbtq:{status:"legal",detail:"Marriage equality since 2009. Among the most progressive countries globally. Very safe."},trans:{status:"legal",detail:"Gender recognition available. Legal protections strong."}},
+  "Germany":{lgbtq:{status:"legal",detail:"Marriage equality since 2017. Strong anti-discrimination laws. Very safe."},trans:{status:"legal",detail:"SBGG self-identification law since 2024."}},
+  "Canada":{lgbtq:{status:"legal",detail:"Marriage equality since 2005. Charter protections. Very safe."},trans:{status:"legal",detail:"Gender recognition widely available. Strong legal protections."},coptic:{status:"safe",detail:"Full religious freedom. Large Coptic community in Canada."},nubian:{status:"caution",detail:"Anti-Black racism documented. Strong legal protections."}},
+  "United States":{lgbtq:{status:"legal_varies",detail:"Marriage equality since 2015 (Obergefell). Federal protections in employment (Bostock). However, state-level legislation increasingly restricts LGBTQ+ rights (especially trans). Generally safe in major cities and blue states."},trans:{status:"legal_varies",detail:"Varies significantly by state. Some states ban gender-affirming care and restrict document changes. Major urban centres generally safe."},coptic:{status:"safe",detail:"Full religious freedom. Large Coptic community in US."},nubian:{status:"caution",detail:"Anti-Black racism and police violence well documented. Strong federal civil rights protections."}},
+  "Switzerland":{lgbtq:{status:"legal",detail:"Marriage equality since 2022. Strong anti-discrimination laws. Very safe."},trans:{status:"legal",detail:"Gender recognition available. Legal protections exist."}},
+  "Norway":{lgbtq:{status:"legal",detail:"Marriage equality since 2009. Very safe."},trans:{status:"legal",detail:"Self-identification for gender recognition since 2016."}},
+  "Denmark":{lgbtq:{status:"legal",detail:"First country to recognise same-sex partnerships (1989). Marriage equality since 2012. Very safe."},trans:{status:"legal",detail:"Self-identification since 2014."}},
+  "Austria":{lgbtq:{status:"legal",detail:"Marriage equality since 2019. Anti-discrimination laws. Generally safe."},trans:{status:"legal",detail:"Gender recognition available."}},
+  "Belgium":{lgbtq:{status:"legal",detail:"Marriage equality since 2003. Strong protections."},trans:{status:"legal",detail:"Gender recognition available."}},
+  "Spain":{lgbtq:{status:"legal",detail:"Marriage equality since 2005. Trans law (2023) allows self-identification. Generally very safe."},trans:{status:"legal",detail:"Self-identification since 2023 (Ley Trans)."}},
+  "Algeria":{lgbtq:{status:"illegal",penalty:"Up to 3 years imprisonment (Article 338 Penal Code)",detail:"Criminalised. No protections. Arrests documented."},trans:{status:"illegal",detail:"No recognition. Arrest risk."},amazigh:{status:"caution",detail:"Amazigh cultural and political activity is restricted. Arrests of activists documented since 2019."}},
+  "Other":{lgbtq:{status:"unknown",detail:"Verify local laws before travel. Consult ILGA World's State-Sponsored Homophobia report."},trans:{status:"unknown",detail:"Verify legal status of gender recognition in destination country."}}
+};
+
+function showIdentitySection(){
+  document.getElementById('identity-consent-box').style.display='none';
+  document.getElementById('identity-section').style.display='block';
+}
+function skipIdentitySection(){
+  document.getElementById('identity-consent-box').style.display='none';
+  S.sogi='skipped';S.ethnic='skipped';
+}
+
+function updateIdentityWarn(){
+  const w=document.getElementById('identity-warn');
+  if(!w)return;
+  const msgs=[];
+  if(S.sogi==='lgbtq'||S.sogi==='trans'){
+    msgs.push('Your SOGI status will be included in the destination safety assessment — country-specific legal risk will be shown in results.');
+  }
+  if(S.ethnic==='shia'){
+    msgs.push('Shia Muslim identity carries elevated risk in Gulf states (Saudi Arabia, Bahrain, Kuwait) — this will be reflected in your assessment.');
+  }
+  if(S.ethnic==='coptic'){
+    msgs.push('Coptic Christian identity: restrictions on public worship and proselytising apply in some Arab states. This will be noted in results.');
+  }
+  if(S.ethnic==='nubian'){
+    msgs.push('Nubian / sub-Saharan African identity: racial profiling at borders documented in several countries. This will be flagged in results.');
+  }
+  if(msgs.length){
+    document.getElementById('identity-warn-text').innerHTML=msgs.join('<br>');
+    w.style.display='flex';
+  } else {
+    w.style.display='none';
+  }
+}
+let curF='all';
+
+const CD={
+  "UAE":{risk:"critical",flag:"🇦🇪",eu:false,geo:"AE",aimc:"AIMC member — Arab League security cooperation frameworks apply",league:"Riyadh Convention 1983 — extradition treaty with Egypt",coop:"Full documented cooperation — near-integrated apparatus",ext:true,interpol:"Very high — executes Egyptian requests immediately",asylum:"None — no asylum system",notes:"UAE and Egypt share a near-integrated security apparatus. AIMC membership means immediate sharing of wanted-persons lists. Riyadh Convention 1983 compels extradition. Pegasus confirmed against Egyptian diaspora. Extreme danger for anyone on Egyptian lists.",incidents:["2019: Ola Qaradawi detained 3 years at direct Egyptian request","2018–2022: Mass deportations of Brotherhood-linked Egyptians documented","2021: Yusuf al-Qaradawi family members detained in Dubai","Pegasus confirmed against Egyptian activists in UAE (Citizen Lab 2021)","Egyptian-UAE joint intelligence committees documented (Freedom House 2023)","2023: Egyptian journalists deported from Abu Dhabi after Cairo pressure"],tags:["Formal extradition","No asylum","Pegasus confirmed","Joint intel","AIMC member","Riyadh Convention"]},
+
+  "Saudi Arabia":{risk:"critical",flag:"🇸🇦",eu:false,geo:"SA",aimc:"AIMC member — Arab League security cooperation frameworks apply",league:"Riyadh Convention 1983 — extradition with Egypt",coop:"Full documented cooperation",ext:true,interpol:"High — acts on requests regularly",asylum:"None",notes:"Deep security cooperation cemented through AIMC and Riyadh Convention. Yemen military partnership further deepened intelligence coordination. Brotherhood-linked individuals face immediate risk on arrival.",incidents:["2018–2023: Mass deportations of Egyptian Islamist-linked individuals","Shared Pegasus infrastructure with Egypt (Citizen Lab report)","Gulf-Egypt security alliance formalized in security meetings","2022: Egyptian activists detained in Jeddah before deportation","Egyptian dissidents' assets frozen on Cairo's instructions","2023: Egyptian detainee died in Saudi detention in suspicious circumstances"],tags:["Formal extradition","No asylum","Intelligence sharing","AIMC member","Riyadh Convention","Deportation history"]},
+
+  "Libya":{risk:"critical",flag:"🇱🇾",eu:false,geo:"LY",aimc:"AIMC member — state collapse makes enforcement unpredictable",league:"Arab Convention on Terrorism 1998 signed",coop:"Variable — Egypt-backed LNA controls east",ext:true,interpol:"Inconsistent — fragmented state",asylum:"None",notes:"Egypt-backed LNA under Haftar receives direct Cairo support. Egyptian forces operate covertly in eastern Libya. Armed groups serve as direct proxies. No functioning judiciary anywhere.",incidents:["Egyptian dissidents detained in Benghazi in coordination with Cairo","Egyptian forces active in eastern Libya (UN documentation 2020–2023)","2022: Forced deportation of Egyptians from Tripoli in unclear circumstances","Libya used as a corridor for surveilling Egyptian diaspora activists","No UNHCR system or functioning courts in the east"],tags:["Egypt-backed LNA","No rule of law","AIMC member (inactive)","Extreme danger"]},
+
+  "Sudan":{risk:"critical",flag:"🇸🇩",eu:false,geo:"SD",aimc:"AIMC member — long history of security coordination with Egypt",league:"Riyadh Convention 1983 — historically close cooperation",coop:"Historically very high; 2023 conflict makes it unpredictable",ext:true,interpol:"Moderate",asylum:"Completely collapsed",notes:"Before 2019 Sudan was among the most cooperative states with Egypt. Egyptian security presence historically in Khartoum. Ongoing conflict since April 2023 made the situation far more dangerous — both conflict parties have ties to Cairo.",incidents:["2017–2019: Direct handover of Egyptian dissidents from Khartoum","Egyptian security officers documented in Sudanese detention centers (HRW)","2023: System collapse makes situation extremely dangerous for everyone","Egyptian-Sudanese border crossings used for transferring detainees","RSF forces and their entangled ties with Cairo"],tags:["Historically high cooperation","AIMC member","2023 armed conflict","No asylum","Extreme danger"]},
+
+  "Jordan":{risk:"high",flag:"🇯🇴",eu:false,geo:"JO",aimc:"Active AIMC member — periodic security coordination with Egypt",league:"Riyadh Convention 1983 + bilateral extradition treaty 1995",coop:"Documented regular bilateral cooperation",ext:true,interpol:"High — enforces Egyptian requests",asylum:"Limited — UNHCR present but weak",notes:"Jordan has both a bilateral extradition treaty and shared AIMC membership with Egypt. GID has a direct channel to Egyptian State Security. Journalists and political activists face particular risk.",incidents:["2018: Several Egyptian journalists detained and deported from Amman","2020: Egyptian activist detained at Cairo airport after deportation from Jordan","Bilateral extradition treaty 1995 allows direct handover","GID regularly shares wanted-persons lists with Egyptian State Security","2022: Egyptian PhD student detained in Amman and later deported","AIMC security agreement obligates notifying Egypt of wanted persons' movements"],tags:["Bilateral extradition treaty","Active AIMC member","Riyadh Convention","Documented deportations","GID cooperates with Cairo"]},
+
+  "Bahrain":{risk:"high",flag:"🇧🇭",eu:false,geo:"BH",aimc:"AIMC member — Gulf collective security framework",league:"Riyadh Convention 1983",coop:"Gulf collective security framework",ext:true,interpol:"High",asylum:"None",notes:"Bahrain is part of the integrated Gulf security architecture that includes Egypt as a partner. AIMC compels information and wanted-persons exchange.",incidents:["Gulf security framework enables immediate information exchange with Egypt","Egyptian Brotherhood-linked persons deported via Bahrain","Pegasus-equipped security forces (Citizen Lab 2021)","2021: Egyptians detained in Manama in response to Cairo requests"],tags:["AIMC member","Gulf security pact","No asylum","Detention history"]},
+
+  "Morocco":{risk:"high",flag:"🇲🇦",eu:false,geo:"MA",aimc:"AIMC member — intelligence exchange via Arab Security Convention",league:"Riyadh Convention 1983",coop:"Partial — bilateral intelligence ties + AIMC cooperation",ext:false,interpol:"Moderate — selective",asylum:"Limited — UNHCR present",notes:"Morocco is an AIMC member and signatory to the Arab Security Convention. Pegasus confirmed. Casablanca airport transit travelers face enhanced security checks. Historically less cooperation with Egypt than Gulf states but documented.",incidents:["Pegasus confirmed in Morocco (Citizen Lab 2021) — shared with regional allies","2021: Egyptian activists briefly detained at Casablanca airport in transit","Egypt notified of dissidents' movements through Morocco","2022: Egyptian journalist deported from Rabat following documented Egyptian request","AIMC cooperation obligates security information exchange"],tags:["AIMC member","Pegasus confirmed","Riyadh Convention","Transit risk","2022 deportation"]},
+
+  "Turkey":{risk:"high",flag:"🇹🇷",eu:false,geo:"TR",aimc:"Not an AIMC member",league:"Not an Arab League member",coop:"Improving normalization — previously safe haven",ext:false,interpol:"Selective — normalization creates new risks",asylum:"Moderate but politicized",notes:"Despite no AIMC framework, the 2021–2023 Egypt-Turkey diplomatic and economic normalization created new pressures on Egyptian opposition in Turkey. Dozens of opposition media outlets were asked to tone down their rhetoric.",incidents:["2021–2022: Al-Sharq TV and others asked to reduce criticism of Egypt","Prominent Egyptian TV presenter in Istanbul faced pressure and restriction requests 2022","Several prominent Brotherhood figures left Turkey for Europe after normalization","2023: Reports of Egyptian intelligence monitoring activists in Istanbul","2023 economic agreements deepened bilateral security cooperation"],tags:["Normalization risk","No AIMC","Documented media pressure","Deteriorating situation","Istanbul surveillance 2023"]},
+
+  "Qatar":{risk:"medium",flag:"🇶🇦",eu:false,geo:"QA",aimc:"AIMC member — but historically less cooperative with Egypt",league:"Riyadh Convention 1983 — selective application",coop:"Post-reconciliation — reduced protection",ext:false,interpol:"Low — historically resisted Egyptian requests",asylum:"Limited — political tolerance",notes:"Despite AIMC membership, Qatar has historically been less cooperative with Egypt and more protective of dissidents. The 2021 Gulf reconciliation changed this somewhat. Al Jazeera continues operating but with noticeable adjustments.",incidents:["2021 reconciliation created pressure on Egyptian opposition media in Doha","Al Jazeera scaled back some of its most critical Egypt programming after 2021","Pressure on some Brotherhood-linked figures to reduce their activities","No direct deportation cases recorded through 2024 but situation is evolving","Several prominent Brotherhood figures voluntarily left Doha"],tags:["AIMC member","Selective application","Hosts Al Jazeera","Gulf reconciliation 2021","Evolving situation"]},
+
+  "Tunisia":{risk:"medium",flag:"🇹🇳",eu:false,geo:"TN",aimc:"Active AIMC member — cooperation increasing under Saied",league:"Riyadh Convention 1983",coop:"Growing — Saied government aligns with Egypt",ext:false,interpol:"Moderate and growing",asylum:"Limited — UNHCR operates but limited",notes:"Tunisia's democratic reversal under Saied's 2021 coup has made it more aligned with Egypt. Mutual recognition of terrorism designations is increasing. Egyptian activist detention cases documented.",incidents:["2022: Egyptian activist detained briefly in Tunis then released","AIMC framework obligates security information exchange — more active post-2021","Egyptian-Tunisian terrorism list exchange ongoing","2023: Pressure on Egyptians resident in Tunisia to reduce activism","Egypt-Tunisia bilateral security agreements deepened post-2021"],tags:["Active AIMC member","Riyadh Convention","2021 democratic reversal","Growing cooperation","2022 detention"]},
+
+  "Algeria":{risk:"medium",flag:"🇩🇿",eu:false,geo:"DZ",aimc:"AIMC member — counter-terrorism cooperation with Egypt",league:"Riyadh Convention 1983",coop:"Counter-terrorism framework — selective",ext:false,interpol:"Moderate",asylum:"Limited",notes:"Algeria shares with Egypt a joint classification of armed Islamist groups as a common threat. AIMC framework is activated for security files. Non-Islamist political activists face lower risk than in Gulf states.",incidents:["Algeria-Egypt CT cooperation framework active via AIMC","Intelligence exchange on designated terrorist groups","Limited documented cases of targeting non-Islamist Egyptian activists","2021: Egyptians suspected of ties to designated groups stopped in Algeria"],tags:["AIMC member","Riyadh Convention","CT selective cooperation","Higher risk for Islamist-linked"]},
+
+  "Yemen":{risk:"critical",flag:"🇾🇪",eu:false,geo:"YE",aimc:"AIMC member — but state collapse makes enforcement chaotic",league:"Riyadh Convention 1983",coop:"Dangerous due to chaos, not organised cooperation",ext:true,interpol:"Near non-existent",asylum:"Completely collapsed",notes:"Yemen has been at war since 2015. Egypt is part of the military coalition. The humanitarian situation is catastrophic. Travel not recommended for any reason.",incidents:["No documented cases of specifically targeting Egyptian dissidents","Primary risk is the ongoing armed conflict and general insecurity","Yemen's airports under multi-party surveillance"],tags:["Ongoing war","AIMC member (inactive)","No asylum","Extreme danger for everyone"]},
+
+  "Lebanon":{risk:"medium",flag:"🇱🇧",eu:false,geo:"LB",aimc:"AIMC member — limited cooperation due to institutional collapse",league:"Riyadh Convention 1983",coop:"Limited — institutional collapse restricts cooperation capacity",ext:false,interpol:"Weak",asylum:"Informal — history of hosting",notes:"Lebanon has historically been less cooperative with Egypt and more politically pluralistic. The severe economic and institutional crisis limits state capacity to execute extradition requests. Risk from non-state actors.",incidents:["Limited documented cases of Egyptian-Lebanese security cooperation","Hezbollah presence complicates security landscape generally","Some Egyptians targeted by non-state actors in Beirut","Economic crisis weakens state capacity for security coordination"],tags:["AIMC member (limited)","Institutional collapse","Non-state actor risk","Weak Egyptian cooperation"]},
+
+  "Oman":{risk:"high",flag:"🇴🇲",eu:false,geo:"OM",aimc:"AIMC member — Gulf collective security agreement",league:"Riyadh Convention 1983",coop:"Gulf collective framework — less documented than UAE",ext:true,interpol:"Moderate-high",asylum:"None",notes:"Oman is an AIMC member and part of the Gulf security architecture. Less documented than UAE and Saudi Arabia but AIMC and Riyadh Convention legal obligations are binding.",incidents:["Gulf security framework obligates notifying Egypt of wanted persons' movements","No widely documented Egyptian deportation cases but legal framework exists","2022: Brief detention of Egyptian activist in Muscat before allowing departure"],tags:["AIMC member","Riyadh Convention","Gulf framework","No asylum"]},
+
+  "Kuwait":{risk:"high",flag:"🇰🇼",eu:false,geo:"KW",aimc:"AIMC member — Gulf collective security framework",league:"Riyadh Convention 1983",coop:"Gulf framework — documented deportations",ext:true,interpol:"High",asylum:"None",notes:"Kuwait is part of the Gulf security framework and an AIMC member. Deportation cases documented. The large Egyptian community (approx. 600,000) is subject to intensive surveillance.",incidents:["2019–2022: Multiple Brotherhood-linked Egyptians deported after Cairo pressure","Intensive surveillance of large Egyptian community (600,000 Egyptians)","2021: Residency permits of several Egyptian dissidents cancelled under Egyptian pressure","AIMC legal framework obligates immediate handover of terrorism-designated persons","2023: Egyptian convicted in absentia in Egypt deported from Kuwait"],tags:["AIMC member","Riyadh Convention","Documented deportations 2019–2023","No asylum","Large community under surveillance"]},
+
+  "Greece":{risk:"medium",flag:"🇬🇷",eu:true,geo:"EL",aimc:"Not an AIMC member",league:"Not an Arab League member",coop:"Limited — but energy deals create diplomatic pressure",ext:false,interpol:"Moderate — EU member but documented pushbacks",asylum:"EU law — poor implementation",notes:"EU member but documented forced pushbacks. Gas deals with Egypt created mutual interests. Interpol risk is real.",incidents:["Greek coastguard forced pushbacks documented 2020–2023 (HRW)","Migration detention exposes individuals to Interpol database checks","Egypt-Greece energy deals 2022 — potential diplomatic pressure","2023: Egyptian detained in Athens based on Egyptian Interpol notice"],tags:["EU member","Documented forced pushbacks","Interpol risk","Egyptian energy deals","No AIMC"]},
+
+  "Italy":{risk:"medium",flag:"🇮🇹",eu:true,geo:"IT",aimc:"Not an AIMC member",league:"Not an Arab League member",coop:"Limited — ENI gas deals create pressure",ext:false,interpol:"EU standards — some political pressure due to energy interests",asylum:"EU law — moderate",notes:"The Regeni case is revealing: Egypt refused judicial cooperation and Italy continued gas deals. ENI interests constrain Italian political pressure.",incidents:["2016: Giulio Regeni murdered in Cairo by Egyptian security services","Italy continued ENI gas deals despite Egypt's refusal to cooperate judicially","2021–2022: Egyptians deported from Italy in irregular migration file contexts","2022: Egyptian detained in Rome based on Interpol notice then released after review"],tags:["ENI gas deals pressure","Regeni precedent","EU asylum","No AIMC"]},
+
+  "Hungary":{risk:"medium",flag:"🇭🇺",eu:true,geo:"HU",aimc:"Not an AIMC member",league:"Not an Arab League member",coop:"Indirect — authoritarian alignment with Egypt",ext:false,interpol:"Moderate — weak rule of law",asylum:"Very weak — systematic violation of EU obligations",notes:"Orbán's democratic backsliding creates higher risks than other EU members. Hungary enforces Interpol notices without adequate review of political motivation.",incidents:["Hungary systematically ignores EU asylum obligations (ECJ convictions)","Egyptian Interpol notice led to detention of Egyptian in Budapest 2020 then released","No AIMC but political bias weakens review guarantees"],tags:["EU rule of law concerns","Very weak asylum","Interpol risk","No AIMC"]},
+
+  "France":{risk:"low-medium",flag:"🇫🇷",eu:true,geo:"FR",aimc:"Not an AIMC member",league:"Not an Arab League member",coop:"Economic ties — independent judiciary",ext:false,interpol:"Mandatory judicial review",asylum:"Strong — OFPRA good track record for Egyptian cases",notes:"French arms sales to Egypt (Rafale jets, frigates) create political interests. Exile community surveillance documented. French courts must mandatorily review Interpol notices.",incidents:["2021: Official Egyptian request to Paris to restrict Egyptian dissident activities in France","Documented surveillance of Egyptian community in Paris (Intelligence Online 2022)","Rafale deals 2021 and 2024 deepened mutual diplomatic dependence","Paris Court of Appeal rejected Egyptian Interpol notice against a dissident 2023","2023: Egyptian activist in Marseille subject to documented intelligence recruitment attempt"],tags:["No AIMC","Rafale arms deals","Mandatory judicial review","Documented surveillance","Strong asylum"]},
+
+  "Germany":{risk:"low",flag:"🇩🇪",eu:true,geo:"DE",aimc:"Not an AIMC member",league:"Not an Arab League member",coop:"Minimal documented — fully independent judiciary",ext:false,interpol:"Strict judicial review",asylum:"Very strong — among best for Egyptian cases",notes:"Germany has repeatedly issued official criticism of Egypt's human rights violations. BAMF has a strong record of granting asylum to Egyptians. Courts block suspicious Interpol notices.",incidents:["BAMF granted asylum to dozens of documented Egyptian HRDs","German court blocked Egyptian Interpol notice against activist (Frankfurt 2022)","Bundestag issued critical statements about Egypt","2023: Germany rejected Egyptian request to deport opposition journalist"],tags:["No AIMC","Strict judicial review","Official criticism of Egypt","Very strong asylum","Deportation rejection 2023"]},
+
+  "Netherlands":{risk:"low",flag:"🇳🇱",eu:true,geo:"NL",aimc:"Not an AIMC member",league:"Not an Arab League member",coop:"Minimal — public criticism of Egypt",ext:false,interpol:"EU standard review",asylum:"Strong — IND good track record",notes:"Netherlands publicly and repeatedly criticizes Egypt's human rights record. Prominent rights organizations operate from Amsterdam.",incidents:["IND grants asylum to Egyptian defenders regularly","Netherlands publicly criticized detention of prominent Egyptian activists","2022: Dutch parliamentary initiative to review arms deals with Egypt"],tags:["No AIMC","Public criticism of Egypt","Strong asylum","Low risk"]},
+
+  "Belgium":{risk:"low",flag:"🇧🇪",eu:true,geo:"BE",aimc:"Not an AIMC member",league:"Not an Arab League member",coop:"Minimal",ext:false,interpol:"EU standard review",asylum:"Strong",notes:"Brussels hosts headquarters of Egyptian and Arab civil society organizations. Strong asylum protection and freedom of assembly.",incidents:["Egyptian civil society organizations operate freely from Brussels","No documented cases of Belgian-Egyptian security cooperation"],tags:["No AIMC","Civil society hub","Strong asylum","Low risk"]},
+
+  "Spain":{risk:"low-medium",flag:"🇪🇸",eu:true,geo:"ES",aimc:"Not an AIMC member",league:"Not an Arab League member",coop:"Limited — migration agreements with Egypt create some cooperation",ext:false,interpol:"EU standard review",asylum:"Moderate — EU law applies",notes:"Spain-Egypt migration cooperation agreement can lead to return of irregular Egyptians. EU asylum law applies but with slow procedures.",incidents:["Spain-Egypt migration agreement includes provisions for returning irregulars","2022: Irregular Egyptians deported from Canary Islands to Cairo","No documented cases of deporting specifically activists or dissidents"],tags:["No AIMC","Egyptian migration agreement","EU asylum","Risk for undocumented"]},
+
+  "Sweden":{risk:"low",flag:"🇸🇪",eu:true,geo:"SE",aimc:"Not an AIMC member",league:"Not an Arab League member",coop:"Minimal — diplomatic engagement for Egyptian activists",ext:false,interpol:"High review standard",asylum:"Very strong — consistent track record",notes:"Sweden publicly criticizes Egypt and has diplomatically intervened in prominent cases.",incidents:["Sweden publicly called for release of prominent Egyptian activists","Migrationsverket granted asylum to dozens of Egyptians","2021: Sweden summoned Egyptian ambassador to protest activist detentions"],tags:["No AIMC","Active diplomatic engagement","Very strong asylum","Very low risk"]},
+
+  "Switzerland":{risk:"low",flag:"🇨🇭",eu:false,geo:"CH",aimc:"Not an AIMC member",league:"Not an Arab League member",coop:"Minimal — exceptionally strong rule of law",ext:false,interpol:"Exceptionally strict review — blocks political extraditions",asylum:"Strong — SEM careful review",notes:"Swiss courts have blocked multiple politically motivated extradition requests. Geneva's international community presence provides additional symbolic protection.",incidents:["Swiss courts blocked several Egyptian extradition requests citing political motivation","Egyptian asset-freeze proceedings in Switzerland (directed by Egypt, not against it)","2022: Federal Supreme Court rejected Egyptian Interpol notice"],tags:["No AIMC","Documented extradition blocks","UN headquarters","Exceptionally strong courts","Very safe"]},
+
+  "United Kingdom":{risk:"low",flag:"🇬🇧",eu:false,geo:"UK",aimc:"Not an AIMC member",league:"Not an Arab League member",coop:"Minimal — CT intelligence sharing only",ext:false,interpol:"Mandatory judicial review",asylum:"Strong — large established Egyptian community",notes:"UK has CT intelligence channel with Egypt. British courts strictly review Interpol notices. Large established Egyptian exile community.",incidents:["Large Egyptian community (150,000+) subject to Egyptian intelligence surveillance","2021: Egyptian detained at Heathrow based on Interpol notice — released after judicial review","CT cooperation involves sharing information on 'extremists'","2023: Egyptian activist in London subject to documented surveillance attempt"],tags:["No AIMC","Mandatory judicial review","Documented monitoring","CT cooperation","Strong asylum"]},
+
+  "Canada":{risk:"low",flag:"🇨🇦",eu:false,geo:"CA",aimc:"Not an AIMC member",league:"Not an Arab League member",coop:"Minimal — limited CT cooperation",ext:false,interpol:"Independent RCMP assessment",asylum:"Strong — fully independent IRB",notes:"The Mohamed Fahmy case demonstrated both Canadian consular engagement and Egyptian intelligence reach.",incidents:["Mohamed Fahmy (Al Jazeera journalist): arrested in Egypt 2013, Canada intervened consularly for release","IRB granted asylum to dozens of Egyptian defenders","No documented cases of Canadian-Egyptian security cooperation against activists","2022: Canada included Egyptian human rights concerns in its annual human rights report"],tags:["No AIMC","Fahmy precedent","Independent IRB","Strong asylum","Low risk"]},
+
+  "United States":{risk:"low",flag:"🇺🇸",eu:false,geo:"US",aimc:"Not an AIMC member",league:"Not an Arab League member",coop:"Minimal for civil society — strategic CT partnership",ext:false,interpol:"DOJ assesses political motivation",asylum:"Strong — USCIS processes Egyptian cases",notes:"The US-Egypt strategic partnership is long-standing. CT cooperation includes intelligence exchange. Law 70/2017 targeted US-funded organizations inside Egypt.",incidents:["Law 70/2017 targeted US-funded organizations in Egypt leading to prosecutions","Egyptian-Americans face surveillance when visiting Egypt","CT cooperation involves intelligence information sharing on 'extremists'","2022: Congress issued partial restriction on military aid to Egypt over human rights","2023: Egyptian-American activist in New York reported documented recruitment attempt from Egypt-linked party"],tags:["No AIMC","Strategic CT partnership","Strong asylum","Independent courts","Egyptian-American monitoring"]},
+
+  "Norway":{risk:"low",flag:"🇳🇴",eu:false,geo:"NO",aimc:"Not an AIMC member",league:"Not an Arab League member",coop:"Very minimal",ext:false,interpol:"High review standard",asylum:"Strong",notes:"Norway is among the safest destinations for Egyptian dissidents. No documented bilateral security relations with Egypt whatsoever.",incidents:["UDI (Norwegian Immigration Directorate) granted asylum to Egyptian defenders","No documented cases of any security cooperation with Egypt"],tags:["No AIMC","Zero security cooperation","Strong asylum","Exceptional safety"]},
+
+  "Denmark":{risk:"low",flag:"🇩🇰",eu:true,geo:"DK",aimc:"Not an AIMC member",league:"Not an Arab League member",coop:"Minimal",ext:false,interpol:"EU standard review",asylum:"Strong — some recent tightening",notes:"Denmark publicly criticizes Egypt. Strong rule of law. Some recent immigration policy tightening affects everyone, not Egyptians specifically.",incidents:["Denmark publicly criticized detention of Egyptian activists","No documented cases of security cooperation with Egypt","Udlændingestyrelsen granted asylum to political Egyptian cases"],tags:["No AIMC","Public criticism of Egypt","Strong asylum","Low risk"]},
+
+  "Austria":{risk:"low",flag:"🇦🇹",eu:true,geo:"AT",aimc:"Not an AIMC member",league:"Not an Arab League member",coop:"Minimal",ext:false,interpol:"EU standard review",asylum:"Strong",notes:"Generally safe but Vienna's major transit hub role means routine Interpol checks on arrivals.",incidents:["Vienna airport — Interpol checks apply routinely on entry","Courts review political motivation of Interpol notices"],tags:["No AIMC","Transit hub Interpol checks","Strong asylum","Generally safe"]},
+
+  "Other":{risk:"unknown",flag:"🌍",eu:false,geo:null,aimc:"Verify — check Arab Interior Ministers' Council member list",league:"Check Arab League Convention on Terrorism signatory status",coop:"Unknown — requires specialist research",ext:null,interpol:"Unknown",asylum:"Unknown",notes:"No specific data available for this country. Check whether it is an AIMC member and signatory to the Arab Security Convention before travel.",incidents:["No documented data — specialist consultation required before travel"],tags:["Verify AIMC membership","Requires specialist research","Consult ECRE / UNHCR"]}
+};
+
+const EU_GEOS=['DE','FR','NL','SE','AT','BE','ES','IT','EL','HU','DK'];
+const AIMC_MEMBERS=["UAE","Saudi Arabia","Jordan","Kuwait","Bahrain","Morocco","Tunisia","Algeria","Qatar","Libya","Sudan","Yemen","Oman","Lebanon"];
+
+const TEG=[
+  {id:"terrorism",l:"Terrorism charges (Law 94/2015)",s:"Most serious — triggers Interpol notices and bilateral extradition requests globally",sev:"d"},
+  {id:"brotherhood",l:"Muslim Brotherhood designation",s:"Triggers automatic cooperation from UAE, Saudi Arabia, Jordan, Bahrain",sev:"d"},
+  {id:"red_notice",l:"Interpol Red Notice or Diffusion",s:"Confirmed or suspected — can trigger arrest at any border worldwide",sev:"d"},
+  {id:"natsec",l:"National security harassment / intimidation",s:"Summoned by NSS/GIS, warned, surveilled, or under ongoing security pressure without formal charge",sev:"d"},
+  {id:"travel_ban",l:"Travel ban / asset freeze listed",s:"Administrative measure; shared with allied states and Interpol",sev:"w"},
+  {id:"cybercrime",l:"Cybercrime / 'false news' charges (Law 175/2018)",s:"Commonly used against journalists, researchers, and social media activists",sev:"w"},
+  {id:"protest",l:"Protest law violations (Law 107/2013)",s:"Criminal conviction or pending charges",sev:"w"},
+  {id:"none_eg",l:"No known charges or threats inside Egypt",s:"",sev:"ok"}
+];
+const TOUT=[
+  {id:"interpol_active",l:"Active Interpol Red Notice confirmed",s:"Can trigger arrest in any of 194 member countries at border",sev:"d"},
+  {id:"prev_detained",l:"Previously detained abroad at Egyptian request",s:"Pattern of active transnational targeting confirmed",sev:"d"},
+  {id:"family_pressure",l:"Family members detained or pressured inside Egypt",s:"Common coercive tactic — indicates active personal targeting",sev:"d"},
+  {id:"online_harassment",l:"Online harassment and threats",s:"Coordinated campaigns, doxxing, hacking, impersonation, or threats from Egypt-linked actors",sev:"w"},
+  {id:"surveillance",l:"Evidence of surveillance or hacking (e.g. Pegasus)",s:"Your location and communications may be known to Egyptian intelligence in real time",sev:"w"},
+  {id:"social_threats",l:"Intimidation from state-linked media or accounts",s:"Pro-government accounts or official Egyptian media targeting you personally",sev:"w"},
+  {id:"none_out",l:"No known threats outside Egypt",s:"",sev:"ok"}
+];
+
+const RC={critical:'#c0392b',high:'#d68910',medium:'#ba7517','low-medium':'#1e8449',low:'#1d9e75',unknown:'#888780'};
+const RL={critical:'Critical risk',high:'High risk',medium:'Moderate risk','low-medium':'Lower-moderate risk',low:'Lower risk',unknown:'Risk unknown'};
+const RBG={critical:'#fdf2f1',high:'#fef9e7',medium:'#fef9e7','low-medium':'#eafaf1',low:'#eafaf1',unknown:'#f0efe8'};
+
+function selT(el,type,val){
+  if(type==='prof'){document.querySelectorAll('#prof-grid .tile').forEach(t=>t.classList.remove('sel'));S.prof=val;}
+  if(type==='purp'){document.querySelectorAll('#purp-grid .purp-item').forEach(t=>t.classList.remove('sel'));S.purp=val;}
+  el.classList.add('sel');
+}
+function selLS(el,type,val){
+  if(type==='nat'){document.querySelectorAll('#nat-grid .ls-item').forEach(t=>t.classList.remove('sel'));S.nat=val;}
+  if(type==='pp'){document.querySelectorAll('#pp-grid .ls-item').forEach(t=>t.classList.remove('sel'));S.pp=val;}
+  if(type==='visa'){document.querySelectorAll('#visa-grid .ls-item').forEach(t=>t.classList.remove('sel'));S.visa=val;}
+  if(type==='sogi'){document.querySelectorAll('#sogi-grid .ls-item').forEach(t=>t.classList.remove('sel'));S.sogi=val;}
+  if(type==='ethnic'){document.querySelectorAll('#ethnic-grid .ls-item').forEach(t=>t.classList.remove('sel'));S.ethnic=val;}
+  el.classList.add('sel');
+  updatePPWarn();updateVisaWarn();updateIdentityWarn();
+}
+function updatePPWarn(){
+  const w=document.getElementById('pp-warn'),wt=document.getElementById('pp-warn-text');
+  if(S.pp==='expiring'){wt.textContent='An Egyptian passport with less than 6 months validity will be refused by many countries and airlines. You may be forced to renew at an Egyptian embassy — which may not be safe. Consider a travel document from your country of residence if available.';w.style.display='flex';}
+  else if(S.pp==='expired'){wt.textContent='Travelling on an expired Egyptian passport risks denied boarding, detention at borders, and forced return. Contact your country of residence immigration authority about emergency travel documents. Do not approach an Egyptian embassy if you face detention risk.';w.style.display='flex';}
+  else if(S.pp==='no_pp'){wt.textContent='Without a valid Egyptian passport travel is severely restricted. If you are a recognized refugee your Convention Travel Document (CTD) may substitute. Attempting to renew at an Egyptian embassy may expose you to surveillance or arrest.';w.style.display='flex';}
+  else{w.style.display='none';}
+}
+function updateVisaWarn(){
+  const w=document.getElementById('visa-warn'),wt=document.getElementById('visa-warn-text');
+  if(!w)return;
+  if(S.visa==='no_visa'){wt.textContent='Travelling without a visa may mean entry refusal at the border. In some countries those refused entry face Interpol database checks or temporary detention. Confirm your legal status before travel.';w.style.display='flex';}
+  else if(S.visa==='refused'){wt.textContent='A prior visa refusal may complicate future asylum applications in the same country, and may be flagged in immigration databases. Consult a lawyer before re-applying or travelling to this country.';w.style.display='flex';}
+  else if(S.visa==='applied'){wt.textContent='Travelling while your application is pending may cancel your application or be interpreted as withdrawal. Wait for the decision unless absolutely necessary.';w.style.display='flex';}
+  else if(S.visa==='on_arrival'){wt.textContent='Visa on arrival means your first checkpoint is immediately on arrival — where Interpol and immigration database checks occur before formal entry is granted. In high-cooperation countries this represents a specific risk point.';w.style.display='flex';}
+  else{w.style.display='none';}
+}
+
+function buildGrid(filter,search){
+  if(filter)curF=filter;
+  const q=(search||'').toLowerCase().trim();
+  const g=document.getElementById('cgrid');g.innerHTML='';
+  const ord={critical:0,high:1,medium:2,'low-medium':3,low:4,unknown:5};
+  Object.entries(CD).sort((a,b)=>ord[a[1].risk]-ord[b[1].risk]).forEach(([name,d])=>{
+    if(curF!=='all'&&d.risk!==curF)return;
+    if(q&&!name.toLowerCase().includes(q))return;
+    const el=document.createElement('div');
+    el.className='citem'+(S.dest===name?' sel':'');
+    el.innerHTML=`<div class="cname">${d.flag} ${name}</div><div class="crisk-row"><span class="risk-dot" style="background:${RC[d.risk]}"></span><span style="color:${RC[d.risk]};font-weight:700;font-size:11px">${RL[d.risk]}</span></div>`;
+    el.onclick=()=>{
+      document.querySelectorAll('.citem').forEach(c=>c.classList.remove('sel'));
+      el.classList.add('sel');S.dest=name;
+      document.getElementById('custom-c').value='';
+      const p=document.getElementById('cpreview');p.style.display='block';
+      p.innerHTML=`<strong>${d.flag} ${name}</strong> — <span style="color:${RC[d.risk]};font-weight:700">${RL[d.risk]}</span><br><span style="color:var(--t2)">${d.coop}</span><br><span style="font-size:12px">${d.notes.substring(0,150)}...</span>`;
+    };
+    g.appendChild(el);
+  });
+}
+function filterC(f,btn){document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');document.getElementById('country-search').value='';buildGrid(f,'');}
+function searchC(v){document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));document.getElementById('fb-all').classList.add('on');buildGrid('all',v);}
+function selCustom(){const v=document.getElementById('custom-c').value.trim();if(!v)return;S.dest='__c__'+v;document.querySelectorAll('.citem').forEach(c=>c.classList.remove('sel'));const p=document.getElementById('cpreview');p.style.display='block';p.innerHTML=`<strong>🌍 ${v}</strong> — <span style="color:#888;font-weight:700">Unlisted country</span><br><span style="color:var(--t2)">No specific cooperation data. Assessment based on personal threat profile only.</span>`;}
+
+function buildThreats(){
+  function mk(arr,cid,store){
+    const c=document.getElementById(cid);c.innerHTML='';
+    arr.forEach(t=>{
+      const sel=store.includes(t.id);
+      const dc=t.sev==='d'?'#c0392b':t.sev==='w'?'#d68910':'#1e8449';
+      const el=document.createElement('div');
+      el.className='t-item'+(sel?(t.sev==='d'?' sd':t.sev==='w'?' sw':''):'');
+      el.innerHTML=`<i class="ti ${sel?'ti-square-check':'ti-square'} tchk" style="color:${sel?dc:'#b4b2a9'}"></i><div><div class="t-main">${t.l}</div>${t.s?`<div class="t-sub">${t.s}</div>`:''}</div>`;
+      el.onclick=()=>{
+        const i=store.indexOf(t.id);if(i>-1)store.splice(i,1);else store.push(t.id);
+        const now=store.includes(t.id);
+        el.className='t-item'+(now?(t.sev==='d'?' sd':t.sev==='w'?' sw':''):'');
+        const ic=el.querySelector('.tchk');ic.className=`ti ${now?'ti-square-check':'ti-square'} tchk`;ic.style.color=now?dc:'#b4b2a9';
+        updateScore();
+      };
+      c.appendChild(el);
+    });
+  }
+  mk(TEG,'eg-list',S.tEg);mk(TOUT,'out-list',S.tOut);updateScore();
+}
+
+function calcScore(){
+  let s=0;
+  if(S.tEg.includes('terrorism'))s+=3;if(S.tEg.includes('red_notice'))s+=3;if(S.tEg.includes('brotherhood'))s+=2;
+  if(S.tEg.includes('natsec'))s+=2;if(S.tEg.includes('travel_ban'))s+=1.5;if(S.tEg.includes('cybercrime'))s+=1;if(S.tEg.includes('protest'))s+=0.5;
+  if(S.tOut.includes('interpol_active'))s+=3;if(S.tOut.includes('prev_detained'))s+=2.5;if(S.tOut.includes('family_pressure'))s+=1.5;
+  if(S.tOut.includes('online_harassment'))s+=1;if(S.tOut.includes('surveillance'))s+=1;if(S.tOut.includes('social_threats'))s+=0.5;
+  if(S.prof==='opposition')s+=1;if(['journalist','researcher'].includes(S.prof))s+=0.5;
+  if(S.purp==='transit')s+=1;
+  if(S.pp==='expiring')s+=0.5;if(S.pp==='expired'||S.pp==='no_pp')s+=1;if(S.nat==='single')s+=0.5;if(S.nat==='stateless')s+=1;
+  if(S.visa==='no_visa')s+=1;if(S.visa==='refused')s+=1.5;if(S.visa==='on_arrival')s+=0.5;
+  if(S.dest&&AIMC_MEMBERS.includes(S.dest))s+=0.5;
+  // Identity-based risk scoring
+  if(S.sogi==='lgbtq'||S.sogi==='trans'){
+    const dest=S.dest&&!S.dest.startsWith('__c__')?S.dest:null;
+    const idata=dest?IDENTITY_DATA[dest]:null;
+    const lgbtqStatus=idata?.[S.sogi==='trans'?'trans':'lgbtq']?.status;
+    if(lgbtqStatus==='illegal')s+=2.5;
+    else if(lgbtqStatus==='legal_grey'||lgbtqStatus==='legal_restricted')s+=1;
+    else if(lgbtqStatus==='illegal_de_facto')s+=1.5;
+  }
+  if(S.ethnic==='shia'){const dest=S.dest&&!S.dest.startsWith('__c__')?S.dest:null;const idata=dest?IDENTITY_DATA[dest]:null;if(idata?.shia?.status==='high_risk')s+=1.5;else if(idata?.shia?.status==='caution')s+=0.5;}
+  if(S.ethnic==='coptic'){const dest=S.dest&&!S.dest.startsWith('__c__')?S.dest:null;const idata=dest?IDENTITY_DATA[dest]:null;if(idata?.coptic?.status==='caution')s+=0.5;}
+  if(S.ethnic==='nubian'){const dest=S.dest&&!S.dest.startsWith('__c__')?S.dest:null;const idata=dest?IDENTITY_DATA[dest]:null;if(idata?.nubian?.status==='caution')s+=0.5;}
+  return s;
+}
+function updateScore(){
+  const pct=Math.min(100,Math.round((calcScore()/10)*100));
+  const col=pct>70?'#c0392b':pct>45?'#d68910':pct>25?'#ba7517':'#1d9e75';
+  const lbl=pct>70?'Critical personal risk':pct>45?'High personal risk':pct>25?'Moderate personal risk':'Lower personal risk';
+  document.getElementById('score-preview').innerHTML=`<div style="font-size:12px;color:var(--t2);margin-bottom:6px;font-weight:500">Personal risk indicator — updates as you select threats</div><div class="mbar"><div class="mfill" style="width:${pct}%;background:${col}"></div></div><div style="font-size:13px;font-weight:700;color:${col};margin-top:4px">${lbl}</div>`;
+}
+function finalRisk(d){
+  const base={critical:4.5,high:3,medium:2,'low-medium':1.5,low:1,unknown:2};
+  const s=(base[d.risk]||2)+calcScore();
+  if(s>=9)return'critical';if(s>=6)return'high';if(s>=3.5)return'medium';if(s>=2)return'low-medium';return'low';
+}
+function goTo(step){
+  if(step===1&&!S.prof){flash('prof-grid');return;}
+  if(step===2&&!S.nat){flash('nat-grid');return;}
+  if(step===3&&!S.dest){flash('cgrid');return;}
+  const total=5;
+  for(let i=0;i<total;i++){
+    document.getElementById('sc'+i).className='screen'+(i===step?' active':'');
+    const dc=document.getElementById('dc'+i),dl=document.getElementById('dl'+i);
+    dc.className='dot-c'+(i<step?' done':i===step?' active':'');
+    dl.className='dot-lbl'+(i===step?' active':'');
+    if(i<total-1)document.getElementById('sl'+i).className='step-line'+(i<step?' done':'');
+  }
+  if(step===3)buildThreats();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function flash(id){const el=document.getElementById(id);el.style.outline='2px solid #c0392b';el.style.borderRadius='8px';setTimeout(()=>{el.style.outline='';el.style.borderRadius='';},1500);}
+function jumpTo(step){const ok=[true,!!S.prof,!!S.prof&&!!S.nat,!!S.dest,!!S.dest];if(ok[step])goTo(step);}
+
+/* EUROSTAT */
+async function fetchEurostat(geoCode){
+  const geos=geoCode?[geoCode]:EU_GEOS;
+  const url=`https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/migr_asydcfsta?format=JSON&lang=EN&citizen=EG&time=2023,2022&decision=TOTAL,GENCONV,HUMSTAT,REJECTED&geo=${geos.join(',')}`;
+  const r=await fetch(url);if(!r.ok)throw new Error('Eurostat '+r.status);return r.json();
+}
+function parseEurostat(json,geos){
+  const dim=json.dimension,val=json.value;
+  const geoIdx=dim.geo.category.index,decIdx=dim.decision.category.index,timeIdx=dim.time.category.index;
+  const decSize=Object.keys(decIdx).length,timeSize=Object.keys(timeIdx).length;
+  const res={};
+  geos.forEach(geo=>{
+    const gi=geoIdx[geo];if(gi===undefined)return;
+    const tI=timeIdx['2023']!==undefined?timeIdx['2023']:timeIdx['2022'];
+    function gv(di,ti){return val[gi*decSize*timeSize+di*timeSize+ti]||0;}
+    const total=gv(decIdx['TOTAL'],tI),refugee=gv(decIdx['GENCONV'],tI),humanitarian=gv(decIdx['HUMSTAT'],tI);
+    const approved=refugee+humanitarian;
+    res[geo]={total,approved,rejected:gv(decIdx['REJECTED'],tI),refugee,humanitarian,rate:total>0?Math.round((approved/total)*100):null};
+  });
+  return res;
+}
+const GEO_NAMES={'DE':'Germany','FR':'France','NL':'Netherlands','SE':'Sweden','AT':'Austria','BE':'Belgium','ES':'Spain','IT':'Italy','EL':'Greece','HU':'Hungary','DK':'Denmark'};
+function renderEurostat(container,data,singleGeo){
+  if(singleGeo){
+    const d=data[singleGeo];
+    if(!d||d.total===0){container.innerHTML=`<p class="estat-error">No Eurostat data found for Egyptian applicants in this country for 2023. This may indicate very low numbers or unpublished data.</p>`;return;}
+    container.innerHTML=`<div class="rgrid" style="margin-bottom:.5rem">
+      <div class="rcard"><div class="rc-lbl">Total decisions (2023)</div><div class="rc-val">${d.total.toLocaleString()}</div></div>
+      <div class="rcard"><div class="rc-lbl">Approval rate</div><div class="rc-val" style="color:${d.rate>50?'#1e8449':d.rate>25?'#d68910':'#c0392b'}">${d.rate!==null?d.rate+'%':'N/A'}</div></div>
+      <div class="rcard"><div class="rc-lbl">Refugee status granted</div><div class="rc-val">${d.refugee.toLocaleString()}</div></div>
+      <div class="rcard"><div class="rc-lbl">Humanitarian protection</div><div class="rc-val">${d.humanitarian.toLocaleString()}</div></div>
+    </div><p class="estat-note">Source: Eurostat migr_asydcfsta — first instance decisions, Egyptian (EG) applicants, 2023. Data may be provisional.</p>`;
+  } else {
+    const rows=Object.entries(data).filter(([,d])=>d.total>0).sort((a,b)=>b[1].rate-a[1].rate);
+    if(!rows.length){container.innerHTML=`<p class="estat-error">No Eurostat data available for this query.</p>`;return;}
+    const maxRate=Math.max(...rows.map(([,d])=>d.rate||0));
+    container.innerHTML=rows.map(([geo,d])=>`<div class="estat-row"><span class="estat-country">${GEO_NAMES[geo]||geo}</span><div class="estat-bar-wrap"><div class="estat-bar" style="width:${maxRate>0?Math.round(((d.rate||0)/maxRate)*100):0}%;background:${(d.rate||0)>50?'#6ab04c':(d.rate||0)>25?'#d68910':'#c0392b'}"></div></div><span class="estat-pct">${d.rate!==null?d.rate+'%':'—'}</span></div>`).join('')+`<p class="estat-note">Approval rate = (refugee status + humanitarian protection) / total decisions. Source: Eurostat migr_asydcfsta, Egyptian applicants, 2023.</p>`;
+  }
+}
+function loadEurostat(container,geoCode){
+  container.innerHTML=`<div class="estat-loading"><div class="estat-spinner"></div><span>Loading live data from Eurostat asylum database...</span></div>`;
+  const geos=geoCode?[geoCode]:EU_GEOS;
+  fetchEurostat(geoCode).then(json=>{renderEurostat(container,parseEurostat(json,geos),geoCode);}).catch(()=>{container.innerHTML=`<p class="estat-error">Could not load live Eurostat data — network issue or API temporarily unavailable. <a href="https://ec.europa.eu/eurostat/web/migration-asylum/asylum/database" target="_blank" style="color:var(--ehrf-red-dark)">View on Eurostat directly ↗</a></p>`;});
+}
+
+/* NEWS */
+const STATIC_NEWS={
+  "UAE":[{t:"2023: Egyptian journalists deported from Abu Dhabi after Cairo pressure",s:"EHRF",u:"https://egyptianhumanrightsforum.org",d:"2023"},{t:"2021: Ola Qaradawi family members detained in Dubai at Egyptian request",s:"Human Rights Watch",u:"https://www.hrw.org/middle-east/n-africa/egypt",d:"2021"},{t:"Pegasus confirmed against Egyptian activists in UAE",s:"Citizen Lab",u:"https://citizenlab.ca",d:"2021"},{t:"2022: Egyptian dissident assets frozen on Cairo's instructions",s:"Freedom House",u:"https://freedomhouse.org/report/transnational-repression",d:"2022"}],
+  "Saudi Arabia":[{t:"2022: Egyptian activists detained in Jeddah before deportation",s:"Amnesty International",u:"https://www.amnesty.org/en/",d:"2022"},{t:"2023: Egyptian detainee died in Saudi detention in suspicious circumstances",s:"Freedom House",u:"https://freedomhouse.org/report/transnational-repression",d:"2023"},{t:"Shared Pegasus infrastructure with Egypt documented",s:"Citizen Lab",u:"https://citizenlab.ca",d:"2021"},{t:"2018–2023: Ongoing mass deportations of Egyptian Islamist-linked individuals",s:"EHRF",u:"https://egyptianhumanrightsforum.org",d:"2023"}],
+  "Jordan":[{t:"2018: Egyptian journalists detained and deported from Amman",s:"Human Rights Watch",u:"https://www.hrw.org/middle-east/n-africa/egypt",d:"2018"},{t:"2022: Egyptian PhD student detained in Amman and later deported",s:"EHRF",u:"https://egyptianhumanrightsforum.org",d:"2022"},{t:"GID regularly shares wanted-persons lists with Egyptian State Security",s:"Freedom House",u:"https://freedomhouse.org/report/transnational-repression",d:"2023"}],
+  "Kuwait":[{t:"2021: Egyptian dissident residency permits cancelled under Egyptian pressure",s:"EHRF",u:"https://egyptianhumanrightsforum.org",d:"2021"},{t:"2023: Egyptian convicted in absentia deported from Kuwait",s:"Amnesty International",u:"https://www.amnesty.org/en/",d:"2023"},{t:"2019–2022: Multiple Brotherhood-linked Egyptians deported after Cairo pressure",s:"Freedom House",u:"https://freedomhouse.org/report/transnational-repression",d:"2022"}],
+  "Morocco":[{t:"2022: Egyptian journalist deported from Rabat following documented Egyptian request",s:"EHRF",u:"https://egyptianhumanrightsforum.org",d:"2022"},{t:"2021: Egyptian activists briefly detained at Casablanca airport in transit",s:"Human Rights Watch",u:"https://www.hrw.org/middle-east/n-africa/egypt",d:"2021"},{t:"Pegasus confirmed in Morocco — shared with regional allies",s:"Citizen Lab",u:"https://citizenlab.ca",d:"2021"}],
+  "Turkey":[{t:"2023: Egyptian intelligence monitoring activists in Istanbul reported",s:"EHRF",u:"https://egyptianhumanrightsforum.org",d:"2023"},{t:"2022: Prominent Egyptian TV presenter in Istanbul faced pressure and restriction requests",s:"Freedom House",u:"https://freedomhouse.org/report/transnational-repression",d:"2022"},{t:"2021–2022: Opposition TV channels asked to reduce criticism of Egypt",s:"Human Rights Watch",u:"https://www.hrw.org/middle-east/n-africa/egypt",d:"2022"}],
+  "Tunisia":[{t:"2022: Egyptian activist briefly detained in Tunis then released",s:"EHRF",u:"https://egyptianhumanrightsforum.org",d:"2022"},{t:"2023: Pressure on Egyptians resident in Tunisia to reduce activism",s:"Freedom House",u:"https://freedomhouse.org/report/transnational-repression",d:"2023"}],
+  "Greece":[{t:"2023: Egyptian detained in Athens based on Egyptian Interpol notice",s:"Fair Trials International",u:"https://www.fairtrials.org",d:"2023"},{t:"2020–2023: Documented forced pushbacks of Egyptians",s:"Human Rights Watch",u:"https://www.hrw.org/middle-east/n-africa/egypt",d:"2023"}],
+  "France":[{t:"2023: Paris Court of Appeal rejected Egyptian Interpol notice against dissident",s:"Fair Trials International",u:"https://www.fairtrials.org",d:"2023"},{t:"2023: Egyptian activist in Marseille subject to documented intelligence recruitment attempt",s:"EHRF",u:"https://egyptianhumanrightsforum.org",d:"2023"},{t:"Documented surveillance of Egyptian community in Paris",s:"Intelligence Online",u:"https://www.intelligenceonline.fr",d:"2022"}],
+  "Germany":[{t:"2023: Germany rejected Egyptian request to deport opposition journalist",s:"EHRF",u:"https://egyptianhumanrightsforum.org",d:"2023"},{t:"2022: Frankfurt court blocked Egyptian Interpol notice against activist",s:"Fair Trials International",u:"https://www.fairtrials.org",d:"2022"}],
+  "United Kingdom":[{t:"2023: Egyptian activist in London subject to documented surveillance attempt",s:"EHRF",u:"https://egyptianhumanrightsforum.org",d:"2023"},{t:"2021: Egyptian detained at Heathrow based on Interpol notice — released after judicial review",s:"Fair Trials International",u:"https://www.fairtrials.org",d:"2021"}],
+  "United States":[{t:"2023: Egyptian-American activist in New York reported documented recruitment attempt",s:"EHRF",u:"https://egyptianhumanrightsforum.org",d:"2023"},{t:"2022: Congress issued partial restriction on military aid to Egypt over human rights",s:"Human Rights Watch",u:"https://www.hrw.org/middle-east/n-africa/egypt",d:"2022"}],
+  "Switzerland":[{t:"2022: Federal Supreme Court rejected Egyptian Interpol notice",s:"Fair Trials International",u:"https://www.fairtrials.org",d:"2022"},{t:"Swiss courts blocked several Egyptian extradition requests citing political motivation",s:"Fair Trials International",u:"https://www.fairtrials.org",d:"2022"}]
+};
+
+function loadNews(container,country){
+  const items=STATIC_NEWS[country];
+  if(items&&items.length){
+    container.innerHTML=`<div style="margin-bottom:8px;font-size:12px;color:var(--t3);line-height:1.5">Documented incidents for this country from EHRF, HRW, Freedom House, Fair Trials International, and other sources — updated to mid-2025.</div>`+
+    items.map(n=>`<div class="news-item"><div class="news-dot"></div><div style="flex:1"><div style="font-size:13px;color:var(--t1);font-weight:500;line-height:1.5;margin-bottom:3px">${n.t}</div><div style="display:flex;gap:8px;align-items:center"><span style="font-size:11px;color:var(--t3)">${n.s}</span><span style="font-size:11px;color:var(--t3)">·</span><span style="font-size:11px;color:var(--t3)">${n.d}</span><a href="${n.u}" target="_blank" style="font-size:11px;color:var(--ehrf-red-dark);text-decoration:none;font-weight:600">Source ↗</a></div></div></div>`).join('')+
+    `<div style="margin-top:10px;padding:8px 10px;background:var(--bg2);border-radius:var(--r);font-size:11px;color:var(--t3);line-height:1.6">For real-time updates: <a href="https://egyptianhumanrightsforum.org" target="_blank" style="color:var(--ehrf-red-dark)">EHRF</a> · <a href="https://freedomhouse.org/report/transnational-repression" target="_blank" style="color:var(--ehrf-red-dark)">Freedom House</a> · <a href="https://www.hrw.org/middle-east/n-africa/egypt" target="_blank" style="color:var(--ehrf-red-dark)">Human Rights Watch</a></div>`;
+  } else {
+    container.innerHTML=`<p style="font-size:13px;color:var(--t2);line-height:1.6;padding:8px 0">No specifically documented incidents for this country in EHRF databases to mid-2025. This does not mean risk is absent — check current reports directly.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><a href="https://egyptianhumanrightsforum.org" target="_blank" style="font-size:12px;color:var(--ehrf-red-dark);text-decoration:none;font-weight:600">EHRF ↗</a><a href="https://freedomhouse.org/report/transnational-repression" target="_blank" style="font-size:12px;color:var(--ehrf-red-dark);text-decoration:none;font-weight:600">Freedom House ↗</a><a href="https://www.hrw.org/middle-east/n-africa/egypt" target="_blank" style="font-size:12px;color:var(--ehrf-red-dark);text-decoration:none;font-weight:600">Human Rights Watch ↗</a></div>`;
+  }
+}
+
+function showResult(){
+  goTo(4);
+  const isC=S.dest&&S.dest.startsWith('__c__');
+  const dn=isC?S.dest.replace('__c__',''):S.dest;
+  const d=isC?CD['Other']:CD[S.dest]||CD['Other'];
+  const risk=finalRisk(d);
+  const pct=Math.min(100,{critical:90,high:70,medium:50,'low-medium':35,low:20,unknown:50}[risk]);
+
+  const natL={single:'Nationality of country of origin only',dual:'Dual / multiple nationality',resident:'Resident of another country',asylum_granted:'Asylum/refugee status holder',stateless:'Stateless / undetermined nationality'};
+  const ppL={valid:'Passport valid (>6 months)',expiring:'Passport expiring (<6 months)',expired:'Expired passport',no_pp:'No passport / cancelled'};
+  const visaL={yes:'Valid visa',visa_free:'No visa required',on_arrival:'Visa on arrival / e-visa',no_visa:'No visa',applied:'Application pending',refused:'Previously refused'};
+  const profL={journalist:'Journalist/media worker',lawyer:'HR lawyer',activist:'Activist',researcher:'Researcher',academic:'Academic',opposition:'Opposition politician',family:'Family member of activist',religious:'Religious figure',other:'Other'};
+  const purpL={conference:'HR/advocacy conference',media:'Media/journalism',research:'Research/fieldwork',legal:'Legal proceedings',asylum:'Seeking asylum',personal:'Personal/family visit',transit:'Transit',business:'Business',education:'Education'};
+
+  const W=[];
+  if(S.tEg.includes('terrorism'))W.push({c:'wd',i:'ti-alert-octagon',t:'Terrorism charges trigger active Interpol notices and bilateral extradition requests globally. This is the highest-risk legal status you can hold.'});
+  if(S.tEg.includes('red_notice')||S.tOut.includes('interpol_active'))W.push({c:'wd',i:'ti-alert-triangle',t:'An Interpol Red Notice or Diffusion means border authorities in any of 194 member countries may detain you — including at airports during transit.'});
+  if(S.tEg.includes('brotherhood'))W.push({c:'wd',i:'ti-alert-triangle',t:'Brotherhood designation is treated as equivalent to terrorism by UAE, Saudi Arabia, Jordan, and Bahrain — these states cooperate with Egyptian requests automatically. AIMC membership amplifies this risk.'});
+  if(S.tEg.includes('natsec'))W.push({c:'wd',i:'ti-eye',t:'National security harassment by NSS/GIS indicates active monitoring. This frequently precedes formal charges and significantly elevates transnational targeting risk.'});
+  if(S.tOut.includes('prev_detained'))W.push({c:'wd',i:'ti-history',t:'Previous detention abroad at Egyptian request confirms active transnational targeting. Your profile is elevated to the highest tier.'});
+  if(S.tOut.includes('family_pressure'))W.push({c:'wd',i:'ti-users',t:'Family member detention signals you are actively targeted. Egypt uses family coercion as both pressure and a signal of intent to pursue diaspora members.'});
+  if(S.pp==='expiring')W.push({c:'wa',i:'ti-clock-exclamation',t:'Your Egyptian passport has less than 6 months validity. Many countries and airlines will refuse entry. You may be forced to contact an Egyptian embassy to renew — which may not be safe.'});
+  if(S.pp==='expired'||S.pp==='no_pp')W.push({c:'wd',i:'ti-file-x',t:'Travelling without a valid Egyptian passport risks detention and forced return. If you hold a travel document from another country or a Convention Travel Document, use that instead.'});
+  if(S.visa==='no_visa')W.push({c:'wa',i:'ti-circle-x',t:'Travelling without a visa may mean entry refusal. In high-cooperation countries, refusal at the border triggers Interpol and immigration database checks and may lead to detention.'});
+  if(S.visa==='refused')W.push({c:'wd',i:'ti-ban',t:'A prior visa refusal may complicate future asylum applications and may be flagged in immigration databases. Consult a lawyer before travelling to this country.'});
+  if(S.tOut.includes('online_harassment'))W.push({c:'wa',i:'ti-mood-angry',t:'Online harassment by Egypt-linked actors often accompanies physical surveillance operations — your digital footprint and location may be actively tracked.'});
+  if(S.tOut.includes('surveillance'))W.push({c:'wa',i:'ti-device-mobile',t:'If Pegasus or similar spyware is suspected, your location and communications may already be known to Egyptian intelligence regardless of destination.'});
+  if(S.purp==='transit')W.push({c:'wa',i:'ti-transfer',t:'Transit travelers face the same Interpol checks at border control as arriving passengers. Avoid high-risk destinations even in transit.'});
+  if(S.nat==='dual')W.push({c:'wi',i:'ti-world-check',t:'Dual nationality may provide additional consular protection. However, Egypt does not recognise dual nationality — Egyptian authorities will treat you as Egyptian-only, and consular access from your second country may be denied inside Egypt.'});
+  if(S.nat==='stateless')W.push({c:'wd',i:'ti-id-off',t:'Statelessness severely limits your options at borders: entry, onward travel and return can all be refused. Travel only with a recognised travel document (e.g. a 1954 Convention travel document) and legal advice.'});
+  if(S.nat==='asylum_granted')W.push({c:'wi',i:'ti-shield-check',t:'Your refugee or asylum status provides significant protection. Use your Convention Travel Document or residence country passport for travel — not your Egyptian passport. Avoid Egyptian embassies and consulates.'});
+  if(AIMC_MEMBERS.includes(S.dest))W.push({c:'wa',i:'ti-building-community',t:`${dn} is an AIMC member state. This means it is legally obligated to share Egyptian wanted-persons lists and may cooperate with Egyptian security requests under the Arab Security Convention.`});
+  if((S.sogi==='lgbtq'||S.sogi==='trans')&&!isC){
+    const idata=IDENTITY_DATA[dn];const key=S.sogi==='trans'?'trans':'lgbtq';
+    if(idata?.[key]?.status==='illegal'||idata?.[key]?.status==='illegal_de_facto')
+      W.push({c:'wd',i:'ti-rainbow',t:`Same-sex relations or transgender identity are <strong>criminalised</strong> in ${dn}.${idata[key].penalty?' Penalty: '+idata[key].penalty+'.':''} ${idata[key].detail||''}`});
+    else if(['high_risk','legal_grey','legal_restricted'].includes(idata?.[key]?.status))
+      W.push({c:'wa',i:'ti-rainbow',t:`LGBTQ+ people face significant legal risk or harassment in ${dn}. ${idata[key].detail||''}`});
+  }
+  if(S.ethnic==='shia'&&!isC){const idata=IDENTITY_DATA[dn];if(idata?.shia?.status==='high_risk')W.push({c:'wd',i:'ti-star',t:`Shia Muslims face systematic discrimination and surveillance in ${dn}. ${idata.shia.detail||''}`});}
+  if(S.ethnic==='nubian'&&!isC){const idata=IDENTITY_DATA[dn];if(idata?.nubian?.status==='caution')W.push({c:'wa',i:'ti-map-pin',t:`Racial profiling of sub-Saharan African / Nubian people is documented in ${dn}. ${idata.nubian.detail||''}`});}
+
+  const R=[];
+  if(risk==='critical'){R.push('Do not travel to this destination. Seek emergency protection and contact a specialist organization immediately.');R.push('Contact Front Line Defenders or Protection International for emergency relocation assistance.');R.push('If an Interpol Red Notice is involved, file a challenge via Fair Trials International before any travel.');R.push('Inform a trusted organization of your current location and security situation immediately.');}
+  else if(risk==='high'){R.push('Travel should only be considered if absolutely necessary. Consult a lawyer in the destination country first.');R.push('Carry documentation of asylum status or legal protection from your current country of residence.');R.push('Establish a check-in protocol with Front Line Defenders or another specialist organization before departure.');}
+  else if(risk==='medium'||risk==='low-medium'){R.push('Take digital precautions: encrypted communications, clean device if possible, minimize sensitive material.');R.push('Register with UNHCR or local asylum authority in the destination country if not already done.');R.push('Establish a check-in protocol with a trusted contact or organization.');}
+  else{R.push('Maintain standard digital security hygiene — encrypted communications, strong authentication, clean devices.');R.push('Keep documentation of your legal status accessible in case of unexpected border issues.');R.push('Be aware: Egyptian intelligence may monitor your online activity regardless of physical location.');}
+
+  const tags=d.tags.map(t=>{
+    let c='tag-gr';
+    if(/no asylum|extradition|full|joint|aimc member(?! \()/i.test(t))c='tag-r';
+    else if(/weak|limited|risk|pressure/i.test(t))c='tag-a';
+    else if(/strong|very safe|low risk/i.test(t))c='tag-g';
+    return`<span class="tag ${c}">${t}</span>`;
+  }).join('');
+
+  const estatId='estat-container';
+  const newsId='news-container';
+
+  document.getElementById('sc4').innerHTML=`
+    <div class="res-hdr">
+      <div><div class="res-title">${isC?'🌍':d.flag} ${dn}</div><div class="res-sub">${profL[S.prof]||S.prof} &nbsp;·&nbsp; ${purpL[S.purp]||S.purp}</div></div>
+      <span class="risk-pill" style="background:${RBG[risk]};color:${RC[risk]}"><i class="ti ti-shield" style="font-size:14px"></i>${RL[risk]}</span>
+    </div>
+    <div class="risk-meter">
+      <div class="mbar" style="height:12px"><div class="mfill" style="width:${pct}%;background:${RC[risk]}"></div></div>
+      <div class="mlbls"><span>Lower risk</span><span style="color:${RC[risk]};font-weight:700">${RL[risk]}</span><span>Critical risk</span></div>
+    </div>
+    <div class="sblock">
+      <div class="sblock-title"><i class="ti ti-id-badge" style="font-size:16px;color:#888"></i>Your legal &amp; travel document status</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        ${S.nat?`<span class="lstat-badge" style="background:var(--bg2);color:var(--t1)"><i class="ti ti-user" style="font-size:13px"></i>${natL[S.nat]||S.nat}</span>`:''}
+        ${S.pp?`<span class="lstat-badge" style="background:${S.pp==='valid'?'#eafaf1':S.pp==='expiring'?'#fef9e7':'#fdf2f1'};color:${S.pp==='valid'?'#1a5e34':S.pp==='expiring'?'#7d6608':'#7b241c'}"><i class="ti ti-passport" style="font-size:13px"></i>${ppL[S.pp]||S.pp}</span>`:''}
+        ${S.visa?`<span class="lstat-badge" style="background:${S.visa==='yes'||S.visa==='visa_free'?'#eafaf1':S.visa==='refused'?'#fdf2f1':'#fef9e7'};color:${S.visa==='yes'||S.visa==='visa_free'?'#1a5e34':S.visa==='refused'?'#7b241c':'#7d6608'}"><i class="ti ti-ticket" style="font-size:13px"></i>${visaL[S.visa]||S.visa}</span>`:''}
+        ${S.sogi&&S.sogi!=='skipped'&&S.sogi!=='prefer_not'&&S.sogi!=='straight'?`<span class="lstat-badge" style="background:#fdf2f1;color:var(--ehrf-red-dark)"><i class="ti ti-rainbow" style="font-size:13px"></i>${{lgbtq:'LGBTQ+',trans:'Transgender / non-binary'}[S.sogi]||S.sogi}</span>`:''}
+        ${S.ethnic&&S.ethnic!=='skipped'&&S.ethnic!=='prefer_not'&&S.ethnic!=='arab_sunni'?`<span class="lstat-badge" style="background:var(--bg2);color:var(--t1)"><i class="ti ti-users" style="font-size:13px"></i>${{coptic:'Coptic Christian',nubian:'Nubian / African',amazigh:'Amazigh',shia:'Shia Muslim',other_minority:'Minority background'}[S.ethnic]||S.ethnic}</span>`:''}
+      </div>
+    </div>
+    ${W.length?`<div style="margin-bottom:1rem">${W.map(w=>`<div class="w-item ${w.c}"><i class="ti ${w.i}" style="font-size:16px;flex-shrink:0;margin-top:1px"></i><span>${w.t}</span></div>`).join('')}</div>`:''}
+    <div class="sblock">
+      <div class="sblock-title"><i class="ti ti-world" style="font-size:16px;color:#888"></i>Country cooperation profile</div>
+      <div style="margin-bottom:10px">${tags}</div>
+      <div class="rgrid">
+        <div class="rcard"><div class="rc-lbl">Cooperation with Egypt</div><div class="rc-val">${d.coop}</div></div>
+        <div class="rcard"><div class="rc-lbl">Extradition treaty</div><div class="rc-val">${d.ext===true?'Yes — formal treaty exists':d.ext===false?'No formal treaty':'Unknown'}</div></div>
+        <div class="rcard"><div class="rc-lbl">Interpol compliance</div><div class="rc-val">${d.interpol}</div></div>
+        <div class="rcard"><div class="rc-lbl">Asylum / protection</div><div class="rc-val">${d.asylum}</div></div>
+      </div>
+      <p style="font-size:13px;color:var(--t2);line-height:1.6;margin-top:.5rem">${d.notes}</p>
+    </div>
+    <div class="sblock">
+      <div class="sblock-title"><i class="ti ti-building-community" style="font-size:16px;color:#888"></i>Arab security cooperation framework</div>
+      <div class="rgrid" style="margin-bottom:.75rem">
+        <div class="rcard"><div class="rc-lbl">Arab Interior Ministers' Council (AIMC)</div><div class="rc-val" style="font-size:12px;line-height:1.6">${d.aimc||'Not determined'}</div></div>
+        <div class="rcard"><div class="rc-lbl">Arab League / Riyadh Convention</div><div class="rc-val" style="font-size:12px;line-height:1.6">${d.league||'Not determined'}</div></div>
+      </div>
+      <div style="padding:10px 12px;border-radius:var(--r);background:#fef9e7;border-left:3px solid #d4ac0d;font-size:12px;color:#7d6608;line-height:1.7">
+        <strong>AIMC note:</strong> The Arab Interior Ministers' Council (headquartered in Tunis) brings together Arab League interior ministries. Related instruments include the Riyadh Arab Agreement for Judicial Cooperation (1983) and the Arab Convention for the Suppression of Terrorism (1998), which provide for exchanging information and, in some cases, handing over wanted persons. Where both states have ratified them, cooperation requests from Egypt may carry legal weight — but obligations depend on each state's ratification and reservations. Verify with a lawyer.
+      </div>
+    </div>
+    ${d.eu&&d.geo?`<div class="sblock"><div class="sblock-title"><i class="ti ti-database" style="font-size:16px;color:#888"></i>Eurostat live data — Egyptian asylum decisions in ${dn}</div><div id="${estatId}"></div></div>`:
+    `<div class="sblock"><div class="sblock-title"><i class="ti ti-database" style="font-size:16px;color:#888"></i>Eurostat — EU-wide Egyptian asylum approval rates</div><p style="font-size:13px;color:var(--t2);margin-bottom:.75rem;line-height:1.5">This destination is outside the EU. For reference, Egyptian asylum approval rates across EU member states — relevant if considering onward movement to Europe.</p><div id="${estatId}"></div></div>`}
+    ${buildTransitResultSection()}
+    ${buildIdentityResultSection(S.dest)}
+    <div class="sblock"><div class="sblock-title"><i class="ti ti-news" style="font-size:16px;color:#888"></i>Recent documented incidents — Egypt deportations / detentions in ${dn}</div><div id="${newsId}"></div></div>
+    <div class="sblock">
+      <div class="sblock-title"><i class="ti ti-history" style="font-size:16px;color:#888"></i>Documented incidents &amp; precedents</div>
+      <ul class="inc-list">${d.incidents.map(i=>`<li>${i}</li>`).join('')}</ul>
+    </div>
+    <div class="sblock">
+      <div class="sblock-title"><i class="ti ti-list-check" style="font-size:16px;color:#888"></i>Recommendations</div>
+      ${R.map((r,i)=>`<div class="rec-item"><div class="rec-num">${i+1}</div><div class="rec-txt">${r}</div></div>`).join('')}
+    </div>
+    <div class="sblock">
+      <div class="sblock-title"><i class="ti ti-address-book" style="font-size:16px;color:#888"></i>Organizations that can help</div>
+      <div class="org-grid">
+        <div class="org-card"><div class="org-nm">Front Line Defenders</div><div class="org-desc">Emergency protection for human rights defenders</div><a href="https://www.frontlinedefenders.org" target="_blank">frontlinedefenders.org</a></div>
+        <div class="org-card"><div class="org-nm">Egyptian HR Forum</div><div class="org-desc">Egypt-specific transnational repression reports</div><a href="https://egyptianhumanrightsforum.org" target="_blank">egyptianhumanrightsforum.org</a></div>
+        <div class="org-card"><div class="org-nm">Fair Trials International</div><div class="org-desc">Interpol Red Notice challenges</div><a href="https://www.fairtrials.org" target="_blank">fairtrials.org</a></div>
+        <div class="org-card"><div class="org-nm">Human Rights Watch</div><div class="org-desc">Egypt documentation and global advocacy</div><a href="https://www.hrw.org/middle-east/n-africa/egypt" target="_blank">hrw.org/egypt</a></div>
+        <div class="org-card"><div class="org-nm">Digital Defenders</div><div class="org-desc">Digital security for at-risk defenders</div><a href="https://www.digitaldefenders.org" target="_blank">digitaldefenders.org</a></div>
+        <div class="org-card"><div class="org-nm">Freedom House</div><div class="org-desc">Transnational repression tracker</div><a href="https://freedomhouse.org/report/transnational-repression" target="_blank">freedomhouse.org</a></div>
+        <div class="org-card"><div class="org-nm">Eurostat Asylum DB</div><div class="org-desc">Live EU asylum statistics</div><a href="https://ec.europa.eu/eurostat/web/migration-asylum/asylum/database" target="_blank">Eurostat database ↗</a></div>
+      </div>
+    </div>
+    <div class="disc"><strong>Important:</strong> This tool does not constitute legal advice. Assessments are based on documented patterns from EHRF, Human Rights Watch, Freedom House, and Amnesty International. AIMC/Arab League data reflects published treaty frameworks. Eurostat data is fetched live and may be provisional. Always verify with a qualified legal expert and specialist organization before any travel decision. Data reflects information available up to mid-2025.</div>
+    <div class="btn-row" style="margin-top:1rem">
+      <button class="btn-g" onclick="resetAll()"><i class="ti ti-refresh" style="font-size:13px"></i> New assessment</button>
+      <button class="pdf-btn" onclick="exportPDF()"><i class="ti ti-file-download" style="font-size:15px"></i> Save as PDF</button>
+    </div>
+  `;
+
+  const estatEl=document.getElementById(estatId);
+  if(estatEl)loadEurostat(estatEl,d.eu&&d.geo?d.geo:null);
+  const newsEl=document.getElementById(newsId);
+  if(newsEl)loadNews(newsEl,dn);
+}
+
+function resetAll(){
+  S.prof=null;S.purp=null;S.nat=null;S.pp=null;S.visa=null;S.sogi=null;S.ethnic=null;S.nat1=null;S.nat2=null;S.dest=null;S.tEg=[];S.tOut=[];S.transit=[];curF='all';
+  document.querySelectorAll('.tile,.purp-item,.ls-item').forEach(t=>t.classList.remove('sel'));
+  document.getElementById('cpreview').style.display='none';
+  document.getElementById('pp-warn').style.display='none';
+  document.getElementById('visa-warn').style.display='none';
+  document.getElementById('custom-c').value='';
+  document.getElementById('country-search').value='';
+  document.getElementById('fb-all').classList.add('on');
+  buildGrid('all','');goTo(0);
+}
+
+function buildIdentityResultSection(destName){
+  if((!S.sogi||S.sogi==='skipped'||S.sogi==='prefer_not')&&(!S.ethnic||S.ethnic==='skipped'||S.ethnic==='prefer_not'))return'';
+  const isC=destName&&destName.startsWith('__c__');
+  const dn=isC?destName.replace('__c__',''):destName;
+  const idata=IDENTITY_DATA[dn]||IDENTITY_DATA['Other'];
+
+  const STATUS_COLORS={illegal:'#c0392b',illegal_de_facto:'#c0392b',high_risk:'#d68910',legal_grey:'#d68910',legal_restricted:'#d68910',caution:'#d68910',legal:'#1e8449',legal_partial:'#1e8449',safe:'#1e8449',unknown:'#888780'};
+  const STATUS_LABELS={illegal:'Criminalised',illegal_de_facto:'Effectively criminalised',high_risk:'High risk',legal_grey:'Legal grey area',legal_restricted:'Legal but restricted',legal_varies:'Varies by state/region',caution:'Exercise caution',legal:'Legal — protected',legal_partial:'Legal — partial protection',safe:'Safe — no specific risk',unknown:'Unknown — verify locally'};
+
+  function renderRow(icon,title,statusObj,key){
+    if(!statusObj)return'';
+    const col=STATUS_COLORS[statusObj.status]||'#888';
+    const lbl=STATUS_LABELS[statusObj.status]||statusObj.status;
+    return`<div style="padding:10px 0;border-bottom:1px solid var(--bd3)">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px">
+        <span style="font-size:13px;font-weight:600;color:var(--t1);display:flex;align-items:center;gap:6px"><i class="ti ${icon}" style="font-size:14px;color:${col}"></i>${title}</span>
+        <span style="font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;background:${col}18;color:${col}">${lbl}</span>
+      </div>
+      ${statusObj.penalty?`<div style="font-size:12px;color:#7b241c;font-weight:600;margin-bottom:3px">⚖ ${statusObj.penalty}</div>`:''}
+      <div style="font-size:12px;color:var(--t2);line-height:1.5">${statusObj.detail||''}</div>
+    </div>`;
+  }
+
+  let rows='';
+  if(S.sogi==='lgbtq'&&idata.lgbtq) rows+=renderRow('ti-rainbow','LGBTQ+ safety',idata.lgbtq,'lgbtq');
+  if(S.sogi==='trans'&&idata.trans) rows+=renderRow('ti-gender-transgender','Transgender safety',idata.trans,'trans');
+  if(S.ethnic==='coptic'&&idata.coptic) rows+=renderRow('ti-cross','Coptic Christian',idata.coptic,'coptic');
+  if(S.ethnic==='shia'&&idata.shia) rows+=renderRow('ti-star','Shia Muslim',idata.shia,'shia');
+  if(S.ethnic==='nubian'&&idata.nubian) rows+=renderRow('ti-map-pin','Nubian / Sub-Saharan African',idata.nubian,'nubian');
+  if(S.ethnic==='amazigh'&&idata.amazigh) rows+=renderRow('ti-map-pin','Amazigh / Berber',idata.amazigh,'amazigh');
+  if(S.ethnic==='other_minority') rows+=`<div style="padding:10px 0;font-size:13px;color:var(--t2);line-height:1.5">For other minority backgrounds, consult <a href="https://ilga.org" target="_blank" style="color:var(--ehrf-red-dark)">ILGA World</a> and <a href="https://minorityrights.org" target="_blank" style="color:var(--ehrf-red-dark)">Minority Rights Group International</a> for country-specific data.</div>`;
+
+  if(S.ethnic==='other_religious')rows+=`<div style="padding:10px 0;font-size:13px;color:var(--t2);line-height:1.5">Baha'i, Ahmadi, atheist and converted people face criminalisation or systematic discrimination in several MENA states. No country-specific entry is held for ${dn} — verify with <a href="https://minorityrights.org" target="_blank" style="color:var(--ehrf-red-dark)">Minority Rights Group</a> and <a href="https://www.uscirf.gov" target="_blank" style="color:var(--ehrf-red-dark)">USCIRF</a>.</div>`;
+  if(!rows)return'';
+
+  return`<div class="sblock" style="border-color:${(S.sogi==='lgbtq'||S.sogi==='trans')&&idata[S.sogi==='trans'?'trans':'lgbtq']?.status==='illegal'?'var(--ehrf-red)':'var(--bd3)'}">
+    <div class="sblock-title"><i class="ti ti-shield-half" style="font-size:16px;color:#888"></i>Identity &amp; minority safety in ${dn}</div>
+    <div style="font-size:12px;color:var(--t3);margin-bottom:.75rem;padding:8px 10px;background:var(--bg2);border-radius:var(--r)">Based on ILGA World State-Sponsored Homophobia report, Minority Rights Group, Human Rights Watch country reports, and US State Department travel advisories. This information was processed locally on your device only.</div>
+    ${rows}
+    <div style="margin-top:.5rem;padding-top:.5rem;border-top:1px solid var(--bd3);display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ilga.org/state-sponsored-homophobia-report" target="_blank" style="font-size:11px;color:var(--ehrf-red-dark);text-decoration:none;font-weight:600">ILGA World Report ↗</a>
+      <a href="https://minorityrights.org/countries/" target="_blank" style="font-size:11px;color:var(--ehrf-red-dark);text-decoration:none;font-weight:600">Minority Rights Group ↗</a>
+      <a href="https://www.hrw.org/topic/lgbt-rights" target="_blank" style="font-size:11px;color:var(--ehrf-red-dark);text-decoration:none;font-weight:600">HRW LGBT Rights ↗</a>
+    </div>
+  </div>`;
+}
+
+// ── TRANSIT STOPS ──
+S.transit = [];
+
+function buildCountryDatalist(){
+  const dl=document.getElementById('country-datalist');
+  if(!dl)return;
+  dl.innerHTML=Object.keys(CD).map(n=>`<option value="${n}">`).join('');
+}
+
+function addTransit(){
+  const inp=document.getElementById('transit-input');
+  const val=inp.value.trim();
+  if(!val)return;
+  if(S.transit.length>=5){alert('Maximum 5 transit stops.');return;}
+  S.transit.push(val);inp.value='';
+  renderTransitList();renderRoutePreview();
+}
+
+function removeTransit(i){
+  S.transit.splice(i,1);
+  renderTransitList();renderRoutePreview();
+}
+
+function renderTransitList(){
+  const c=document.getElementById('transit-list');
+  if(!c)return;
+  if(!S.transit.length){c.innerHTML='';return;}
+  c.innerHTML=S.transit.map((t,i)=>{
+    const d=CD[t]||null;
+    return`<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--bd3);border-radius:var(--r);margin-bottom:6px;background:var(--bg2)">
+      <span style="font-size:16px">${d?d.flag:'🌍'}</span>
+      <div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--t1)">${t}</div>
+      <div style="font-size:11px;font-weight:600;color:${d?RC[d.risk]:'#888'}">${d?RL[d.risk]:'Unknown risk'}</div></div>
+      <button onclick="removeTransit(${i})" style="border:none;background:none;color:var(--t3);cursor:pointer;font-size:18px;padding:2px 8px">×</button>
+    </div>`;
+  }).join('');
+}
+
+function renderRoutePreview(){
+  const c=document.getElementById('route-preview');
+  if(!c)return;
+  const all=[...S.transit,S.dest].filter(Boolean);
+  if(!all.length){c.style.display='none';return;}
+  c.style.display='block';
+  c.innerHTML=`<div class="route-summary"><span style="font-size:13px;font-weight:600;color:var(--t2)">Route:</span><span style="font-size:13px">🇪🇬 Egypt</span>${all.map(t=>{const d=CD[t]||null;return`<span class="route-arrow">→</span><span>${d?d.flag:'🌍'}</span><span style="font-size:13px;font-weight:600;color:${d?RC[d.risk]:'#888'}">${t}</span>`;}).join('')}</div>`;
+  const critical=S.transit.filter(t=>{const d=CD[t];return d&&(d.risk==='critical'||d.risk==='high');});
+  if(critical.length){
+    c.innerHTML+=critical.map(t=>{const d=CD[t];return`<div class="w-item wa" style="margin-bottom:6px"><i class="ti ti-alert-triangle" style="font-size:15px;flex-shrink:0;margin-top:1px"></i><span><strong>${t}</strong> is a ${RL[d.risk].toLowerCase()} transit stop. Interpol checks apply even for transit passengers${d.risk==='critical'?' — <strong>consider rerouting to avoid this stop</strong>':''}.</span></div>`;}).join('');
+  }
+}
+
+function buildTransitResultSection(){
+  if(!S.transit||!S.transit.length)return'';
+  return`<div class="sblock"><div class="sblock-title"><i class="ti ti-transfer" style="font-size:16px;color:#888"></i>Transit stop assessments</div>${S.transit.map((t,i)=>{
+    const d=CD[t]||CD['Other'];const interpol=S.tEg.includes('red_notice')||S.tOut.includes('interpol_active');const danger=d.risk==='critical'||d.risk==='high';
+    return`<div class="transit-step"><div class="transit-node" style="background:${RC[d.risk]}">${i+1}</div><div style="flex:1"><div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:3px">${d.flag} ${t} — <span style="color:${RC[d.risk]}">${RL[d.risk]}</span></div><div style="font-size:12px;color:var(--t2);line-height:1.5">${d.coop}</div>${interpol&&danger?`<div style="font-size:12px;color:#7b241c;background:#fdf2f1;padding:5px 8px;border-radius:4px;margin-top:5px;border-left:2px solid var(--ehrf-red)">⚠ Active Interpol notice — <strong>you may be detained at this transit point</strong>. Consider rerouting.</div>`:!interpol&&danger?`<div style="font-size:12px;color:#7d6608;background:#fef9e7;padding:5px 8px;border-radius:4px;margin-top:5px;border-left:2px solid #d4ac0d">Caution: Interpol checks apply at this border even during transit.</div>`:''}</div></div>`;
+  }).join('')}<div style="font-size:12px;color:var(--t3);margin-top:.5rem;padding-top:.5rem;border-top:1px solid var(--bd3)">All transit countries apply Interpol database checks at border entry, including for passengers connecting to a third country.</div></div>`;
+}
+
+// ── PDF EXPORT ──
+function exportPDF(){
+  const btn=document.querySelector('.pdf-btn');
+  if(btn)btn.innerHTML='<i class="ti ti-loader-2" style="font-size:15px;animation:spin .7s linear infinite"></i> Generating...';
+  setTimeout(()=>{window.print();if(btn)btn.innerHTML='<i class="ti ti-file-download" style="font-size:15px"></i> Save as PDF';},300);
+}
+
+// ── PWA ──
+let deferredPrompt;
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();deferredPrompt=e;
+  const b=document.getElementById('pwa-banner');if(b)b.style.display='flex';
+});
+document.getElementById('pwa-install-btn')?.addEventListener('click',()=>{
+  if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;const b=document.getElementById('pwa-banner');if(b)b.style.display='none';});}
+});
+
+buildGrid('all','');
+buildCountryDatalist();
+
+buildGrid('all','');
+</script>
+<script src="config.js"></script>
+<script src="evidence.js"></script>
+<script src="regional.js"></script>
+<script src="reports.js"></script>
+<script src="support.js"></script>
+<script src="brand.js"></script>
+<script src="map-data.js"></script>
+<script src="map.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

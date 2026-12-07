@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regional Human Rights Monitor | راصد حقوق الإنسان الإقليمي — EHRF</title>
+<meta name="theme-color" content="#c0392b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c0392b;--red-d:#922b21;--red-l:#fdf2f1;--navy:#1a2a3a;--navy2:#22354a;--gold:#d4a017;--bg:#fff;--bg2:#f7f6f4;--t1:#1a1a18;--t2:#5f5e5a;--t3:#888780;--bd:rgba(0,0,0,.1);--bd2:rgba(0,0,0,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e8e6e0;color:var(--t1);font-family:'Inter',system-ui,sans-serif;min-height:100vh;padding:1.5rem 1rem}
+html[lang=ar] body{font-family:'Noto Kufi Arabic','Inter',system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;background:var(--bg);border-radius:16px;border:1px solid var(--bd);overflow:hidden}
+.hdr{background:var(--navy);padding:1.5rem 1.75rem 1.25rem;color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:1rem}
+.badge{background:var(--red);border-radius:5px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.07em}
+.org{font-size:12px;color:rgba(255,255,255,.5);margin-inline-start:8px}
+.btns{display:flex;gap:8px}
+.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:20px;padding:6px 14px;font:600 12px/1 inherit;font-family:inherit;cursor:pointer;text-decoration:none}
+.pill:hover{background:rgba(255,255,255,.16)}
+h1{font-size:26px;font-weight:800;line-height:1.25;margin-bottom:6px}h1 em{color:var(--gold);font-style:normal}
+.sub{font-size:13px;color:rgba(255,255,255,.6);line-height:1.7;max-width:720px}
+.status{background:var(--navy2);padding:9px 1.75rem;font-size:12px;color:var(--gold);line-height:1.6;display:flex;gap:14px;flex-wrap:wrap}
+.body{padding:1.5rem 1.75rem}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.filters label{font-size:11px;font-weight:700;color:var(--t2);display:block;margin-bottom:4px}
+.filters input,.filters select{width:100%;padding:8px 10px;border:1px solid var(--bd2);border-radius:8px;font:13px inherit;font-family:inherit;background:#fff;color:var(--t1)}
+.filters input:focus,.filters select:focus{outline:none;border-color:var(--red)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:1.25rem}
+.chk{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer}
+.btn{padding:8px 14px;border-radius:8px;border:1px solid var(--bd2);background:#fff;color:var(--t2);font:600 12px/1 inherit;font-family:inherit;cursor:pointer}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}.btn:hover{background:var(--bg2)}.btn.p:hover{background:var(--red-d)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:1.25rem}
+.card{background:var(--bg2);border-radius:10px;padding:12px 14px}.card .n{font-size:24px;font-weight:800}.card .l{font-size:11px;color:var(--t2);font-weight:600;margin-top:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:1.25rem}
+.box{border:1px solid var(--bd);border-radius:12px;padding:12px 14px}
+.box h3{font-size:13px;font-weight:700;margin-bottom:10px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:110px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;min-width:0}
+.bar i{display:block;width:100%;background:#d9d7d0;border-radius:3px 3px 0 0;position:relative}
+.bar i b{position:absolute;bottom:0;left:0;right:0;background:var(--red);border-radius:3px 3px 0 0}
+.bar span{font-size:9px;color:var(--t3);white-space:nowrap}
+.hb{display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:6px;cursor:pointer}
+.hb:hover .hl{color:var(--red-d)}.hl{width:96px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ht{flex:1;background:#eceae4;height:8px;border-radius:4px;overflow:hidden}.ht i{display:block;height:100%;background:var(--red);border-radius:4px}
+.hn{width:30px;text-align:end;font-weight:700;color:var(--t2)}
+.item{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--bd)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--red);opacity:.55;flex-shrink:0;margin-top:7px}
+.it{font-size:14px;font-weight:600;line-height:1.55}.it a{color:var(--t1);text-decoration:none}.it a:hover{text-decoration:underline;color:var(--red-d)}
+.im{font-size:11px;color:var(--t3);margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sm{font-size:12px;color:var(--t2);line-height:1.6;margin-top:4px}
+.chip{display:inline-block;padding:1px 8px;border-radius:10px;font-size:10px;font-weight:700;background:var(--bg2);color:var(--t2);cursor:pointer}
+.chip.r{background:var(--red-l);color:#7b241c}.chip.c{background:#eef3f8;color:#254a6e}
+.empty{padding:2rem 1rem;text-align:center;color:var(--t2);font-size:14px;line-height:1.8}
+.empty code{background:var(--bg2);padding:2px 6px;border-radius:4px;font-size:12px;direction:ltr;unicode-bidi:isolate}
+details{margin-top:1.25rem;border:1px solid var(--bd);border-radius:12px;padding:10px 14px}summary{font-weight:700;font-size:13px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}th,td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:start}th{color:var(--t3);font-size:11px}
+.ok{color:#1a5e34;font-weight:700}.bad{color:#7b241c;font-weight:700}
+.foot{font-size:11px;color:var(--t3);line-height:1.8;padding:1rem 1.75rem 1.5rem;border-top:1px solid var(--bd)}
+@media(max-width:560px){.wrap{border-radius:12px}.hdr,.body,.foot,.status{padding-inline:1rem}h1{font-size:21px}}
+</style>
+<link rel="stylesheet" href="brand.css">
+<script src="map-data.js"></script>
+<script src="map.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="top">
+      <div><span class="badge">EHRF</span><span class="org" id="org"></span></div>
+      <div class="btns"><a class="pill" id="back" href="index.html"></a><button class="pill" id="lang" type="button"></button></div>
+    </div>
+    <h1 id="title"></h1>
+    <div class="sub" id="sub"></div>
+  </div>
+  <div class="status" id="status"></div>
+  <div class="body" id="app"><div class="empty">…</div></div>
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var params = new URLSearchParams(location.search);
+  var L = params.get('lang') === 'en' ? 'en' : 'ar';
+  var DATA = 'data/', PAGE = 30;
+  var T = {
+    en: { org: 'Egyptian Human Rights Forum', title: 'Regional Human Rights <em>Monitor</em>', sub: 'Human rights reports and news on the Middle East and North Africa (MENA), collected automatically from public sources and tagged by country and topic. Built for researchers, defenders and journalists.', back: '← Safety Compass', lang: 'العربية',
+      updated: 'Last updated', items: 'items', sources: 'sources responding', noData: 'No data yet', noDataMsg: 'The aggregator has not been run yet, so there is nothing to show. Run it once with <code>node aggregator/run.js</code> or enable the daily GitHub Action (see <code>aggregator/README.md</code>).',
+      search: 'Search', country: 'Country', topic: 'Topic', source: 'Source', kind: 'Type', period: 'Period', all: 'All', reports: 'Reports', news: 'News', tnrOnly: 'Transnational repression only', reset: 'Reset', exportCsv: 'Export CSV',
+      p30: 'Last 30 days', p90: 'Last 90 days', p365: 'Last 12 months', pAll: 'All collected', shown: 'Shown', tnr: 'TNR-flagged', countries: 'Countries covered', sourcesN: 'Sources',
+      mapTitle: 'Where the reports point (filtered, click to filter)', byMonth: 'Items per month (filtered)', byCountry: 'Top countries (click to filter)', byTopic: 'Topics (click to filter)', pairs: 'Countries mentioned together in TNR items', pairsNote: 'Co-mentions only — not a verified origin → destination direction.',
+      more: 'Show more', none: 'No items match these filters.', tnrChip: 'Transnational repression', newsChip: 'News', health: 'Source health', hName: 'Source', hStatus: 'Status', hItems: 'Items', hLast: 'Last OK', hErr: 'Note', okTxt: 'OK', failTxt: 'Failed', skipTxt: 'Skipped',
+      foot: 'Collected automatically from public sources; only titles and short excerpts are stored and every item links to the original publisher. Country/topic tags are produced by keyword matching and can be wrong. Nothing here has been verified by EHRF — treat items as leads, not confirmed facts.' },
+    ar: { org: 'المنبر المصري لحقوق الإنسان', title: 'راصد حقوق الإنسان <em>الإقليمي</em>', sub: 'تقارير وأخبار حقوق الإنسان في الشرق الأوسط وشمال أفريقيا (MENA)، تُجمَع تلقائياً من مصادر منشورة وتُصنَّف حسب الدولة والموضوع. مخصص للباحثين والمدافعين والصحفيين.', back: 'بوصلة الأمان ←', lang: 'English',
+      updated: 'آخر تحديث', items: 'مادة', sources: 'مصدر يستجيب', noData: 'لا توجد بيانات بعد', noDataMsg: 'لم تُشغَّل أداة التجميع بعد، لذا لا يوجد ما يُعرض. شغّلها مرة واحدة بالأمر <code>node aggregator/run.js</code> أو فعّل مهمة GitHub اليومية (انظر <code>aggregator/README.md</code>).',
+      search: 'بحث', country: 'الدولة', topic: 'الموضوع', source: 'المصدر', kind: 'النوع', period: 'الفترة', all: 'الكل', reports: 'تقارير', news: 'أخبار', tnrOnly: 'القمع العابر للحدود فقط', reset: 'إعادة ضبط', exportCsv: 'تصدير CSV',
+      p30: 'آخر 30 يوماً', p90: 'آخر 90 يوماً', p365: 'آخر 12 شهراً', pAll: 'كل ما جُمع', shown: 'المعروض', tnr: 'مصنّف قمعاً عابراً للحدود', countries: 'دول مغطاة', sourcesN: 'المصادر',
+      mapTitle: 'توزّع التقارير على الخريطة (بعد التصفية، اضغط للتصفية)', byMonth: 'عدد المواد شهرياً (بعد التصفية)', byCountry: 'أكثر الدول (اضغط للتصفية)', byTopic: 'المواضيع (اضغط للتصفية)', pairs: 'دول ذُكرت معاً في مواد القمع العابر للحدود', pairsNote: 'ذِكر مشترك فقط — وليس اتجاهاً مؤكداً من بلد الأصل إلى الوجهة.',
+      more: 'عرض المزيد', none: 'لا توجد مواد مطابقة لهذه المرشحات.', tnrChip: 'القمع العابر للحدود', newsChip: 'خبر', health: 'حالة المصادر', hName: 'المصدر', hStatus: 'الحالة', hItems: 'المواد', hLast: 'آخر نجاح', hErr: 'ملاحظة', okTxt: 'يعمل', failTxt: 'فشل', skipTxt: 'متخطّى',
+      foot: 'تُجمَع المواد تلقائياً من مصادر منشورة؛ لا تُخزَّن سوى العناوين ومقتطفات قصيرة، وكل مادة ترتبط بالناشر الأصلي. تصنيفات الدولة والموضوع تُنتَج بمطابقة الكلمات وقد تخطئ. لم يتحقق المنبر من أي مما هنا — اعتبر المواد خيوطاً لا وقائع مؤكدة.' }
+  };
+  var D = { meta: null, reports: [], stats: null, health: null };
+  var F = { q: '', country: params.get('country') || '', topic: '', source: '', kind: '', period: 'all', tnr: false, page: 1 };
+  var $ = function (id) { return document.getElementById(id); };
+  var t = function (k) { return T[L][k]; };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function safeUrl(u) { try { var x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; } }
+  function flag(code) { var m = { UK: 'GB', EL: 'GR' }; var c = m[code] || code; if (!/^[A-Z]{2}$/.test(c)) return ''; return String.fromCodePoint.apply(null, c.split('').map(function (ch) { return 127397 + ch.charCodeAt(0); })); }
+  function cname(code) { var c = D.meta && D.meta.countries && D.meta.countries[code]; return c ? c[L] : code; }
+  function tname(k) { var x = D.meta && D.meta.topics && D.meta.topics[k]; return x ? x[L] : k; }
+  function fmt(d) { if (!d) return ''; var x = new Date(d); if (isNaN(x)) return String(d).slice(0, 10); try { return x.toLocaleDateString(L === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return x.toISOString().slice(0, 10); } }
+  var nf = new Intl.NumberFormat('en-US');
+
+  function applyStaticText() {
+    document.documentElement.lang = L; document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
+    $('org').textContent = t('org'); $('title').innerHTML = t('title'); $('sub').textContent = t('sub');
+    $('back').textContent = t('back'); $('lang').textContent = t('lang'); $('foot').textContent = t('foot');
+    $('back').href = L === 'ar' ? 'ar.html' : 'en.html';
+  }
+  function getJSON(p) { if (typeof fetch !== 'function') return Promise.resolve(null); return fetch(DATA + p, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function () { return null; }); }
+
+  function filtered() {
+    var now = Date.now(), days = { '30': 30, '90': 90, '365': 365 }[F.period], q = F.q.trim().toLowerCase();
+    return D.reports.filter(function (i) {
+      if (F.country && i.countries.indexOf(F.country) < 0) return false;
+      if (F.topic && i.topics.indexOf(F.topic) < 0) return false;
+      if (F.source && i.source !== F.source) return false;
+      if (F.kind && i.kind !== F.kind) return false;
+      if (F.tnr && !i.tnr) return false;
+      if (days) { var d = new Date(i.published || i.firstSeen).getTime(); if (!(d >= now - days * 864e5)) return false; }
+      if (q && (i.title + ' ' + (i.summary || '') + ' ' + i.sourceName).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+  function count(list, fn) { var o = {}; list.forEach(function (i) { fn(i).forEach(function (k) { o[k] = (o[k] || 0) + 1; }); }); return Object.keys(o).map(function (k) { return [k, o[k]]; }).sort(function (a, b) { return b[1] - a[1]; }); }
+  function hbars(rows, kind, labelFn) {
+    var max = rows.length ? rows[0][1] : 1;
+    return rows.map(function (r) { return '<div class="hb" data-' + kind + '="' + esc(r[0]) + '"><span class="hl">' + esc(labelFn(r[0])) + '</span><span class="ht"><i style="width:' + Math.max(3, Math.round(r[1] / max * 100)) + '%"></i></span><span class="hn">' + r[1] + '</span></div>'; }).join('');
+  }
+  function monthBars(list) {
+    var months = [], d = new Date(); d.setDate(1);
+    for (var k = 11; k >= 0; k--) { var x = new Date(d.getFullYear(), d.getMonth() - k, 1); months.push(x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0')); }
+    var all = {}, tn = {}; list.forEach(function (i) { var m = String(i.published || i.firstSeen).slice(0, 7); all[m] = (all[m] || 0) + 1; if (i.tnr) tn[m] = (tn[m] || 0) + 1; });
+    var max = Math.max.apply(null, months.map(function (m) { return all[m] || 0; }).concat([1]));
+    return '<div class="bars">' + months.map(function (m) { var a = all[m] || 0, b = tn[m] || 0;
+      return '<div class="bar" title="' + m + ': ' + a + ' (' + b + ' TNR)"><i style="height:' + Math.round(a / max * 88) + 'px"><b style="height:' + (a ? Math.round(b / a * 100) : 0) + '%"></b></i><span>' + m.slice(5) + '</span></div>'; }).join('') + '</div>';
+  }
+  function csvEscape(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function exportCsv() {
+    var rows = [['title', 'url', 'source', 'type', 'published', 'language', 'countries', 'topics', 'transnational_repression']];
+    filtered().forEach(function (i) { rows.push([i.title, i.url, i.sourceName, i.kind, i.published || '', i.lang, i.countries.join(' '), i.topics.join(' '), i.tnr ? 'yes' : 'no']); });
+    var blob = new Blob(['\uFEFF' + rows.map(function (r) { return r.map(csvEscape).join(','); }).join('\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mena-human-rights-reports.csv'; document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function render() {
+    var meta = D.meta;
+    $('status').innerHTML = (meta && meta.generatedAt)
+      ? '<span>' + t('updated') + ': ' + esc(fmt(meta.generatedAt)) + '</span><span>' + nf.format(meta.itemCount) + ' ' + t('items') + '</span><span>' + meta.sourcesOk + '/' + meta.sourceCount + ' ' + t('sources') + '</span>'
+      : '<span>' + t('noData') + '</span>';
+    if (!meta || !meta.generatedAt) { $('app').innerHTML = '<div class="empty">' + t('noDataMsg') + '</div>'; return; }
+
+    var sources = {}; D.reports.forEach(function (i) { sources[i.source] = i.sourceName; });
+    var countries = Object.keys(meta.countries).sort(function (a, b) { return cname(a).localeCompare(cname(b), L); });
+    var opt = function (v, l, sel) { return '<option value="' + esc(v) + '"' + (sel ? ' selected' : '') + '>' + esc(l) + '</option>'; };
+    var list = filtered(), tnr = list.filter(function (i) { return i.tnr; }).length;
+    var cc = {}; list.forEach(function (i) { i.countries.forEach(function (c) { cc[c] = 1; }); });
+
+    var h = '<div class="filters">' +
+      '<div><label>' + t('search') + '</label><input id="f-q" type="search" value="' + esc(F.q) + '"></div>' +
+      '<div><label>' + t('country') + '</label><select id="f-country">' + opt('', t('all')) + countries.map(function (c) { return opt(c, flag(c) + ' ' + cname(c), F.country === c); }).join('') + '</select></div>' +
+      '<div><label>' + t('topic') + '</label><select id="f-topic">' + opt('', t('all')) + Object.keys(meta.topics).map(function (k) { return opt(k, tname(k), F.topic === k); }).join('') + '</select></div>' +
+      '<div><label>' + t('source') + '</label><select id="f-source">' + opt('', t('all')) + Object.keys(sources).sort(function (a, b) { return sources[a].localeCompare(sources[b]); }).map(function (k) { return opt(k, sources[k], F.source === k); }).join('') + '</select></div>' +
+      '<div><label>' + t('kind') + '</label><select id="f-kind">' + opt('', t('all'), !F.kind) + opt('report', t('reports'), F.kind === 'report') + opt('news', t('news'), F.kind === 'news') + '</select></div>' +
+      '<div><label>' + t('period') + '</label><select id="f-period">' + opt('30', t('p30'), F.period === '30') + opt('90', t('p90'), F.period === '90') + opt('365', t('p365'), F.period === '365') + opt('all', t('pAll'), F.period === 'all') + '</select></div></div>' +
+      '<div class="row"><label class="chk"><input type="checkbox" id="f-tnr"' + (F.tnr ? ' checked' : '') + '> ' + t('tnrOnly') + '</label><button class="btn" id="f-reset" type="button">' + t('reset') + '</button><button class="btn p" id="f-csv" type="button">' + t('exportCsv') + '</button></div>' +
+      '<div class="cards"><div class="card"><div class="n">' + nf.format(list.length) + '</div><div class="l">' + t('shown') + '</div></div><div class="card"><div class="n">' + nf.format(tnr) + '</div><div class="l">' + t('tnr') + '</div></div><div class="card"><div class="n">' + Object.keys(cc).length + '</div><div class="l">' + t('countries') + '</div></div><div class="card"><div class="n">' + meta.sourcesOk + '</div><div class="l">' + t('sourcesN') + '</div></div></div>' +
+      '<div class="grid2"><div class="box"><h3>' + t('byMonth') + '</h3>' + monthBars(list) + '</div>' +
+      '<div class="box" style="grid-column:1/-1"><h3>' + t('mapTitle') + '</h3><div id="m-map"></div></div>' + '<div class="box"><h3>' + t('byCountry') + '</h3>' + hbars(count(list, function (i) { return i.countries; }).slice(0, 8), 'country', function (c) { return flag(c) + ' ' + cname(c); }) + '</div>' +
+      '<div class="box"><h3>' + t('byTopic') + '</h3>' + hbars(count(list, function (i) { return i.topics; }).slice(0, 8), 'topic', tname) + '</div>' +
+      ((D.stats && D.stats.pairs && D.stats.pairs.length) ? '<div class="box"><h3>' + t('pairs') + '</h3>' + D.stats.pairs.slice(0, 6).map(function (p) { return '<div class="hb" style="cursor:default"><span class="hl" style="width:auto;flex:1">' + flag(p[0]) + ' ' + esc(cname(p[0])) + ' ↔ ' + flag(p[1]) + ' ' + esc(cname(p[1])) + '</span><span class="hn">' + p[2] + '</span></div>'; }).join('') + '<div class="sm">' + t('pairsNote') + '</div></div>' : '') + '</div>';
+
+    var page = list.slice(0, F.page * PAGE);
+    h += page.length ? page.map(function (i) {
+      var url = safeUrl(i.url);
+      return '<div class="item"><div class="dot"></div><div style="flex:1"><div class="it">' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(i.title) + '</a>' : esc(i.title)) + '</div>' +
+        '<div class="im"><span>' + esc(i.sourceName) + '</span>' + (i.published ? '<span>·</span><span>' + esc(fmt(i.published)) + '</span>' : '') +
+        (i.kind === 'news' ? '<span class="chip">' + t('newsChip') + '</span>' : '') + (i.tnr ? '<span class="chip r">' + t('tnrChip') + '</span>' : '') +
+        i.countries.map(function (c) { return '<span class="chip c" data-country="' + esc(c) + '">' + flag(c) + ' ' + esc(cname(c)) + '</span>'; }).join('') +
+        i.topics.filter(function (k) { return k !== 'tnr'; }).slice(0, 3).map(function (k) { return '<span class="chip" data-topic="' + esc(k) + '">' + esc(tname(k)) + '</span>'; }).join('') + '</div>' +
+        (i.summary ? '<div class="sm">' + esc(i.summary) + '</div>' : '') + '</div></div>';
+    }).join('') : '<div class="empty">' + t('none') + '</div>';
+    if (list.length > page.length) h += page.length ? '' : '';
+    $('app').innerHTML = h + (list.length > page.length ? '<div style="text-align:center;margin-top:14px"><button class="btn p" id="f-more" type="button">' + t('more') + ' (' + (list.length - page.length) + ')</button></div>' : '') + healthHtml();
+    bind();
+    var mm = $('m-map'); if (mm && window.SCMap) { var cnt = {}; list.forEach(function (i) { i.countries.forEach(function (c) { cnt[c] = (cnt[c] || 0) + 1; }); }); window.SCMap.render(mm, { lang: L, mode: 'counts', countOf: function (c) { return cnt[c] || 0; }, selected: F.country || null, onSelect: function (c) { F.country = F.country === c ? '' : c; F.page = 1; render(); } }); }
+  }
+  function healthHtml() {
+    var hs = D.health && D.health.sources || []; if (!hs.length) return '';
+    return '<details><summary>' + t('health') + ' (' + hs.filter(function (s) { return s.ok; }).length + '/' + hs.length + ')</summary><table><thead><tr><th>' + t('hName') + '</th><th>' + t('hStatus') + '</th><th>' + t('hItems') + '</th><th>' + t('hLast') + '</th><th>' + t('hErr') + '</th></tr></thead><tbody>' +
+      hs.map(function (s) { return '<tr><td>' + esc(s.name) + '</td><td class="' + (s.ok ? 'ok' : 'bad') + '">' + (s.ok ? t('okTxt') : s.skipped ? t('skipTxt') : t('failTxt')) + '</td><td>' + (s.kept != null ? s.kept + '/' : '') + (s.items || 0) + '</td><td>' + esc(s.lastOk ? fmt(s.lastOk) : '—') + '</td><td>' + esc(s.error || '') + '</td></tr>'; }).join('') + '</tbody></table></details>';
+  }
+  function bind() {
+    var set = function (k, v) { F[k] = v; F.page = 1; render(); };
+    $('f-q').addEventListener('input', function () { var v = this.value, pos = this.selectionStart; F.q = v; F.page = 1; render(); var q = $('f-q'); q.focus(); try { q.setSelectionRange(pos, pos); } catch (e) { /* ignore */ } });
+    ['country', 'topic', 'source', 'kind', 'period'].forEach(function (k) { $('f-' + k).addEventListener('change', function () { set(k, this.value); }); });
+    $('f-tnr').addEventListener('change', function () { set('tnr', this.checked); });
+    $('f-reset').addEventListener('click', function () { F = { q: '', country: '', topic: '', source: '', kind: '', period: 'all', tnr: false, page: 1 }; render(); });
+    $('f-csv').addEventListener('click', exportCsv);
+    var more = $('f-more'); if (more) more.addEventListener('click', function () { F.page++; render(); });
+    document.querySelectorAll('[data-country]').forEach(function (e) { e.addEventListener('click', function () { set('country', this.getAttribute('data-country')); }); });
+    document.querySelectorAll('[data-topic]').forEach(function (e) { e.addEventListener('click', function () { set('topic', this.getAttribute('data-topic')); }); });
+  }
+
+  $('lang').addEventListener('click', function () { L = L === 'ar' ? 'en' : 'ar'; try { var u = new URL(location.href); u.searchParams.set('lang', L); history.replaceState(null, '', u); } catch (e) { /* file:// or restricted contexts */ } applyStaticText(); render(); });
+  applyStaticText();
+  Promise.all([getJSON('meta.json'), getJSON('reports.json'), getJSON('stats.json'), getJSON('health.json')]).then(function (r) {
+    D.meta = r[0]; D.reports = (r[1] && r[1].items) || []; D.stats = r[2]; D.health = r[3];
+    window.__monitor = { D: D, F: function () { return F; } };
+    render();
+  });
+})();
+</script>
+<script src="brand.js"></script>
+</body>
+</html>

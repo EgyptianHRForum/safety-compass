@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Safety Compass | بوصلة الأمان — EHRF</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a2a3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SafetyCompass">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brand.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ehrf-navy);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem 1rem calc(1.5rem + env(safe-area-inset-bottom,0px));font-family:var(--font-en);color:#fff}
+.ar{font-family:var(--font-ar)}
+.back{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.back .scm{position:absolute;left:50%;top:50%;width:min(1200px,170vw);transform:translate(-50%,-50%);opacity:.16}
+.back .scm-box{background:transparent;border:none}
+.back .scm .bg{fill:#2c3e50;stroke:#1a2a3a}
+.back .scm .c{fill:#3d5a73!important;stroke:#1a2a3a}
+.back .scm .lb{display:none}
+.back::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(26,42,58,0) 0%,rgba(26,42,58,.85) 70%)}
+.card{position:relative;z-index:1;width:100%;max-width:520px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:2.25rem 2rem;text-align:center;backdrop-filter:blur(10px)}
+.org{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:1.5rem;flex-wrap:wrap}
+.badge{background:var(--ehrf-red);border-radius:5px;padding:4px 11px;font-size:11px;font-weight:800;letter-spacing:.08em}
+.sep{width:1px;height:14px;background:rgba(255,255,255,.2)}
+.org-ar{font-size:12px;color:rgba(255,255,255,.6);font-weight:600}
+.logo{margin:0 auto 1rem;width:84px;height:84px;filter:drop-shadow(0 10px 24px rgba(192,57,43,.35))}
+h1{font-size:30px;font-weight:800;line-height:1.2;margin-bottom:2px}h1 em{color:var(--ehrf-gold);font-style:normal}
+.h1en{font-size:15px;font-weight:600;color:rgba(255,255,255,.55);letter-spacing:.02em;margin-bottom:1rem}
+.tag{font-size:13px;color:rgba(255,255,255,.55);line-height:1.8;max-width:380px;margin:0 auto 1.75rem}
+.tag .en{display:block;font-size:12px;color:rgba(255,255,255,.4);margin-top:2px}
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.25rem}
+.lang{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:96px;padding:1rem;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;text-decoration:none;transition:transform .15s,border-color .15s,box-shadow .15s}
+.lang:hover{transform:translateY(-2px);border-color:var(--ehrf-gold);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.lang b{font-size:22px;font-weight:800}.lang span{font-size:11px;color:rgba(255,255,255,.5)}
+.lang.ar-btn b{font-family:var(--font-ar)}.lang.en-btn b{font-family:var(--font-en)}
+.links{display:grid;gap:8px;margin-bottom:1.25rem}
+.lnk{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:rgba(255,255,255,.8);text-decoration:none;font-size:12px;line-height:1.6;text-align:start}
+.lnk:hover{background:rgba(255,255,255,.08)}
+.lnk.sos{border-color:rgba(192,57,43,.5);background:rgba(192,57,43,.12)}
+.lnk .ic{font-size:18px;flex-shrink:0}.lnk b{color:#fff}.lnk .en{display:block;font-size:11px;color:rgba(255,255,255,.45)}
+.sources{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-bottom:1.1rem}
+.src{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:3px 9px;font-size:10px;color:rgba(255,255,255,.4)}
+.disc{font-size:11px;color:rgba(255,255,255,.3);line-height:1.7;padding-top:1rem;border-top:1px solid rgba(255,255,255,.08)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:1rem;flex-wrap:wrap}
+.foot .v{font-size:10px;color:rgba(255,255,255,.25);letter-spacing:.05em}
+#install-banner{display:none;align-items:center;justify-content:space-between;gap:10px;margin-top:1rem;padding:10px 14px;background:rgba(212,160,23,.12);border:1px solid rgba(212,160,23,.3);border-radius:10px;font-size:12px;color:rgba(255,255,255,.7);line-height:1.5}
+#install-btn{padding:6px 14px;border-radius:20px;border:none;background:var(--ehrf-gold);color:var(--ehrf-navy);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit}
+@media(max-width:480px){.card{padding:1.75rem 1.25rem;border-radius:18px}h1{font-size:26px}.lang{min-height:84px}}
+</style>
+</head>
+<body>
+<div class="back" id="back" aria-hidden="true"></div>
+<main class="card">
+  <div class="org"><span class="badge">EHRF</span><span class="sep"></span><span class="org-ar ar">المنبر المصري لحقوق الإنسان</span><span class="sep"></span><span class="org-ar">Egyptian Human Rights Forum</span></div>
+  <div class="logo" id="logo"></div>
+  <h1 class="ar">بوصلة <em>الأمان</em></h1>
+  <div class="h1en">Safety Compass</div>
+  <p class="tag"><span class="ar">أداة رصد مخاطر القمع العابر للحدود للمدافعين عن حقوق الإنسان — الشرق الأوسط وشمال أفريقيا</span><span class="en">Transnational Repression Risk Monitor for Human Rights Defenders — Middle East &amp; North Africa</span></p>
+
+  <nav class="langs" aria-label="Language / اللغة">
+    <a href="ar.html" class="lang ar-btn"><b>العربية</b><span class="ar">ابدأ التقييم</span></a>
+    <a href="en.html" class="lang en-btn"><b>English</b><span>Start the assessment</span></a>
+  </nav>
+
+  <div class="links">
+    <div class="lnk sos"><span class="ic">🆘</span><span><a href="ar.html#help" style="color:#fff;text-decoration:none"><b class="ar">مساعدة عاجلة أو الإبلاغ عن واقعة</b></a><span class="en"><a href="en.html#help" style="color:rgba(255,255,255,.75)">Urgent help or report an incident (English)</a></span></span></div>
+    <a class="lnk" href="monitor.html"><span class="ic">📊</span><span><b class="ar">راصد حقوق الإنسان الإقليمي</b><span class="en">Regional Human Rights Monitor — reports on MENA from public sources</span></span></a>
+  </div>
+
+  <div class="sources">
+    <span class="src ar">تقارير EHRF</span><span class="src">Human Rights Watch</span><span class="src">Freedom House</span><span class="src ar">منظمة العفو</span><span class="src">Eurostat</span><span class="src ar">الجامعة العربية / AIMC</span><span class="src">ILGA · MRG</span>
+  </div>
+
+  <div class="disc"><span class="ar">هذه الأداة لا تُعدّ استشارة قانونية. استشر دائماً محامياً مؤهلاً قبل اتخاذ أي قرار سفر.</span><br>This tool does not constitute legal advice. Always consult a qualified lawyer before travel decisions.</div>
+
+  <div id="install-banner"><div><span class="ar">📲 ثبّت التطبيق للاستخدام بدون إنترنت</span><br><span class="en" style="font-size:11px">Install for offline use</span></div><button id="install-btn" type="button">Install</button></div>
+  <div class="foot"><span class="v">v3.0 · 2026</span><span class="v">EHRF · Paris</span></div>
+</main>
+
+<script src="config.js"></script>
+<script src="brand.js"></script>
+<script src="map-data.js"></script>
+<script src="map.js"></script>
+<script>
+document.getElementById('logo').innerHTML = SC_LOGO(84, true);
+if (window.SCMap) SCMap.render(document.getElementById('back'), { lang: 'en', mode: 'risk', legend: false, colorOf: function (c) { return ['EG','SY','LY','SD','YE','IQ','SA','AE','BH','KW','OM','QA','JO','LB','PS','TN','DZ','MA','MR','DJ','IR','TR'].indexOf(c) > -1 ? 'unknown' : null; } });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function () {});
+var deferredPrompt;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredPrompt = e; document.getElementById('install-banner').style.display = 'flex'; });
+document.getElementById('install-btn').addEventListener('click', function () { if (!deferredPrompt) return; deferredPrompt.prompt(); deferredPrompt.userChoice.then(function () { deferredPrompt = null; document.getElementById('install-banner').style.display = 'none'; }); });
+</script>
+</body>
+</html>
