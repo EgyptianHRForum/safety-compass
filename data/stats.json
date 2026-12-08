@@ -1,12 +1,913 @@
 {
- "generatedAt": null,
+ "generatedAt": "2026-12-08T09:00:43.416Z",
  "totals": {
-  "items": 0,
-  "tnr": 0
+  "items": 180,
+  "tnr": 60
  },
- "byMonth": {},
- "byCountry": {},
- "byTopic": {},
- "bySource": {},
- "pairs": []
+ "byMonth": {
+  "2025-11": {
+   "all": 2,
+   "tnr": 0
+  },
+  "2026-01": {
+   "all": 2,
+   "tnr": 1
+  },
+  "2026-04": {
+   "all": 5,
+   "tnr": 0
+  },
+  "2026-05": {
+   "all": 1,
+   "tnr": 0
+  },
+  "2026-07": {
+   "all": 1,
+   "tnr": 1
+  },
+  "2026-08": {
+   "all": 3,
+   "tnr": 0
+  },
+  "2026-09": {
+   "all": 10,
+   "tnr": 3
+  },
+  "2026-10": {
+   "all": 28,
+   "tnr": 8
+  },
+  "2026-11": {
+   "all": 78,
+   "tnr": 31
+  },
+  "2026-12": {
+   "all": 50,
+   "tnr": 16
+  }
+ },
+ "byCountry": {
+  "LB": {
+   "total": 45,
+   "tnr": 23,
+   "topics": {
+    "deportation": 5,
+    "detention": 13,
+    "minorities": 20,
+    "defenders": 22,
+    "family": 23,
+    "asylum": 16,
+    "expression": 22,
+    "conflict": 11,
+    "surveillance": 10,
+    "torture": 5,
+    "online": 5,
+    "lgbtq": 2
+   },
+   "months": {
+    "2026-12": 24,
+    "2026-11": 19,
+    "2026-10": 2
+   }
+  },
+  "IL": {
+   "total": 14,
+   "tnr": 12,
+   "topics": {
+    "detention": 9,
+    "family": 10,
+    "asylum": 4,
+    "expression": 10,
+    "minorities": 5,
+    "defenders": 13,
+    "conflict": 9,
+    "torture": 5,
+    "online": 2,
+    "lgbtq": 1,
+    "deportation": 2,
+    "tnr": 1,
+    "surveillance": 1
+   },
+   "months": {
+    "2026-12": 8,
+    "2026-11": 6
+   }
+  },
+  "ES": {
+   "total": 3,
+   "tnr": 3,
+   "topics": {
+    "detention": 3,
+    "family": 2,
+    "asylum": 1,
+    "torture": 1,
+    "defenders": 3,
+    "conflict": 2,
+    "expression": 2,
+    "lgbtq": 1,
+    "minorities": 1,
+    "deportation": 1
+   },
+   "months": {
+    "2026-12": 2,
+    "2026-11": 1
+   }
+  },
+  "PS": {
+   "total": 16,
+   "tnr": 11,
+   "topics": {
+    "detention": 11,
+    "family": 9,
+    "asylum": 4,
+    "torture": 6,
+    "defenders": 11,
+    "conflict": 8,
+    "expression": 6,
+    "minorities": 7,
+    "deportation": 4,
+    "surveillance": 2,
+    "lgbtq": 1,
+    "tnr": 2
+   },
+   "months": {
+    "2026-12": 7,
+    "2026-11": 8,
+    "2026-10": 1
+   }
+  },
+  "US": {
+   "total": 17,
+   "tnr": 17,
+   "topics": {
+    "detention": 14,
+    "family": 6,
+    "asylum": 7,
+    "torture": 11,
+    "defenders": 17,
+    "conflict": 5,
+    "expression": 9,
+    "minorities": 9,
+    "deportation": 4,
+    "surveillance": 4,
+    "online": 1,
+    "tnr": 3
+   },
+   "months": {
+    "2026-12": 3,
+    "2026-11": 10,
+    "2026-10": 4
+   }
+  },
+  "EG": {
+   "total": 46,
+   "tnr": 8,
+   "topics": {
+    "expression": 17,
+    "torture": 15,
+    "detention": 25,
+    "defenders": 22,
+    "minorities": 8,
+    "deportation": 1,
+    "family": 10,
+    "asylum": 15,
+    "conflict": 6,
+    "online": 7,
+    "surveillance": 2
+   },
+   "months": {
+    "2026-12": 10,
+    "2026-11": 12,
+    "2026-10": 14,
+    "2026-09": 8,
+    "2026-08": 2
+   }
+  },
+  "IQ": {
+   "total": 5,
+   "tnr": 1,
+   "topics": {
+    "expression": 2,
+    "torture": 2,
+    "family": 1,
+    "minorities": 2,
+    "defenders": 1,
+    "detention": 1
+   },
+   "months": {
+    "2026-12": 2,
+    "2026-11": 1,
+    "2026-10": 1,
+    "2026-01": 1
+   }
+  },
+  "JO": {
+   "total": 2,
+   "tnr": 0,
+   "topics": {
+    "expression": 1,
+    "torture": 1,
+    "defenders": 1
+   },
+   "months": {
+    "2026-12": 1,
+    "2026-10": 1
+   }
+  },
+  "SY": {
+   "total": 32,
+   "tnr": 13,
+   "topics": {
+    "detention": 22,
+    "torture": 21,
+    "minorities": 17,
+    "defenders": 13,
+    "family": 10,
+    "conflict": 10,
+    "asylum": 10,
+    "deportation": 1,
+    "expression": 3,
+    "surveillance": 1,
+    "tnr": 1,
+    "online": 2
+   },
+   "months": {
+    "2026-12": 9,
+    "2026-11": 19,
+    "2026-10": 2,
+    "2026-09": 1,
+    "2026-01": 1
+   }
+  },
+  "FR": {
+   "total": 12,
+   "tnr": 12,
+   "topics": {
+    "detention": 10,
+    "family": 5,
+    "asylum": 7,
+    "expression": 7,
+    "torture": 7,
+    "minorities": 8,
+    "defenders": 10,
+    "conflict": 5,
+    "surveillance": 2,
+    "deportation": 1,
+    "tnr": 2
+   },
+   "months": {
+    "2026-12": 4,
+    "2026-11": 4,
+    "2026-10": 4
+   }
+  },
+  "MA": {
+   "total": 2,
+   "tnr": 2,
+   "topics": {
+    "deportation": 1,
+    "surveillance": 1,
+    "family": 1,
+    "asylum": 1,
+    "minorities": 1,
+    "detention": 1,
+    "defenders": 1
+   },
+   "months": {
+    "2026-12": 1,
+    "2026-11": 1
+   }
+  },
+  "DE": {
+   "total": 5,
+   "tnr": 5,
+   "topics": {
+    "detention": 3,
+    "family": 3,
+    "torture": 1,
+    "conflict": 3,
+    "deportation": 2,
+    "expression": 2,
+    "defenders": 3,
+    "surveillance": 1,
+    "asylum": 1,
+    "minorities": 1,
+    "tnr": 1
+   },
+   "months": {
+    "2026-12": 1,
+    "2026-11": 4
+   }
+  },
+  "EL": {
+   "total": 1,
+   "tnr": 1,
+   "topics": {
+    "deportation": 1,
+    "detention": 1,
+    "family": 1,
+    "asylum": 1,
+    "minorities": 1,
+    "conflict": 1
+   },
+   "months": {
+    "2026-12": 1
+   }
+  },
+  "IT": {
+   "total": 2,
+   "tnr": 2,
+   "topics": {
+    "deportation": 1,
+    "detention": 1,
+    "family": 2,
+    "asylum": 1,
+    "minorities": 1,
+    "conflict": 2,
+    "defenders": 1
+   },
+   "months": {
+    "2026-12": 1,
+    "2026-11": 1
+   }
+  },
+  "LY": {
+   "total": 10,
+   "tnr": 5,
+   "topics": {
+    "deportation": 1,
+    "detention": 5,
+    "family": 1,
+    "asylum": 1,
+    "minorities": 1,
+    "conflict": 2,
+    "torture": 1,
+    "defenders": 1
+   },
+   "months": {
+    "2026-12": 4,
+    "2026-11": 4,
+    "2026-10": 2
+   }
+  },
+  "SD": {
+   "total": 7,
+   "tnr": 2,
+   "topics": {
+    "deportation": 1,
+    "detention": 2,
+    "family": 1,
+    "asylum": 1,
+    "minorities": 1,
+    "conflict": 3,
+    "defenders": 2,
+    "surveillance": 1,
+    "expression": 1
+   },
+   "months": {
+    "2026-12": 2,
+    "2026-11": 2,
+    "2026-10": 3
+   }
+  },
+  "TN": {
+   "total": 20,
+   "tnr": 8,
+   "topics": {
+    "deportation": 2,
+    "detention": 4,
+    "family": 9,
+    "asylum": 4,
+    "minorities": 5,
+    "conflict": 4,
+    "expression": 5,
+    "torture": 2,
+    "defenders": 9,
+    "online": 1,
+    "lgbtq": 1,
+    "surveillance": 1
+   },
+   "months": {
+    "2026-12": 6,
+    "2026-11": 7,
+    "2026-10": 1,
+    "2026-08": 1,
+    "2026-05": 1,
+    "2026-04": 4
+   }
+  },
+  "CA": {
+   "total": 1,
+   "tnr": 0,
+   "topics": {},
+   "months": {
+    "2026-12": 1
+   }
+  },
+  "SA": {
+   "total": 10,
+   "tnr": 4,
+   "topics": {
+    "deportation": 2,
+    "asylum": 7,
+    "torture": 9,
+    "defenders": 6,
+    "tnr": 2,
+    "expression": 4,
+    "detention": 3,
+    "family": 1,
+    "minorities": 1,
+    "conflict": 1,
+    "surveillance": 1
+   },
+   "months": {
+    "2026-12": 2,
+    "2026-11": 3,
+    "2026-10": 1,
+    "2026-04": 1,
+    "2026-01": 1,
+    "2025-11": 2
+   }
+  },
+  "UK": {
+   "total": 3,
+   "tnr": 2,
+   "topics": {
+    "defenders": 3,
+    "conflict": 2,
+    "deportation": 1,
+    "detention": 2,
+    "surveillance": 2,
+    "family": 1,
+    "asylum": 1,
+    "expression": 1,
+    "minorities": 1,
+    "torture": 1
+   },
+   "months": {
+    "2026-12": 1,
+    "2026-11": 1,
+    "2026-07": 1
+   }
+  },
+  "CH": {
+   "total": 2,
+   "tnr": 1,
+   "topics": {
+    "asylum": 2,
+    "torture": 2,
+    "minorities": 2,
+    "defenders": 2,
+    "detention": 1
+   },
+   "months": {
+    "2026-12": 1,
+    "2026-11": 1
+   }
+  },
+  "IR": {
+   "total": 4,
+   "tnr": 4,
+   "topics": {
+    "deportation": 2,
+    "detention": 4,
+    "surveillance": 2,
+    "family": 3,
+    "asylum": 1,
+    "expression": 2,
+    "minorities": 4,
+    "defenders": 4,
+    "conflict": 1,
+    "torture": 3
+   },
+   "months": {
+    "2026-11": 3,
+    "2026-10": 1
+   }
+  },
+  "NL": {
+   "total": 1,
+   "tnr": 1,
+   "topics": {
+    "deportation": 1,
+    "detention": 1,
+    "surveillance": 1,
+    "family": 1,
+    "asylum": 1,
+    "expression": 1,
+    "minorities": 1,
+    "defenders": 1,
+    "conflict": 1
+   },
+   "months": {
+    "2026-11": 1
+   }
+  },
+  "DZ": {
+   "total": 3,
+   "tnr": 1,
+   "topics": {
+    "family": 1,
+    "defenders": 2,
+    "torture": 1
+   },
+   "months": {
+    "2026-11": 1,
+    "2026-10": 2
+   }
+  },
+  "BH": {
+   "total": 22,
+   "tnr": 17,
+   "topics": {
+    "detention": 20,
+    "torture": 21,
+    "minorities": 12,
+    "defenders": 21,
+    "tnr": 5,
+    "asylum": 7,
+    "expression": 9,
+    "family": 4,
+    "conflict": 1,
+    "surveillance": 5,
+    "deportation": 3
+   },
+   "months": {
+    "2026-11": 12,
+    "2026-10": 8,
+    "2026-09": 1,
+    "2026-07": 1
+   }
+  },
+  "YE": {
+   "total": 3,
+   "tnr": 3,
+   "topics": {
+    "tnr": 3,
+    "detention": 2,
+    "asylum": 2,
+    "expression": 2,
+    "torture": 2,
+    "minorities": 2,
+    "defenders": 2,
+    "family": 1,
+    "conflict": 1
+   },
+   "months": {
+    "2026-11": 3
+   }
+  },
+  "TR": {
+   "total": 2,
+   "tnr": 2,
+   "topics": {
+    "tnr": 1,
+    "detention": 2,
+    "family": 1,
+    "asylum": 2,
+    "expression": 2,
+    "torture": 2,
+    "minorities": 1,
+    "defenders": 2,
+    "conflict": 1,
+    "surveillance": 1
+   },
+   "months": {
+    "2026-11": 1,
+    "2026-10": 1
+   }
+  },
+  "AE": {
+   "total": 2,
+   "tnr": 2,
+   "topics": {
+    "tnr": 2,
+    "detention": 1,
+    "family": 1,
+    "asylum": 1,
+    "expression": 1,
+    "torture": 1,
+    "defenders": 1
+   },
+   "months": {
+    "2026-11": 1,
+    "2026-10": 1
+   }
+  },
+  "KW": {
+   "total": 1,
+   "tnr": 0,
+   "topics": {
+    "defenders": 1
+   },
+   "months": {
+    "2026-11": 1
+   }
+  },
+  "MR": {
+   "total": 1,
+   "tnr": 0,
+   "topics": {
+    "family": 1
+   },
+   "months": {
+    "2026-11": 1
+   }
+  }
+ },
+ "byTopic": {
+  "deportation": 12,
+  "detention": 83,
+  "minorities": 56,
+  "defenders": 95,
+  "family": 49,
+  "asylum": 46,
+  "expression": 59,
+  "conflict": 29,
+  "torture": 73,
+  "surveillance": 21,
+  "online": 13,
+  "lgbtq": 3,
+  "tnr": 10
+ },
+ "bySource": {
+  "legalagenda": {
+   "name": "Legal Agenda",
+   "count": 38
+  },
+  "amnesty": {
+   "name": "Amnesty International",
+   "count": 3
+  },
+  "smex": {
+   "name": "SMEX",
+   "count": 9
+  },
+  "stj": {
+   "name": "Syrians for Truth and Justice",
+   "count": 9
+  },
+  "gc4hr": {
+   "name": "Gulf Centre for Human Rights",
+   "count": 9
+  },
+  "cfjustice": {
+   "name": "Committee for Justice",
+   "count": 15
+  },
+  "snhr": {
+   "name": "Syrian Network for Human Rights",
+   "count": 12
+  },
+  "alkarama": {
+   "name": "Alkarama",
+   "count": 8
+  },
+  "fidh": {
+   "name": "FIDH",
+   "count": 5
+  },
+  "cihrs": {
+   "name": "Cairo Institute for Human Rights Studies",
+   "count": 4
+  },
+  "cpj": {
+   "name": "Committee to Protect Journalists",
+   "count": 3
+  },
+  "menarights": {
+   "name": "MENA Rights Group",
+   "count": 10
+  },
+  "bird": {
+   "name": "Bahrain Institute for Rights and Democracy",
+   "count": 10
+  },
+  "adhrb": {
+   "name": "ADHRB",
+   "count": 10
+  },
+  "icj": {
+   "name": "International Commission of Jurists",
+   "count": 1
+  },
+  "egyptianfront": {
+   "name": "Egyptian Front for Human Rights",
+   "count": 20
+  },
+  "accessnow": {
+   "name": "Access Now",
+   "count": 3
+  },
+  "ftdes": {
+   "name": "FTDES",
+   "count": 6
+  },
+  "reprieve": {
+   "name": "Reprieve",
+   "count": 5
+  }
+ },
+ "pairs": [
+  [
+   "BH",
+   "US",
+   9
+  ],
+  [
+   "IL",
+   "LB",
+   8
+  ],
+  [
+   "LB",
+   "TN",
+   8
+  ],
+  [
+   "IL",
+   "PS",
+   7
+  ],
+  [
+   "PS",
+   "US",
+   6
+  ],
+  [
+   "LB",
+   "PS",
+   5
+  ],
+  [
+   "LB",
+   "US",
+   5
+  ],
+  [
+   "EG",
+   "LY",
+   5
+  ],
+  [
+   "LB",
+   "SY",
+   5
+  ],
+  [
+   "BH",
+   "FR",
+   5
+  ],
+  [
+   "IL",
+   "US",
+   4
+  ],
+  [
+   "FR",
+   "LB",
+   4
+  ],
+  [
+   "FR",
+   "US",
+   4
+  ],
+  [
+   "EG",
+   "SY",
+   4
+  ],
+  [
+   "EG",
+   "LB",
+   3
+  ],
+  [
+   "FR",
+   "SY",
+   3
+  ],
+  [
+   "DE",
+   "PS",
+   3
+  ],
+  [
+   "SA",
+   "US",
+   3
+  ],
+  [
+   "BH",
+   "SA",
+   3
+  ],
+  [
+   "BH",
+   "IR",
+   3
+  ],
+  [
+   "ES",
+   "IL",
+   2
+  ],
+  [
+   "ES",
+   "PS",
+   2
+  ],
+  [
+   "FR",
+   "IL",
+   2
+  ],
+  [
+   "FR",
+   "PS",
+   2
+  ],
+  [
+   "LB",
+   "MA",
+   2
+  ],
+  [
+   "EG",
+   "SD",
+   2
+  ],
+  [
+   "IT",
+   "LB",
+   2
+  ],
+  [
+   "LY",
+   "SD",
+   2
+  ],
+  [
+   "DE",
+   "IL",
+   2
+  ],
+  [
+   "DE",
+   "LB",
+   2
+  ],
+  [
+   "DE",
+   "US",
+   2
+  ],
+  [
+   "FR",
+   "IR",
+   2
+  ],
+  [
+   "IR",
+   "US",
+   2
+  ],
+  [
+   "BH",
+   "YE",
+   2
+  ],
+  [
+   "US",
+   "YE",
+   2
+  ],
+  [
+   "BH",
+   "TR",
+   2
+  ],
+  [
+   "SA",
+   "TR",
+   2
+  ],
+  [
+   "TR",
+   "US",
+   2
+  ],
+  [
+   "ES",
+   "US",
+   1
+  ],
+  [
+   "DE",
+   "SY",
+   1
+  ]
+ ]
 }

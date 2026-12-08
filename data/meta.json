@@ -1,10 +1,10 @@
 {
- "generatedAt": null,
+ "generatedAt": "2026-12-08T09:00:43.416Z",
  "windowDays": 730,
- "itemCount": 0,
- "tnrCount": 0,
- "sourceCount": 0,
- "sourcesOk": 0,
+ "itemCount": 180,
+ "tnrCount": 60,
+ "sourceCount": 34,
+ "sourcesOk": 22,
  "countries": {
   "EG": {
    "en": "Egypt",
@@ -255,6 +255,5 @@
    "en": "Conflict & humanitarian",
    "ar": "النزاع والوضع الإنساني"
   }
- },
- "note": "Not yet generated. Run the aggregator (see aggregator/README.md)."
+ }
 }
