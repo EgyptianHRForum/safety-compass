@@ -10,7 +10,7 @@
    ========================================================================== */
 window.SC_CONFIG = {
 
-  setupComplete: false,
+  setupComplete: true,
 
   // EHRF logo: put the official file in this folder with this name (SVG or PNG,
   // ideally a white/light version for the dark header). If the file is missing,
@@ -24,7 +24,7 @@ window.SC_CONFIG = {
   hotline: {
     signalPhone: '',     // international format, e.g. '+33123456789'  (recommended channel)
     whatsapp: '',        // digits only, with country code, e.g. '33123456789'
-    email: '',           // a monitored, secure mailbox (ideally end-to-end encrypted)
+    email: 'ehrf@egyptianforum.org', // a monitored, secure mailbox (ideally end-to-end encrypted)
     phone: '',           // voice line, if EHRF runs one
     pgpUrl: '',          // link to EHRF's public PGP key, if you use one
     hours: {

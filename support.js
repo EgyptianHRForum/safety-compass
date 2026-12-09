@@ -295,7 +295,7 @@
     if (a === 'mail') {
       var base = 'mailto:' + HL.email + '?subject=' + encodeURIComponent(T.mailSubject);
       var full = base + '&body=' + encodeURIComponent(text);
-      if (full.length > 1900) { copyText(text).then(function () { toast(T.longMsg); }); window.open(base, '_blank', 'noopener'); }
+      if (full.length > 1900) { copyText(text).then(function () { toast(T.longMsg); window.location.href = base; }); }
       else window.location.href = full;
     }
   }

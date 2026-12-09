@@ -35,7 +35,6 @@
     try { return x.toLocaleDateString(AR ? 'ar-u-nu-latn' : 'en-GB', { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return x.toISOString().slice(0, 10); }
   }
   function sb(icon, title, inner) { return '<div class="sblock" data-sc-feed="1"><div class="sblock-title"><i class="ti ' + icon + '" style="font-size:16px;color:#888"></i>' + title + '</div>' + inner + '</div>'; }
-  function monitorLink(code) { return '<a href="monitor.html?lang=' + (AR ? 'ar' : 'en') + (code ? '&country=' + encodeURIComponent(code) : '') + '" style="color:var(--ehrf-red-dark);font-weight:700;text-decoration:none">' + tx('Open the regional monitor', 'افتح راصد التقارير الإقليمي') + ' ↗</a>'; }
 
   function repItem(it, topicLabels) {
     var url = safeUrl(it.url);
@@ -101,7 +100,7 @@
         inner = (pick.pairCount ? '' : '<div class="rep-note" style="margin:0 0 6px;border:none;padding:0">' + tx('No report mentions both countries; showing recent transnational-repression reports for each.', 'لا يوجد تقرير يذكر البلدين معاً؛ تُعرض أحدث تقارير القمع العابر للحدود لكلٍّ منهما.') + '</div>') +
           pick.items.map(function (i) { return repItem(i, meta.topics); }).join('');
       }
-      inner += '<div class="rep-note">' + tx('Collected automatically from public sources (updated ', 'جُمعت تلقائياً من مصادر منشورة (آخر تحديث ') + esc(fmtDate(meta.generatedAt)) + tx('). Titles link to the original publisher. Not verified by EHRF — treat as leads, not confirmed facts. ', '). العناوين تؤدي إلى الناشر الأصلي. لم يتحقق منها المنبر — اعتبرها خيوطاً لا وقائع مؤكدة. ') + monitorLink(dest || origin) + '</div>';
+      inner += '<div class="rep-note">' + tx('Collected automatically from public sources (updated ', 'جُمعت تلقائياً من مصادر منشورة (آخر تحديث ') + esc(fmtDate(meta.generatedAt)) + tx('). Titles link to the original publisher. Not verified by EHRF — treat as leads, not confirmed facts. ', '). العناوين تؤدي إلى الناشر الأصلي. لم يتحقق منها المنبر — اعتبرها خيوطاً لا وقائع مؤكدة. ') + '</div>';
       html += sb('ti-news', tx('Latest published reports', 'أحدث التقارير المنشورة'), inner);
     }
     wrap.innerHTML = html;

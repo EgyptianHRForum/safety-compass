@@ -1,4 +1,4 @@
-const CACHE = 'safety-compass-v10';
+const CACHE = 'safety-compass-v11';
 const ASSETS = [
   './',
   './index.html',
