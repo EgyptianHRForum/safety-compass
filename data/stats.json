@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-08T09:00:43.416Z",
+ "generatedAt": "2026-12-09T04:41:31.633Z",
  "totals": {
-  "items": 180,
-  "tnr": 60
+  "items": 187,
+  "tnr": 63
  },
  "byMonth": {
   "2025-11": {
@@ -38,15 +38,73 @@
    "tnr": 8
   },
   "2026-11": {
-   "all": 78,
-   "tnr": 31
+   "all": 81,
+   "tnr": 33
   },
   "2026-12": {
-   "all": 50,
-   "tnr": 16
+   "all": 54,
+   "tnr": 17
   }
  },
  "byCountry": {
+  "QA": {
+   "total": 1,
+   "tnr": 0,
+   "topics": {
+    "asylum": 1
+   },
+   "months": {
+    "2026-12": 1
+   }
+  },
+  "EG": {
+   "total": 52,
+   "tnr": 11,
+   "topics": {
+    "detention": 30,
+    "surveillance": 3,
+    "online": 8,
+    "family": 11,
+    "expression": 20,
+    "torture": 16,
+    "defenders": 23,
+    "minorities": 8,
+    "deportation": 1,
+    "asylum": 15,
+    "conflict": 6
+   },
+   "months": {
+    "2026-12": 13,
+    "2026-11": 15,
+    "2026-10": 14,
+    "2026-09": 8,
+    "2026-08": 2
+   }
+  },
+  "PS": {
+   "total": 17,
+   "tnr": 12,
+   "topics": {
+    "detention": 12,
+    "surveillance": 3,
+    "online": 1,
+    "family": 10,
+    "expression": 7,
+    "torture": 7,
+    "defenders": 12,
+    "asylum": 4,
+    "conflict": 8,
+    "minorities": 7,
+    "deportation": 4,
+    "lgbtq": 1,
+    "tnr": 2
+   },
+   "months": {
+    "2026-12": 8,
+    "2026-11": 8,
+    "2026-10": 1
+   }
+  },
   "LB": {
    "total": 45,
    "tnr": 23,
@@ -113,29 +171,6 @@
     "2026-11": 1
    }
   },
-  "PS": {
-   "total": 16,
-   "tnr": 11,
-   "topics": {
-    "detention": 11,
-    "family": 9,
-    "asylum": 4,
-    "torture": 6,
-    "defenders": 11,
-    "conflict": 8,
-    "expression": 6,
-    "minorities": 7,
-    "deportation": 4,
-    "surveillance": 2,
-    "lgbtq": 1,
-    "tnr": 2
-   },
-   "months": {
-    "2026-12": 7,
-    "2026-11": 8,
-    "2026-10": 1
-   }
-  },
   "US": {
    "total": 17,
    "tnr": 17,
@@ -157,30 +192,6 @@
     "2026-12": 3,
     "2026-11": 10,
     "2026-10": 4
-   }
-  },
-  "EG": {
-   "total": 46,
-   "tnr": 8,
-   "topics": {
-    "expression": 17,
-    "torture": 15,
-    "detention": 25,
-    "defenders": 22,
-    "minorities": 8,
-    "deportation": 1,
-    "family": 10,
-    "asylum": 15,
-    "conflict": 6,
-    "online": 7,
-    "surveillance": 2
-   },
-   "months": {
-    "2026-12": 10,
-    "2026-11": 12,
-    "2026-10": 14,
-    "2026-09": 8,
-    "2026-08": 2
    }
   },
   "IQ": {
@@ -351,11 +362,11 @@
    }
   },
   "SD": {
-   "total": 7,
-   "tnr": 2,
+   "total": 9,
+   "tnr": 4,
    "topics": {
     "deportation": 1,
-    "detention": 2,
+    "detention": 4,
     "family": 1,
     "asylum": 1,
     "minorities": 1,
@@ -366,7 +377,7 @@
    },
    "months": {
     "2026-12": 2,
-    "2026-11": 2,
+    "2026-11": 4,
     "2026-10": 3
    }
   },
@@ -616,28 +627,36 @@
   }
  },
  "byTopic": {
+  "asylum": 47,
+  "detention": 88,
+  "surveillance": 22,
+  "online": 14,
+  "family": 50,
+  "expression": 62,
+  "torture": 74,
+  "defenders": 96,
   "deportation": 12,
-  "detention": 83,
   "minorities": 56,
-  "defenders": 95,
-  "family": 49,
-  "asylum": 46,
-  "expression": 59,
   "conflict": 29,
-  "torture": 73,
-  "surveillance": 21,
-  "online": 13,
   "lgbtq": 3,
   "tnr": 10
  },
  "bySource": {
+  "amnesty": {
+   "name": "Amnesty International",
+   "count": 4
+  },
+  "cfjustice": {
+   "name": "Committee for Justice",
+   "count": 20
+  },
+  "egyptianfront": {
+   "name": "Egyptian Front for Human Rights",
+   "count": 21
+  },
   "legalagenda": {
    "name": "Legal Agenda",
    "count": 38
-  },
-  "amnesty": {
-   "name": "Amnesty International",
-   "count": 3
   },
   "smex": {
    "name": "SMEX",
@@ -650,10 +669,6 @@
   "gc4hr": {
    "name": "Gulf Centre for Human Rights",
    "count": 9
-  },
-  "cfjustice": {
-   "name": "Committee for Justice",
-   "count": 15
   },
   "snhr": {
    "name": "Syrian Network for Human Rights",
@@ -690,10 +705,6 @@
   "icj": {
    "name": "International Commission of Jurists",
    "count": 1
-  },
-  "egyptianfront": {
-   "name": "Egyptian Front for Human Rights",
-   "count": 20
   },
   "accessnow": {
    "name": "Access Now",
@@ -776,6 +787,11 @@
   ],
   [
    "EG",
+   "SD",
+   4
+  ],
+  [
+   "EG",
    "SY",
    4
   ],
@@ -832,11 +848,6 @@
   [
    "LB",
    "MA",
-   2
-  ],
-  [
-   "EG",
-   "SD",
    2
   ],
   [
@@ -900,13 +911,13 @@
    2
   ],
   [
-   "ES",
-   "US",
+   "EG",
+   "PS",
    1
   ],
   [
-   "DE",
-   "SY",
+   "ES",
+   "US",
    1
   ]
  ]

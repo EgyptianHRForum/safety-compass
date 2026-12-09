@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T09:00:43.416Z",
+ "generatedAt": "2026-12-09T04:41:31.633Z",
  "items": [
   {
    "id": "add17876218a",
@@ -333,6 +333,33 @@
    "tnr": true,
    "score": 14,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "13eb1e650434",
+   "title": "Declining Oversight and Adoption of the Official Narrative: A Commentary on the National Council for Human Rights’ Oversight Efforts on Civil Rights in Egypt (June 2024 – June 2025)",
+   "url": "https://egyptianfront.org/2026/12/declining-oversight-and-adoption-of-the-official-narrative-a-commentary-on-the-national-council-for-human-rights-oversight-efforts-on-civil-rights-in-egypt-june-2024-june-2025/",
+   "source": "egyptianfront",
+   "sourceName": "Egyptian Front for Human Rights",
+   "kind": "report",
+   "published": "2026-12-08T13:22:38.000Z",
+   "lang": "en",
+   "summary": "Introduction The National Council for Human Rights’ eighteenth report was prepared during the Council’s fifth term, which ran from 27 December 2021 to 1 March 2026. Following the resignation of Ambassador Mushira Khattab from the Council’s presidency in May 2025, Ambassador…",
+   "countries": [
+    "EG",
+    "PS"
+   ],
+   "topics": [
+    "detention",
+    "surveillance",
+    "online",
+    "family",
+    "expression",
+    "torture",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 13,
+   "firstSeen": "2026-12-09T04:41:31.633Z"
   },
   {
    "id": "8bffa8294d24",
@@ -1169,6 +1196,48 @@
    "tnr": true,
    "score": 9,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "628cf0470b0c",
+   "title": "Sudan: Committee for Justice Documents the Death of a Female Detainee Inside Omdurman Women’s Prison Due to Alleged Neglect and Lack of Healthcare",
+   "url": "https://www.cfjustice.org/sudan-committee-for-justice-documents-the-death-of-a-female-detainee-inside-omdurman-womens-prison-due-to-alleged-neglect-and-lack-of-healthcare/",
+   "source": "cfjustice",
+   "sourceName": "Committee for Justice",
+   "kind": "report",
+   "published": "2026-11-30T22:59:07.000Z",
+   "lang": "en",
+   "summary": "The Committee for Justice (CFJ) has documented the death of detainee Suhaila Abdel Karim inside the women’s prison known as […] The post Sudan: Committee for Justice Documents the Death of a Female Detainee Inside Omdurman Women’s Prison Due to Alleged Neglect and Lack of…",
+   "countries": [
+    "EG",
+    "SD"
+   ],
+   "topics": [
+    "detention"
+   ],
+   "tnr": true,
+   "score": 9,
+   "firstSeen": "2026-12-09T04:41:31.633Z"
+  },
+  {
+   "id": "f8953627e89d",
+   "title": "Sudan: Committee for Justice Documents the Arrest of Five Individuals in Al‑Rosaires Over Family Ties to a Military Leader Who Joined the Rapid Support Forces",
+   "url": "https://www.cfjustice.org/sudan-committee-for-justice-documents-the-arrest-of-five-individuals-in-al-rosaires-over-family-ties-to-a-military-leader-who-joined-the-rapid-support-forces/",
+   "source": "cfjustice",
+   "sourceName": "Committee for Justice",
+   "kind": "report",
+   "published": "2026-11-30T22:46:14.000Z",
+   "lang": "en",
+   "summary": "The Committee for Justice (CFJ) has documented the arrest of five individuals from their homes in the city of Al‑Rosaires, […] The post Sudan: Committee for Justice Documents the Arrest of Five Individuals in Al‑Rosaires Over Family Ties to a Military Leader Who Joined the…",
+   "countries": [
+    "EG",
+    "SD"
+   ],
+   "topics": [
+    "detention"
+   ],
+   "tnr": true,
+   "score": 9,
+   "firstSeen": "2026-12-09T04:41:31.633Z"
   },
   {
    "id": "0f93bcc10858",
