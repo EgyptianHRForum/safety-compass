@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T04:41:31.633Z",
+ "generatedAt": "2026-12-10T04:56:39.113Z",
  "items": [
   {
    "id": "add17876218a",
@@ -335,6 +335,58 @@
    "firstSeen": "2026-12-08T09:00:43.416Z"
   },
   {
+   "id": "9cc8ed236ecf",
+   "title": "حوارات بين الأجيال حول المسار “الديمقراطي” في تونس (1): السياق السياسي وتأثيره على الانخراط في الشأن العام",
+   "url": "https://legal-agenda.com/%d8%ad%d9%88%d8%a7%d8%b1%d8%a7%d8%aa-%d8%a8%d9%8a%d9%86-%d8%a7%d9%84%d8%a3%d8%ac%d9%8a%d8%a7%d9%84-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d9%85%d8%b3%d8%a7%d8%b1-%d8%a7%d9%84%d8%af%d9%8a%d9%85%d9%82%d8%b1/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-09T13:08:50.000Z",
+   "lang": "ar",
+   "summary": "أتت فكرة “حوارات بين الأجيال حول المسار الديمقراطي” في سياق تونسي حرج، يتسم بعدم يقين مؤسسي عميق، وانزلاق نحو الاستبداد، وأزمة متعددة الأبعاد: سياسية، واقتصادية، واجتماعية. مع تآكل تدريجي للثقة بين مختلف الفاعلين على الساحة العامة. كما أصبحت مساحات النقاش المنظمة بين الأجيال،…",
+   "countries": [
+    "LB",
+    "TN"
+   ],
+   "topics": [
+    "deportation",
+    "detention",
+    "family",
+    "expression",
+    "lgbtq",
+    "minorities",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 13,
+   "firstSeen": "2026-12-10T04:56:39.113Z"
+  },
+  {
+   "id": "68d9c78f7e40",
+   "title": "التقرير الأمميّ حول الحرب في لبنان (1): النقل القسري لسكان جنوب لبنان جريمة حرب وجريمة ضدّ الإنسانية",
+   "url": "https://legal-agenda.com/%d8%a7%d9%84%d8%aa%d9%82%d8%b1%d9%8a%d8%b1-%d8%a7%d9%84%d8%a3%d9%85%d9%85%d9%8a%d9%91-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d8%ad%d8%b1%d8%a8-%d9%81%d9%8a-%d9%84%d8%a8%d9%86%d8%a7%d9%86-1-%d8%a7%d9%84/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-09T09:37:19.000Z",
+   "lang": "ar",
+   "summary": "أصدرت مفوّضية الأمم المتحدّة لحقوق الإنسان تقريرًا في 1 كانون الأوّل 2026 وجدت فيه أسبابًا معقولة للاعتقاد بأنّ إسرائيل ارتكبت جرائم حرب وجرائم ضدّ الإنسانية في لبنان بين آذار وحزيران 2026. ومن أخطر هذه الجرائم: استهداف المدنيين، من ضمنهم العاملون في مجال الصحافة والصحّة،…",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "topics": [
+    "deportation",
+    "family",
+    "expression",
+    "minorities",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 13,
+   "firstSeen": "2026-12-10T04:56:39.113Z"
+  },
+  {
    "id": "13eb1e650434",
    "title": "Declining Oversight and Adoption of the Official Narrative: A Commentary on the National Council for Human Rights’ Oversight Efforts on Civil Rights in Egypt (June 2024 – June 2025)",
    "url": "https://egyptianfront.org/2026/12/declining-oversight-and-adoption-of-the-official-narrative-a-commentary-on-the-national-council-for-human-rights-oversight-efforts-on-civil-rights-in-egypt-june-2024-june-2025/",
@@ -521,6 +573,32 @@
    "tnr": true,
    "score": 13,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "e19ec7b2bf61",
+   "title": "Joint Statement Syria: Two Years After the Fall of the Assad Regime",
+   "url": "https://stj-sy.org/en/joint-statement-syria-two-years-after-the-fall-of-the-assad-regime/",
+   "source": "stj",
+   "sourceName": "Syrians for Truth and Justice",
+   "kind": "report",
+   "published": "2026-12-10T04:02:56.000Z",
+   "lang": "en",
+   "summary": "Two years ago, on 8 December 2024, the fall of Al Assad Regime brought an end to more than six decades of Baath Party dictatorship. For millions of Syrians, this date marked the end of a regime built on enforced disappearances, torture, arbitrary detention, extrajudicial…",
+   "countries": [
+    "IL",
+    "SY"
+   ],
+   "topics": [
+    "detention",
+    "asylum",
+    "torture",
+    "minorities",
+    "defenders",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 12,
+   "firstSeen": "2026-12-10T04:56:39.113Z"
   },
   {
    "id": "391d754a4889",
