@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T04:56:39.113Z",
+ "generatedAt": "2026-12-11T04:48:10.429Z",
  "items": [
   {
    "id": "add17876218a",
@@ -182,6 +182,42 @@
    "firstSeen": "2026-12-08T09:00:43.416Z"
   },
   {
+   "id": "f782960ae43f",
+   "title": "Middle East and North Africa: Governments weaponize authoritarian practices to entrench their grip on power through fear and repression",
+   "url": "https://www.amnesty.org/en/latest/news/2026/12/mena-governments-weaponize-authoritarian-practices-to-entrench-their-grip-on-power/",
+   "source": "amnesty",
+   "sourceName": "Amnesty International",
+   "kind": "report",
+   "published": "2026-12-10T10:00:00.000Z",
+   "lang": "en",
+   "summary": "Over the past year, governments across the Middle East and North Africa (MENA) have deployed tactics from a common authoritarian playbook to silence dissent, intimidate critics, stifle independent voices and undermine avenues for accountability in a bid to tighten their grip on…",
+   "countries": [
+    "AE",
+    "BH",
+    "DZ",
+    "EG",
+    "IL",
+    "IR",
+    "KW",
+    "SA",
+    "TN"
+   ],
+   "topics": [
+    "detention",
+    "surveillance",
+    "online",
+    "family",
+    "expression",
+    "torture",
+    "minorities",
+    "defenders",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 15,
+   "firstSeen": "2026-12-11T04:48:10.429Z"
+  },
+  {
    "id": "0fc7abc6eb37",
    "title": "NGOs call on Meta, X, YouTube, Snap, TikTok to stop enforcing Saudi Arabia’s censorship against Americans and exiled dissidents",
    "url": "https://menarights.org/ngos-call-on-meta-x-youtube-snap-tiktok-to-stop-enforcing-saudi-arabias-censorship-against-americans-and-exiled-dissidents/",
@@ -333,6 +369,61 @@
    "tnr": true,
    "score": 14,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "02634e32776f",
+   "title": "Livestreaming genocide: how social media became a stage for atrocity crimes in Gaza",
+   "url": "https://www.accessnow.org/livestreaming-genocide-in-gaza/?pk_campaign=feed&",
+   "source": "accessnow",
+   "sourceName": "Access Now",
+   "kind": "report",
+   "published": "2026-12-10T09:00:00.000Z",
+   "lang": "en",
+   "summary": "In January 2024, during hearings at the International Court of Justice (ICJ), South Africa’s legal team described the war on Gaza as “ the first genocide in history where victims are broadcasting their own destruction in real time .” Yet as our new report, Livestreaming…",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "topics": [
+    "detention",
+    "online",
+    "expression",
+    "torture",
+    "minorities",
+    "defenders",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 13,
+   "firstSeen": "2026-12-11T04:48:10.429Z"
+  },
+  {
+   "id": "5dfc317e79a7",
+   "title": "التقرير الأمميّ حول الحرب في لبنان (2): التدمير الممنهج لقرى الجنوب جريمة حرب",
+   "url": "https://legal-agenda.com/%d8%a7%d9%84%d8%aa%d9%82%d8%b1%d9%8a%d8%b1-%d8%a7%d9%84%d8%a3%d9%85%d9%85%d9%8a%d9%91-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d8%ad%d8%b1%d8%a8-%d9%81%d9%8a-%d9%84%d8%a8%d9%86%d8%a7%d9%86-2-%d8%a7%d9%84/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-10T08:58:37.000Z",
+   "lang": "ar",
+   "summary": "أصدرت مفوّضية الأمم المتحدّة لحقوق الإنسان تقريرًا في 1 كانون الأوّل 2026 وجدت فيه أسبابًا معقولة للاعتقاد بأنّ إسرائيل ارتكبت جرائم حرب وجرائم ضدّ الإنسانية في لبنان بين آذار وحزيران 2026. ومن أخطر هذه الجرائم: استهداف المدنيين، من ضمنهم العاملين في مجال الصحافة والصحّة،…",
+   "countries": [
+    "IL",
+    "LB",
+    "PS"
+   ],
+   "topics": [
+    "deportation",
+    "detention",
+    "family",
+    "expression",
+    "torture",
+    "minorities",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 13,
+   "firstSeen": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "9cc8ed236ecf",
@@ -573,6 +664,32 @@
    "tnr": true,
    "score": 13,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "e1a1b4028a5c",
+   "title": "حوارات بين الأجيال حول المسار “الديمقراطي” في تونس (2): السياق الاجتماعي وتأثيره على الانخراط في الشأن العام",
+   "url": "https://legal-agenda.com/%d8%ad%d9%88%d8%a7%d8%b1%d8%a7%d8%aa-%d8%a8%d9%8a%d9%86-%d8%a7%d9%84%d8%a3%d8%ac%d9%8a%d8%a7%d9%84-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d9%85%d8%b3%d8%a7%d8%b1-%d8%a7%d9%84%d8%af%d9%8a%d9%85%d9%82/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-10T09:50:39.000Z",
+   "lang": "ar",
+   "summary": "جاءت فكرة “حوارات بين الأجيال حول المسار الديمقراطي” في سياق تونسي يتّسم بانزلاق نحو الاستبداد، وأزمة متعدّدة الأبعاد. وقد قامت الفكرة على إعادة إحياء مساحات للحوار متعددة التخصصات والأجيال، من خلال جمع مجموعة متنوعة من الفاعلين لتبادل الخبرات المكتسبة ومقارنة الرؤى بشكل بنّاء…",
+   "countries": [
+    "LB",
+    "TN"
+   ],
+   "topics": [
+    "deportation",
+    "family",
+    "expression",
+    "lgbtq",
+    "minorities",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 12,
+   "firstSeen": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "e19ec7b2bf61",
@@ -862,6 +979,80 @@
    "tnr": true,
    "score": 12,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "02982d0fa2f9",
+   "title": "ما لا تحصيه خسائر الحرب: التراث الزراعي المهدّد في جنوب لبنان",
+   "url": "https://legal-agenda.com/%d9%85%d8%a7-%d9%84%d8%a7-%d8%aa%d8%ad%d8%b5%d9%8a%d9%87-%d8%ae%d8%b3%d8%a7%d8%a6%d8%b1-%d8%a7%d9%84%d8%ad%d8%b1%d8%a8-%d8%a7%d9%84%d8%aa%d8%b1%d8%a7%d8%ab-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-10T11:41:37.000Z",
+   "lang": "ar",
+   "summary": "عندما اضطرّ عدي عامر (أبو ساري) إلى مغادرة بلدته الضهيرة الحدودية في جنوب لبنان عام 2023، حمل معه بذورًا من أرضه، بينها القمح والسمسم والذرة والعدس البلدي، وصنف علفي محلّي يُعرف باسم “الباقية”. لم يكن يعرف متى سيتمكّن من العودة، لكنه كان حريصًا على ألّا يفقد الأصناف التي اعتاد…",
+   "countries": [
+    "IL",
+    "IT",
+    "LB"
+   ],
+   "topics": [
+    "surveillance",
+    "family",
+    "minorities",
+    "defenders",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 11,
+   "firstSeen": "2026-12-11T04:48:10.429Z"
+  },
+  {
+   "id": "3618ab6d3509",
+   "title": "Livestreaming genocide: new report exposes how social media platforms facilitated atrocities in Gaza",
+   "url": "https://www.accessnow.org/press-release/livestreaming-genocide-new-report-gaza/",
+   "source": "accessnow",
+   "sourceName": "Access Now",
+   "kind": "report",
+   "published": "2026-12-10T09:00:00.000Z",
+   "lang": "en",
+   "summary": "Launching today, December 10, 2026, Access Now’s new report, Livestreaming genocide: online content governance and platform accountability in the war on Gaza , reveals how social media platforms have operated both as a vital lifeline for Palestinians documenting atrocities in…",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "topics": [
+    "detention",
+    "asylum",
+    "expression",
+    "torture",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 11,
+   "firstSeen": "2026-12-11T04:48:10.429Z"
+  },
+  {
+   "id": "04406d9c6eeb",
+   "title": "SNHR Investigation Proves That Jordanian Airstrikes Killed Seven Civilians, Including Three Children, in Daraa and Suwayda",
+   "url": "https://snhr.org/blog/2026/12/10/snhr-investigation-proves-that-jordanian-airstrikes-killed-seven-civilians-including-three-children-in-daraa-and-suwayda/",
+   "source": "snhr",
+   "sourceName": "Syrian Network for Human Rights",
+   "kind": "report",
+   "published": "2026-12-10T07:15:04.000Z",
+   "lang": "en",
+   "summary": "Available in: English العربية Damascus, December 10, 2026 The Syrian Network for Human Rights (SNHR) has released a report on the airstrikes carried out by the Royal Jordanian Air Force on the evening of October 26, 2026, which hit four sites in Daraa and Suwayda governorates…",
+   "countries": [
+    "JO",
+    "SY"
+   ],
+   "topics": [
+    "family",
+    "torture",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 11,
+   "firstSeen": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "c5cf9d8cab3b",

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T04:56:39.113Z",
+ "generatedAt": "2026-12-11T04:48:10.429Z",
  "sources": [
   {
    "id": "hrw",
@@ -10,7 +10,7 @@
    "feedUrl": null,
    "error": "https://www.hrw.org/index.xml: HTTP 404",
    "kept": 0,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
+   "checkedAt": "2026-12-11T04:48:10.429Z",
    "lastOk": null
   },
   {
@@ -22,8 +22,8 @@
    "feedUrl": "https://www.amnesty.org/en/feed/",
    "error": null,
    "kept": 3,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "ohchr",
@@ -34,7 +34,7 @@
    "feedUrl": null,
    "error": "https://www.ohchr.org/index.xml: HTTP 403",
    "kept": 0,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
+   "checkedAt": "2026-12-11T04:48:10.429Z",
    "lastOk": null
   },
   {
@@ -46,7 +46,7 @@
    "feedUrl": null,
    "error": "https://freedomhouse.org/index.xml: HTTP 404",
    "kept": 0,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
+   "checkedAt": "2026-12-11T04:48:10.429Z",
    "lastOk": null
   },
   {
@@ -58,7 +58,7 @@
    "feedUrl": null,
    "error": "https://www.frontlinedefenders.org/index.xml: HTTP 404",
    "kept": 0,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
+   "checkedAt": "2026-12-11T04:48:10.429Z",
    "lastOk": null
   },
   {
@@ -69,9 +69,9 @@
    "items": 15,
    "feedUrl": "https://www.accessnow.org/feed/",
    "error": null,
-   "kept": 2,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "kept": 3,
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "citizenlab",
@@ -82,8 +82,8 @@
    "feedUrl": "https://citizenlab.ca/feed/ , https://citizenlab.ca/feed",
    "error": null,
    "kept": 0,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "cpj",
@@ -93,9 +93,9 @@
    "items": 10,
    "feedUrl": "https://cpj.org/feed/",
    "error": null,
-   "kept": 2,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "kept": 3,
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "rsf",
@@ -106,7 +106,7 @@
    "feedUrl": null,
    "error": "https://rsf.org/index.xml: HTTP 404",
    "kept": 0,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
+   "checkedAt": "2026-12-11T04:48:10.429Z",
    "lastOk": null
   },
   {
@@ -118,7 +118,7 @@
    "feedUrl": null,
    "error": "https://www.fairtrials.org/index.xml: HTTP 403",
    "kept": 0,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
+   "checkedAt": "2026-12-11T04:48:10.429Z",
    "lastOk": null
   },
   {
@@ -130,8 +130,8 @@
    "feedUrl": "https://ilga.org/feed/",
    "error": null,
    "kept": 0,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "mrg",
@@ -142,7 +142,7 @@
    "feedUrl": null,
    "error": "https://minorityrights.org/index.xml: HTTP 403",
    "kept": 0,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
+   "checkedAt": "2026-12-11T04:48:10.429Z",
    "lastOk": null
   },
   {
@@ -154,8 +154,8 @@
    "feedUrl": "https://www.icj.org/feed/",
    "error": null,
    "kept": 1,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "fidh",
@@ -165,9 +165,9 @@
    "items": 10,
    "feedUrl": "https://www.fidh.org/spip.php?page=backend",
    "error": null,
-   "kept": 5,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "kept": 1,
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "reprieve",
@@ -178,8 +178,8 @@
    "feedUrl": "https://reprieve.org/feed/ , https://reprieve.org/feed",
    "error": null,
    "kept": 10,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "euromed",
@@ -190,7 +190,7 @@
    "feedUrl": null,
    "error": "no items at https://euromedmonitor.org/index.xml",
    "kept": 0,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
+   "checkedAt": "2026-12-11T04:48:10.429Z",
    "lastOk": null
   },
   {
@@ -202,8 +202,8 @@
    "feedUrl": "https://menarights.org/feed/",
    "error": null,
    "kept": 10,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "alkarama",
@@ -213,9 +213,9 @@
    "items": 10,
    "feedUrl": "https://www.alkarama.org/rss.xml",
    "error": null,
-   "kept": 8,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "kept": 9,
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "gc4hr",
@@ -226,8 +226,8 @@
    "feedUrl": "https://www.gc4hr.org/feed/",
    "error": null,
    "kept": 9,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "smex",
@@ -238,8 +238,8 @@
    "feedUrl": "https://smex.org/feed/",
    "error": null,
    "kept": 9,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "cihrs",
@@ -250,8 +250,8 @@
    "feedUrl": "https://cihrs.org/feed , https://cihrs.org/rss",
    "error": null,
    "kept": 8,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "eipr",
@@ -262,7 +262,7 @@
    "feedUrl": null,
    "error": "https://eipr.org/index.xml: HTTP 404",
    "kept": 0,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
+   "checkedAt": "2026-12-11T04:48:10.429Z",
    "lastOk": null
   },
   {
@@ -274,8 +274,8 @@
    "feedUrl": "https://egyptianfront.org/feed/",
    "error": null,
    "kept": 20,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "cfjustice",
@@ -285,9 +285,9 @@
    "items": 20,
    "feedUrl": "https://www.cfjustice.org/feed/",
    "error": null,
-   "kept": 14,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "kept": 13,
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "alqst",
@@ -296,9 +296,9 @@
    "ok": false,
    "items": 0,
    "feedUrl": null,
-   "error": "https://www.alqst.org/index.xml: HTTP 500",
+   "error": "no items at https://www.alqst.org/index.xml",
    "kept": 0,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
+   "checkedAt": "2026-12-11T04:48:10.429Z",
    "lastOk": null
   },
   {
@@ -310,8 +310,8 @@
    "feedUrl": "https://www.adhrb.org/feed/",
    "error": null,
    "kept": 10,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "bird",
@@ -322,8 +322,8 @@
    "feedUrl": "https://birdbh.org/feed/",
    "error": null,
    "kept": 10,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "snhr",
@@ -334,8 +334,8 @@
    "feedUrl": "https://snhr.org/feed/",
    "error": null,
    "kept": 12,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "stj",
@@ -346,8 +346,8 @@
    "feedUrl": "https://stj-sy.org/en/feed/ , https://stj-sy.org/en/feed/atom/",
    "error": null,
    "kept": 18,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "mwatana",
@@ -358,7 +358,7 @@
    "feedUrl": null,
    "error": "https://mwatana.org/index.xml: HTTP 404",
    "kept": 0,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
+   "checkedAt": "2026-12-11T04:48:10.429Z",
    "lastOk": null
   },
   {
@@ -370,8 +370,8 @@
    "feedUrl": "https://ftdes.net/en/feed/",
    "error": null,
    "kept": 6,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "legalagenda",
@@ -382,20 +382,20 @@
    "feedUrl": "https://legal-agenda.com/feed/ , https://legal-agenda.com/rss",
    "error": null,
    "kept": 76,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "gdelt",
    "name": "GDELT news monitor",
    "type": "gdelt",
    "ok": true,
-   "items": 0,
+   "items": 2,
    "feedUrl": "api.gdeltproject.org",
    "error": null,
    "kept": 0,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
-   "lastOk": "2026-12-10T04:56:39.113Z"
+   "checkedAt": "2026-12-11T04:48:10.429Z",
+   "lastOk": "2026-12-11T04:48:10.429Z"
   },
   {
    "id": "reliefweb",
@@ -407,7 +407,7 @@
    "error": "skipped: RELIEFWEB_APPNAME not set",
    "skipped": true,
    "kept": 0,
-   "checkedAt": "2026-12-10T04:56:39.113Z",
+   "checkedAt": "2026-12-11T04:48:10.429Z",
    "lastOk": null
   }
  ]
