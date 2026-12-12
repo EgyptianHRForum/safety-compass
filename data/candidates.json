@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T04:48:10.429Z",
+ "generatedAt": "2026-12-12T04:41:11.602Z",
  "items": [
   {
    "id": "add17876218a",
@@ -296,6 +296,60 @@
    "firstSeen": "2026-12-08T09:00:43.416Z"
   },
   {
+   "id": "75dcf925762d",
+   "title": "التقرير الأمميّ حول الحرب في لبنان (4): العقاب الجماعي والاضطهاد في حق الجماعة الشيعية في لبنان",
+   "url": "https://legal-agenda.com/%d8%a7%d9%84%d8%aa%d9%82%d8%b1%d9%8a%d8%b1-%d8%a7%d9%84%d8%a3%d9%85%d9%85%d9%8a%d9%91-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d8%ad%d8%b1%d8%a8-%d9%81%d9%8a-%d9%84%d8%a8%d9%86%d8%a7%d9%86-4-%d8%a7%d9%84/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-11T17:55:25.000Z",
+   "lang": "ar",
+   "summary": "أصدرت مفوّضية الأمم المتحدّة لحقوق الإنسان تقريرًا في 1 كانون الأوّل 2026 وجدت فيه أسبابًا معقولة للاعتقاد بأنّ إسرائيل ارتكبت جرائم حرب وجرائم ضدّ الإنسانية في لبنان بين آذار وحزيران 2026. ومن أخطر هذه الجرائم: استهداف المدنيين، من ضمنهم العاملين في مجال الصحافة والصحّة،…",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "topics": [
+    "deportation",
+    "detention",
+    "family",
+    "asylum",
+    "expression",
+    "torture",
+    "minorities",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 14,
+   "firstSeen": "2026-12-12T04:41:11.602Z"
+  },
+  {
+   "id": "94a16cbdc701",
+   "title": "التقرير الأمميّ حول الحرب في لبنان (3): محو الأسس التراثية والثقافية والدينية في جنوب لبنان",
+   "url": "https://legal-agenda.com/%d8%a7%d9%84%d8%aa%d9%82%d8%b1%d9%8a%d8%b1-%d8%a7%d9%84%d8%a3%d9%85%d9%85%d9%8a%d9%91-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d8%ad%d8%b1%d8%a8-%d9%81%d9%8a-%d9%84%d8%a8%d9%86%d8%a7%d9%86-3-%d9%85%d8%ad/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-11T08:39:22.000Z",
+   "lang": "ar",
+   "summary": "أصدرت مفوّضية الأمم المتحدّة لحقوق الإنسان تقريرًا في 1 كانون الأوّل 2026 وجدت فيه أسبابًا معقولة للاعتقاد بأنّ إسرائيل ارتكبت جرائم حرب وجرائم ضدّ الإنسانية في لبنان بين آذار وحزيران 2026. ومن أخطر هذه الجرائم: استهداف المدنيين، من ضمنهم العاملين في مجال الصحافة والصحّة،…",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "topics": [
+    "detention",
+    "family",
+    "asylum",
+    "expression",
+    "minorities",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 14,
+   "firstSeen": "2026-12-12T04:41:11.602Z"
+  },
+  {
    "id": "4d838e2bb471",
    "title": "Ambassadors of Conscience: Wesam Hamada, Al-Haq and through them Palestinian human rights groups, Francesca Albanese and Javier Bardem awarded Amnesty’s top honour",
    "url": "https://www.amnesty.org/en/latest/news/2026/12/ambassadors-conscience-wesam-hamada-al-haq-francesca-albanese-javier-bardem/",
@@ -369,6 +423,32 @@
    "tnr": true,
    "score": 14,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "740c375be84c",
+   "title": "Global Call in Solidarity with Egyptian Investigative Journalism Platform Matsadaash",
+   "url": "https://egyptianfront.org/2026/12/global-call-in-solidarity-with-egyptian-investigative-journalism-platform-matsadaash/",
+   "source": "egyptianfront",
+   "sourceName": "Egyptian Front for Human Rights",
+   "kind": "report",
+   "published": "2026-12-11T17:52:16.000Z",
+   "lang": "en",
+   "summary": "We, the undersigned civil society organizations and independent media outlets, join together to stand in a global call of solidarity with Egyptian investigative journalism platform Matsadaash following the referral of their entire newsroom to trial. On December 10, 2026, the…",
+   "countries": [
+    "EG",
+    "SY",
+    "US"
+   ],
+   "topics": [
+    "detention",
+    "online",
+    "asylum",
+    "expression",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 13,
+   "firstSeen": "2026-12-12T04:41:11.602Z"
   },
   {
    "id": "02634e32776f",
@@ -979,6 +1059,58 @@
    "tnr": true,
    "score": 12,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "2cf6c3b345e9",
+   "title": "نداء عالمي تضامنًا مع منصة التحقيقات الاستقصائية المصرية “متصدقش”",
+   "url": "https://legal-agenda.com/%d9%86%d8%af%d8%a7%d8%a1-%d8%b9%d8%a7%d9%84%d9%85%d9%8a-%d8%aa%d8%b6%d8%a7%d9%85%d9%86%d9%8b%d8%a7-%d9%85%d8%b9-%d9%85%d9%86%d8%b5%d8%a9-%d8%a7%d9%84%d8%aa%d8%ad%d9%82%d9%8a%d9%82%d8%a7%d8%aa-%d8%a7/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-11T14:14:54.000Z",
+   "lang": "ar",
+   "summary": "أصدر عدد من منظمات المجتمع المدني والمنصات الإعلامية العربية والعالمية المستقلّة بينها “المفكرة القانونية” نداء عالميًا تضامنيًا مع منصّة “متصدقش” المصرية إثر إحالة هيئة تحريرها إلى المحاكمة، في ما يلي نصّه: نحن، منظمات المجتمع المدني والمنابر الإعلامية المستقلة الموقعة أدناه،…",
+   "countries": [
+    "EG",
+    "LB",
+    "SY"
+   ],
+   "topics": [
+    "detention",
+    "family",
+    "asylum",
+    "expression",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 11,
+   "firstSeen": "2026-12-12T04:41:11.602Z"
+  },
+  {
+   "id": "62d62f97423a",
+   "title": "الملعب الأولمبي بالمنزه: فنّ الإخفاق في الإنجاز",
+   "url": "https://legal-agenda.com/%d8%a7%d9%84%d9%85%d9%84%d8%b9%d8%a8-%d8%a7%d9%84%d8%a3%d9%88%d9%84%d9%85%d8%a8%d9%8a-%d8%a8%d8%a7%d9%84%d9%85%d9%86%d8%b2%d9%87-%d9%81%d9%86%d9%91-%d8%a7%d9%84%d8%a5%d8%ae%d9%81%d8%a7%d9%82-%d9%81/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-11T07:26:45.000Z",
+   "lang": "ar",
+   "summary": "بَعد قرابة ثمانيَ سَنوَات من الإعلان عن مشروع تهيئة الملعب الأولمبي بالمنزه يبدو أن الفرج قريبًا، إذ أعلنت وزارة التجهيز والإسكان توقيع عقد تجاري مع شركتين صينيتين في 29 أكتوبر 2026 للتكفّل بإعادة بناء أحد أهم الملاعب في تاريخ الرياضة التونسية، ومؤخرا أعلنت وزارة الخارجية…",
+   "countries": [
+    "FR",
+    "LB",
+    "TN"
+   ],
+   "topics": [
+    "detention",
+    "asylum",
+    "expression",
+    "minorities",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 11,
+   "firstSeen": "2026-12-12T04:41:11.602Z"
   },
   {
    "id": "02982d0fa2f9",
@@ -1668,6 +1800,28 @@
    "tnr": true,
    "score": 9,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "e1a4f81b3957",
+   "title": "Israel/OPT: States must pressure newly formed Israeli government to end state-driven settler violence and impunity",
+   "url": "https://www.amnesty.org/en/latest/news/2026/12/states-must-pressure-newly-formed-israeli-government-to-end-state-driven-settler-violence/",
+   "source": "amnesty",
+   "sourceName": "Amnesty International",
+   "kind": "report",
+   "published": "2026-12-11T05:00:00.000Z",
+   "lang": "en",
+   "summary": "The international community must pressure the newly formed Israeli government, which was announced yesterday, to immediately dismantle and suspend the state funding, arming, and political and logistical support driving settler violence and maintaining and entrenching Israel’s…",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "topics": [
+    "detention",
+    "expression"
+   ],
+   "tnr": true,
+   "score": 8,
+   "firstSeen": "2026-12-12T04:41:11.602Z"
   },
   {
    "id": "ff012ac67d10",
