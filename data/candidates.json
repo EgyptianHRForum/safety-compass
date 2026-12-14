@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T04:58:57.981Z",
+ "generatedAt": "2026-12-14T04:57:35.023Z",
  "items": [
   {
    "id": "add17876218a",
@@ -123,6 +123,34 @@
    "tnr": true,
    "score": 17,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "8e1e7e3157db",
+   "title": "قضية “الإحالة إلى المجلس العدليّ” وأبعادها: منطق الجريمة والعقاب وغياب الأفق السياسيّ",
+   "url": "https://legal-agenda.com/%d9%82%d8%b6%d9%8a%d8%a9-%d8%a7%d9%84%d8%a5%d8%ad%d8%a7%d9%84%d8%a9-%d8%a5%d9%84%d9%89-%d8%a7%d9%84%d9%85%d8%ac%d9%84%d8%b3-%d8%a7%d9%84%d8%b9%d8%af%d9%84%d9%8a%d9%91-%d9%88%d8%a3%d8%a8%d8%b9/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-13T14:30:07.000Z",
+   "lang": "ar",
+   "summary": "تمّ ضبط شاحنة تقلّ كمية كبيرة من المتفجرات من مادّة الـC4 و توقيف شخصيْن كانا على متنها في منطقة ضهر البيدر في تاريخ 5/10/2026؛ وقد أقرّ الحزب على لسان أحد نوّابه حسن فضل الله لاحقا بأنها تعود له. وبعد أسبوعٍ تمامًا، عثرت القوى الأمنية على كميّات من المادة ذاتها محمّلة على ظهر…",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "topics": [
+    "deportation",
+    "detention",
+    "family",
+    "asylum",
+    "torture",
+    "minorities",
+    "defenders",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 16,
+   "firstSeen": "2026-12-14T04:57:35.023Z"
   },
   {
    "id": "be44f818f295",
@@ -328,6 +356,35 @@
    "tnr": true,
    "score": 15,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "81e288dbe125",
+   "title": "حوارات بين الأجيال حول المسار “الديمقراطي” في تونس (3): الانخراط في النشاط الإعلامي: وظيفة أم مهمة؟",
+   "url": "https://legal-agenda.com/%d8%ad%d9%88%d8%a7%d8%b1%d8%a7%d8%aa-%d8%a8%d9%8a%d9%86-%d8%a7%d9%84%d8%a3%d8%ac%d9%8a%d8%a7%d9%84-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d9%85%d8%b3%d8%a7%d8%b1-%d8%a7%d9%84%d8%af%d9%8a%d9%85%d9%82-2/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-13T10:05:09.000Z",
+   "lang": "ar",
+   "summary": "مُهدى إلى محمد اليوسفي جاءت فكرة “حوارات بين الأجيال حول المسار الديمقراطي” في سياق تونسي يتّسم بانزلاق نحو الاستبداد، وأزمة متعدّدة الأبعاد. وتهدف إلى إعادة إحياء مساحات للحوار متعددة التخصصات والأجيال، من خلال جمع مجموعة متنوعة من الفاعلين لتبادل الخبرات المكتسبة ومقارنة…",
+   "countries": [
+    "FR",
+    "LB",
+    "TN"
+   ],
+   "topics": [
+    "deportation",
+    "detention",
+    "online",
+    "family",
+    "asylum",
+    "expression",
+    "minorities",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 14,
+   "firstSeen": "2026-12-14T04:57:35.023Z"
   },
   {
    "id": "75dcf925762d",
@@ -780,6 +837,28 @@
    "firstSeen": "2026-12-08T09:00:43.416Z"
   },
   {
+   "id": "5187dab8d747",
+   "title": "Libya: Committee for Justice Documents the Arrest and Alleged Torture of the Coordinator of the Misrata Teachers’ Movement and Calls for Accountability and Guarantees for His Safety",
+   "url": "https://www.cfjustice.org/libya-committee-for-justice-documents-the-arrest-and-alleged-torture-of-the-coordinator-of-the-misrata-teachers-movement-and-calls-for-accountability-and-guarantees-for-his-safety/",
+   "source": "cfjustice",
+   "sourceName": "Committee for Justice",
+   "kind": "report",
+   "published": "2026-12-13T17:35:02.000Z",
+   "lang": "en",
+   "summary": "The Committee for Justice (CFJ) has documented the arrest of Najib Bashir Abu Sneina, Coordinator of the Misrata Teachers’ Movement, […] The post Libya: Committee for Justice Documents the Arrest and Alleged Torture of the Coordinator of the Misrata Teachers’ Movement and Calls…",
+   "countries": [
+    "EG",
+    "LY"
+   ],
+   "topics": [
+    "detention",
+    "torture"
+   ],
+   "tnr": true,
+   "score": 12,
+   "firstSeen": "2026-12-14T04:57:35.023Z"
+  },
+  {
    "id": "7fbe4b23606a",
    "title": "التقرير الأمميّ حول الحرب في لبنان (5): احتلال إسرائيلي غير مشروع في جنوب لبنان",
    "url": "https://legal-agenda.com/%d8%a7%d9%84%d8%aa%d9%82%d8%b1%d9%8a%d8%b1-%d8%a7%d9%84%d8%a3%d9%85%d9%85%d9%8a%d9%91-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d8%ad%d8%b1%d8%a8-%d9%81%d9%8a-%d9%84%d8%a8%d9%86%d8%a7%d9%86-5-%d8%a5%d8%ad/",
@@ -1119,6 +1198,30 @@
    "tnr": true,
    "score": 12,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "4b1c43d2410c",
+   "title": "Global: Amnesty exposes US and UK firms for fuelling spyware supply chains tied to human rights abuses",
+   "url": "https://www.amnesty.org/en/latest/news/2026/12/spyware-supply-chain-abuses/",
+   "source": "amnesty",
+   "sourceName": "Amnesty International",
+   "kind": "report",
+   "published": "2026-12-14T04:43:54.000Z",
+   "lang": "en",
+   "summary": "An Amnesty International investigation produced in partnership with Lighthouse Reports , Inside Story , Haaretz and Mother Jones reveals how US and UK companies involved in the supply chain for commercial spyware are linked to unlawful surveillance, and therefore, significant…",
+   "countries": [
+    "EG",
+    "EL",
+    "UK"
+   ],
+   "topics": [
+    "surveillance",
+    "expression",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 11,
+   "firstSeen": "2026-12-14T04:57:35.023Z"
   },
   {
    "id": "2cf6c3b345e9",
