@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T04:57:35.023Z",
+ "generatedAt": "2026-12-15T04:46:12.052Z",
  "items": [
   {
    "id": "add17876218a",
@@ -125,6 +125,68 @@
    "firstSeen": "2026-12-08T09:00:43.416Z"
   },
   {
+   "id": "017bbe305fdb",
+   "title": "التقرير الأمميّ حول الحرب في لبنان (6): الإخفاء القسري للأسرى والمختطفين يرقى إلى جريمة ضد الإنسانية",
+   "url": "https://legal-agenda.com/%d8%a7%d9%84%d8%aa%d9%82%d8%b1%d9%8a%d8%b1-%d8%a7%d9%84%d8%a3%d9%85%d9%85%d9%8a%d9%91-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d8%ad%d8%b1%d8%a8-%d9%81%d9%8a-%d9%84%d8%a8%d9%86%d8%a7%d9%86-6-%d8%a7%d9%84/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-14T11:06:30.000Z",
+   "lang": "ar",
+   "summary": "أصدرت مفوّضية الأمم المتحدّة لحقوق الإنسان تقريرًا في 1 كانون الأوّل 2026 وجدت فيه أسبابًا معقولة للاعتقاد بأنّ إسرائيل ارتكبت جرائم حرب وجرائم ضدّ الإنسانية في لبنان بين آذار وحزيران 2026. ومن أخطر هذه الجرائم: استهداف المدنيين، من ضمنهم العاملين في مجال الصحافة والصحّة،…",
+   "countries": [
+    "IL",
+    "LB",
+    "PS",
+    "SY"
+   ],
+   "topics": [
+    "deportation",
+    "detention",
+    "family",
+    "expression",
+    "torture",
+    "minorities",
+    "defenders",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 16,
+   "firstSeen": "2026-12-15T04:46:12.052Z"
+  },
+  {
+   "id": "c810db6ad40f",
+   "title": "The Case of AbdulAziz AbdulRedha: An Example of Escalating Political Repression and Restrictions on Civil Liberties in Bahrain",
+   "url": "https://www.adhrb.org/2026/12/the-case-of-abdulaziz-abdulredha-an-example-of-escalating-political-repression-and-restrictions-on-civil-liberties-in-bahrain/",
+   "source": "adhrb",
+   "sourceName": "ADHRB",
+   "kind": "report",
+   "published": "2026-12-14T10:30:34.000Z",
+   "lang": "en",
+   "summary": "The case of Bahraini political prisoner AbdulAziz AbdulRedha Isa is a clear example of the continued grave human rights violations in Bahrain since the peaceful pro-democracy movement of 2011, and exposes how the system of repression and impunity continues to this day. Since…",
+   "countries": [
+    "BH",
+    "IR",
+    "PS",
+    "US"
+   ],
+   "topics": [
+    "deportation",
+    "detention",
+    "surveillance",
+    "family",
+    "asylum",
+    "expression",
+    "torture",
+    "minorities",
+    "defenders",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 16,
+   "firstSeen": "2026-12-15T04:46:12.052Z"
+  },
+  {
    "id": "8e1e7e3157db",
    "title": "قضية “الإحالة إلى المجلس العدليّ” وأبعادها: منطق الجريمة والعقاب وغياب الأفق السياسيّ",
    "url": "https://legal-agenda.com/%d9%82%d8%b6%d9%8a%d8%a9-%d8%a7%d9%84%d8%a5%d8%ad%d8%a7%d9%84%d8%a9-%d8%a5%d9%84%d9%89-%d8%a7%d9%84%d9%85%d8%ac%d9%84%d8%b3-%d8%a7%d9%84%d8%b9%d8%af%d9%84%d9%8a%d9%91-%d9%88%d8%a3%d8%a8%d8%b9/",
@@ -133,7 +195,7 @@
    "kind": "report",
    "published": "2026-12-13T14:30:07.000Z",
    "lang": "ar",
-   "summary": "تمّ ضبط شاحنة تقلّ كمية كبيرة من المتفجرات من مادّة الـC4 و توقيف شخصيْن كانا على متنها في منطقة ضهر البيدر في تاريخ 5/10/2026؛ وقد أقرّ الحزب على لسان أحد نوّابه حسن فضل الله لاحقا بأنها تعود له. وبعد أسبوعٍ تمامًا، عثرت القوى الأمنية على كميّات من المادة ذاتها محمّلة على ظهر…",
+   "summary": "تم تعديل هذا المقال في 14/12/2026 في إثر توضيحات وردتْنا من وزارة العدل بما يتصل بتحديد موعد انعقاد جلسة مجلس الوزراء والإجراءات المعتمدة في هذه القضية في إطار تعيين المحقق العدلي (المحرّر). تمّ ضبط شاحنة تقلّ كمية كبيرة من المتفجرات من مادّة الـC4 و توقيف شخصيْن كانا على متنها…",
    "countries": [
     "IL",
     "LB"
@@ -356,6 +418,32 @@
    "tnr": true,
    "score": 15,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "03224acf3d79",
+   "title": "حوارات بين الأجيال حول المسار “الديمقراطي” في تونس (4): كيف ينظر المجتمع المدني لتجربته (2011-2026) ؟",
+   "url": "https://legal-agenda.com/%d8%ad%d9%88%d8%a7%d8%b1%d8%a7%d8%aa-%d8%a8%d9%8a%d9%86-%d8%a7%d9%84%d8%a3%d8%ac%d9%8a%d8%a7%d9%84-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d9%85%d8%b3%d8%a7%d8%b1-%d8%a7%d9%84%d8%af%d9%8a%d9%85%d9%82-3/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-14T08:53:52.000Z",
+   "lang": "ar",
+   "summary": "جاءت فكرة “حوارات بين الأجيال حول المسار الديمقراطي” في سياق تونسي يتّسم بانزلاق نحو الاستبداد، وأزمة متعدّدة الأبعاد. وتهدف إلى إعادة إحياء مساحات للحوار متعددة التخصصات والأجيال، من خلال جمع مجموعة متنوعة من الفاعلين لتبادل الخبرات المكتسبة ومقارنة الرؤى بشكل بنّاء حول…",
+   "countries": [
+    "LB",
+    "TN"
+   ],
+   "topics": [
+    "deportation",
+    "family",
+    "asylum",
+    "expression",
+    "minorities",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 14,
+   "firstSeen": "2026-12-15T04:46:12.052Z"
   },
   {
    "id": "81e288dbe125",
@@ -1552,6 +1640,28 @@
    "firstSeen": "2026-12-08T09:00:43.416Z"
   },
   {
+   "id": "bcaede422d3a",
+   "title": "Right-wing Israeli protesters assault, kick journalists as new government voted in",
+   "url": "https://cpj.org/2026/12/right-wing-israeli-protesters-assault-kick-journalists-as-new-government-voted-in/",
+   "source": "cpj",
+   "sourceName": "Committee to Protect Journalists",
+   "kind": "report",
+   "published": "2026-12-14T15:03:20.000Z",
+   "lang": "en",
+   "summary": "Beirut, December 14, 2026 – The Committee to Protect Journalists is alarmed by the repeated attacks on the press by right-wing Israeli protesters during and after the parliamentary vote on Israel’s new government. On December 10, 2026, Israeli protesters in Jerusalem obstructed…",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "topics": [
+    "detention",
+    "expression"
+   ],
+   "tnr": true,
+   "score": 10,
+   "firstSeen": "2026-12-15T04:46:12.052Z"
+  },
+  {
    "id": "00028b916e3d",
    "title": "Building a National Archival System in Syria after the Fall of the Assad Regime",
    "url": "https://snhr.org/blog/2026/12/06/building-a-national-archival-system-in-syria-after-the-fall-of-the-assad-regime/",
@@ -1739,6 +1849,32 @@
    "tnr": true,
    "score": 10,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "284dc89cc2d9",
+   "title": "البلدات الحدودية في محاربة المحو والتهجير الدائم: حماية الأراضي وملكيتها أساس لمقاومة الاحتلال وتمكين العودة",
+   "url": "https://legal-agenda.com/%d8%a7%d9%84%d8%a8%d9%84%d8%af%d8%a7%d8%aa-%d8%a7%d9%84%d8%ad%d8%af%d9%88%d8%af%d9%8a%d8%a9-%d9%81%d9%8a-%d9%85%d8%ad%d8%a7%d8%b1%d8%a8%d8%a9-%d8%a7%d9%84%d9%85%d8%ad%d9%88-%d9%88%d8%a7%d9%84%d8%aa/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-14T09:44:17.000Z",
+   "lang": "ar",
+   "summary": "نشر القانون في الجريدة الرسمية بتاريخ 30/11/2026 تعليق مشترك مع استديو أشغال عامة خلال الجلسة النيابية المنعقدة في 12 تشرين الثاني 2026، أقر مجلس النواب مشروع القانون المحال في تاريخ 10/9/2026 من الحكومة بمنع التصرف والبيوعات العقارية في المناطق الجنوبية التي يحتلها الجيش…",
+   "countries": [
+    "IL",
+    "LB",
+    "PS",
+    "TR",
+    "US"
+   ],
+   "topics": [
+    "family",
+    "asylum",
+    "minorities"
+   ],
+   "tnr": true,
+   "score": 9,
+   "firstSeen": "2026-12-15T04:46:12.052Z"
   },
   {
    "id": "abb4f7db4f59",
