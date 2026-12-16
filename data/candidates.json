@@ -1,6 +1,35 @@
 {
- "generatedAt": "2026-12-15T04:46:12.052Z",
+ "generatedAt": "2026-12-16T03:51:03.418Z",
  "items": [
+  {
+   "id": "268845369c93",
+   "title": "Lebanon must halt extradition of Bahraini activist at risk of torture",
+   "url": "https://birdbh.org/2026/12/lebanon-must-halt-extradition-of-bahraini-activist-at-risk-of-torture/",
+   "source": "bird",
+   "sourceName": "Bahrain Institute for Rights and Democracy",
+   "kind": "report",
+   "published": "2026-12-15T12:32:08.000Z",
+   "lang": "en",
+   "summary": "London, 15 December 2026: Lebanon must stop the threatened extradition of Jaafar Ahmed Abdullah Salman to Bahrain and allow him to return safely to Iraq, the Bahrain Institute for Rights and Democracy (BIRD) and International Human Rights Advisors LLP said today. The…",
+   "countries": [
+    "BH",
+    "IQ",
+    "LB"
+   ],
+   "topics": [
+    "tnr",
+    "deportation",
+    "detention",
+    "family",
+    "expression",
+    "torture",
+    "minorities",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 20,
+   "firstSeen": "2026-12-16T03:51:03.418Z"
+  },
   {
    "id": "add17876218a",
    "title": "Bahrain Sentences 64 Defendants to Life Imprisonment and Five to 15 Years in Mass Trial of Shia Clerics Amid Allegations of Torture and Coerced Confessions",
@@ -26,6 +55,44 @@
    "tnr": true,
    "score": 18,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "be6713606b0d",
+   "title": "Stories of humanity that brought hope in 2026",
+   "url": "https://www.amnesty.org/en/latest/impact/2026/12/stories-of-humanity-that-brought-hope-in-2026/",
+   "source": "amnesty",
+   "sourceName": "Amnesty International",
+   "kind": "report",
+   "published": "2026-12-15T16:35:37.000Z",
+   "lang": "en",
+   "summary": "Although human rights are under threat from the global rise of authoritarian practices, there’s still plenty to be hopeful about. Earlier this year, Amnesty International published 31 wins for human rights and, against a backdrop of darkness, campaigners, activists and…",
+   "countries": [
+    "FR",
+    "IL",
+    "LB",
+    "PS",
+    "SA",
+    "SD",
+    "SE",
+    "UK",
+    "US"
+   ],
+   "topics": [
+    "tnr",
+    "deportation",
+    "detention",
+    "surveillance",
+    "asylum",
+    "expression",
+    "torture",
+    "lgbtq",
+    "minorities",
+    "defenders",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 17,
+   "firstSeen": "2026-12-16T03:51:03.418Z"
   },
   {
    "id": "e2eec0750b79",
@@ -270,6 +337,35 @@
    "tnr": true,
    "score": 16,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "c534bc451844",
+   "title": "حوارات بين الأجيال حول المسار “الديمقراطي” في تونس (5): النشاط النسوي في عصر الخطاب المعادي للجندر وللمساواة بين الجنسين",
+   "url": "https://legal-agenda.com/%d8%ad%d9%88%d8%a7%d8%b1%d8%a7%d8%aa-%d8%a8%d9%8a%d9%86-%d8%a7%d9%84%d8%a3%d8%ac%d9%8a%d8%a7%d9%84-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d9%85%d8%b3%d8%a7%d8%b1-%d8%a7%d9%84%d8%af%d9%8a%d9%85%d9%82-4/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-15T11:13:06.000Z",
+   "lang": "ar",
+   "summary": "مهدى إلى أحلام بالحاج الحاضرة بيننا دائما… جاءت فكرة “حوارات بين الأجيال حول المسار الديمقراطي” في سياق تونسي يتّسم بانزلاق نحو الاستبداد، وأزمة متعدّدة الأبعاد. وتهدف إلى إعادة إحياء مساحات للحوار متعددة التخصصات والأجيال، من خلال جمع مجموعة متنوعة من الفاعلين لتبادل الخبرات…",
+   "countries": [
+    "LB",
+    "TN"
+   ],
+   "topics": [
+    "deportation",
+    "detention",
+    "surveillance",
+    "family",
+    "expression",
+    "lgbtq",
+    "minorities",
+    "defenders",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 15,
+   "firstSeen": "2026-12-16T03:51:03.418Z"
   },
   {
    "id": "a5d20737ab1a",
@@ -602,6 +698,32 @@
    "tnr": true,
    "score": 14,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "d1e5f44b4853",
+   "title": "Global Call in Solidarity with Egyptian Investigative Journalism Platform Matsadaash",
+   "url": "https://stj-sy.org/en/global-call-in-solidarity-with-egyptian-investigative-journalism-platform-matsadaash/",
+   "source": "stj",
+   "sourceName": "Syrians for Truth and Justice",
+   "kind": "report",
+   "published": "2026-12-15T13:59:38.000Z",
+   "lang": "en",
+   "summary": "We, the undersigned civil society organizations and independent media outlets, join together to stand in a global call of solidarity with Egyptian investigative journalism platform Matsadaash following the referral of their entire newsroom to trial. On December 10, 2026, the…",
+   "countries": [
+    "EG",
+    "SY",
+    "US"
+   ],
+   "topics": [
+    "detention",
+    "online",
+    "asylum",
+    "expression",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 13,
+   "firstSeen": "2026-12-16T03:51:03.418Z"
   },
   {
    "id": "740c375be84c",
@@ -1288,6 +1410,31 @@
    "firstSeen": "2026-12-08T09:00:43.416Z"
   },
   {
+   "id": "931e1bfc8799",
+   "title": "التقرير الأمميّ حول الحرب في لبنان (7): استهداف الصحافيين يرقى إلى جريمة القتل العمد",
+   "url": "https://legal-agenda.com/%d8%a7%d9%84%d8%aa%d9%82%d8%b1%d9%8a%d8%b1-%d8%a7%d9%84%d8%a3%d9%85%d9%85%d9%8a%d9%91-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d8%ad%d8%b1%d8%a8-%d9%81%d9%8a-%d9%84%d8%a8%d9%86%d8%a7%d9%86-7-%d8%a7%d8%b3/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-15T10:39:49.000Z",
+   "lang": "ar",
+   "summary": "أصدرت مفوّضية الأمم المتحدّة لحقوق الإنسان تقريرًا في 1 كانون الأوّل 2026 وجدت فيه أسبابًا معقولة للاعتقاد بأنّ إسرائيل ارتكبت جرائم حرب وجرائم ضدّ الإنسانية في لبنان بين آذار وحزيران 2026. ومن أخطر هذه الجرائم: استهداف المدنيين، من ضمنهم العاملين في مجال الصحافة والصحّة،…",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "topics": [
+    "surveillance",
+    "family",
+    "expression",
+    "torture",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 11,
+   "firstSeen": "2026-12-16T03:51:03.418Z"
+  },
+  {
    "id": "4b1c43d2410c",
    "title": "Global: Amnesty exposes US and UK firms for fuelling spyware supply chains tied to human rights abuses",
    "url": "https://www.amnesty.org/en/latest/news/2026/12/spyware-supply-chain-abuses/",
@@ -1851,6 +1998,27 @@
    "firstSeen": "2026-12-08T09:00:43.416Z"
   },
   {
+   "id": "62284e7be81f",
+   "title": "Sudan: Committee for Justice Documents Deteriorating Health Condition of a Doctor Detained by the Rapid Support Forces in El Fasher and Calls for His Release",
+   "url": "https://www.cfjustice.org/sudan-committee-for-justice-documents-deteriorating-health-condition-of-a-doctor-detained-by-the-rapid-support-forces-in-el-fasher-and-calls-for-his-release/",
+   "source": "cfjustice",
+   "sourceName": "Committee for Justice",
+   "kind": "report",
+   "published": "2026-12-15T15:07:13.000Z",
+   "lang": "en",
+   "summary": "The Committee for Justice (CFJ) has documented growing concerns regarding the health condition of Dr. Nabil Adam Makki, who has […] The post Sudan: Committee for Justice Documents Deteriorating Health Condition of a Doctor Detained by the Rapid Support Forces in El Fasher and…",
+   "countries": [
+    "EG",
+    "SD"
+   ],
+   "topics": [
+    "detention"
+   ],
+   "tnr": true,
+   "score": 9,
+   "firstSeen": "2026-12-16T03:51:03.418Z"
+  },
+  {
    "id": "284dc89cc2d9",
    "title": "البلدات الحدودية في محاربة المحو والتهجير الدائم: حماية الأراضي وملكيتها أساس لمقاومة الاحتلال وتمكين العودة",
    "url": "https://legal-agenda.com/%d8%a7%d9%84%d8%a8%d9%84%d8%af%d8%a7%d8%aa-%d8%a7%d9%84%d8%ad%d8%af%d9%88%d8%af%d9%8a%d8%a9-%d9%81%d9%8a-%d9%85%d8%ad%d8%a7%d8%b1%d8%a8%d8%a9-%d8%a7%d9%84%d9%85%d8%ad%d9%88-%d9%88%d8%a7%d9%84%d8%aa/",
@@ -2099,6 +2267,28 @@
    "tnr": true,
    "score": 9,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "ec0639451aae",
+   "title": "SNHR Participates in a Side Event on the Margins of the Assembly of States Parties to the Rome Statute of the International Criminal Court",
+   "url": "https://snhr.org/blog/2026/12/15/snhr-participates-in-a-side-event-on-the-margins-of-the-assembly-of-states-parties-to-the-rome-statute-of-the-international-criminal-court/",
+   "source": "snhr",
+   "sourceName": "Syrian Network for Human Rights",
+   "kind": "report",
+   "published": "2026-12-15T09:07:48.000Z",
+   "lang": "en",
+   "summary": "Available in: English العربية Damascus – December 15, 2026 On December 4, 2026, Mr. Fadel Abdulghany, Executive Director of the Syrian Network for Human Rights (SNHR), participated in an event held on the margins of the Assembly of States Parties to the Rome Statute of the…",
+   "countries": [
+    "NL",
+    "SY"
+   ],
+   "topics": [
+    "detention",
+    "torture"
+   ],
+   "tnr": true,
+   "score": 8,
+   "firstSeen": "2026-12-16T03:51:03.418Z"
   },
   {
    "id": "e1a4f81b3957",
