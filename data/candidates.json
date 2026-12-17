@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T03:51:03.418Z",
+ "generatedAt": "2026-12-17T03:48:54.184Z",
  "items": [
   {
    "id": "268845369c93",
@@ -339,6 +339,60 @@
    "firstSeen": "2026-12-08T09:00:43.416Z"
   },
   {
+   "id": "bddb4db47365",
+   "title": "دعوى تعسّفية لإسكات المدافعين عن المودعين: المحكمة النقابية توقف الملاحقة بحق المحامي فؤاد دبس",
+   "url": "https://legal-agenda.com/%d8%af%d8%b9%d9%88%d9%89-%d8%aa%d8%b9%d8%b3%d9%91%d9%81%d9%8a%d8%a9-%d9%84%d8%a5%d8%b3%d9%83%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%af%d8%a7%d9%81%d8%b9%d9%8a%d9%86-%d8%b9%d9%86-%d8%a7%d9%84%d9%85%d9%88/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-16T15:37:34.000Z",
+   "lang": "ar",
+   "summary": "عند الساعة العاشرة صباح يوم الثلاثاء في 8 كانون الأوّل 2026، مثل المحامي والعضو المؤسّس في رابطة المودعين فؤاد دبس أمام المحامية العامة الاستئنافية في بيروت، القاضية كارمن غالب، في جلسة استجواب استمرّت حوالي الساعة، بينما تجمّع عدد من المحامين والناشطين أمام قصر عدل بيروت…",
+   "countries": [
+    "LB",
+    "US"
+   ],
+   "topics": [
+    "detention",
+    "surveillance",
+    "online",
+    "family",
+    "asylum",
+    "expression",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 15,
+   "firstSeen": "2026-12-17T03:48:54.184Z"
+  },
+  {
+   "id": "41144ca108c6",
+   "title": "Number of jailed journalists climbs to 341 in 2026, the majority on anti-state charges",
+   "url": "https://cpj.org/2026/12/number-of-jailed-journalists-climbs-to-341-in-2026-the-majority-on-anti-state-charges/",
+   "source": "cpj",
+   "sourceName": "Committee to Protect Journalists",
+   "kind": "report",
+   "published": "2026-12-16T09:00:00.000Z",
+   "lang": "en",
+   "summary": "Wave of global arrests persists as authorities exploit security laws to silence the press New York, December 16, 2026—More than 300 journalists were behind bars at year-end for the sixth consecutive year, according to a new report from the Committee to Protect Journalists…",
+   "countries": [
+    "EG",
+    "IL",
+    "IR",
+    "PS"
+   ],
+   "topics": [
+    "detention",
+    "online",
+    "family",
+    "expression",
+    "torture"
+   ],
+   "tnr": true,
+   "score": 15,
+   "firstSeen": "2026-12-17T03:48:54.184Z"
+  },
+  {
    "id": "c534bc451844",
    "title": "حوارات بين الأجيال حول المسار “الديمقراطي” في تونس (5): النشاط النسوي في عصر الخطاب المعادي للجندر وللمساواة بين الجنسين",
    "url": "https://legal-agenda.com/%d8%ad%d9%88%d8%a7%d8%b1%d8%a7%d8%aa-%d8%a8%d9%8a%d9%86-%d8%a7%d9%84%d8%a3%d8%ac%d9%8a%d8%a7%d9%84-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d9%85%d8%b3%d8%a7%d8%b1-%d8%a7%d9%84%d8%af%d9%8a%d9%85%d9%82-4/",
@@ -514,6 +568,33 @@
    "tnr": true,
    "score": 15,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "92e2c77a872c",
+   "title": "التقرير الأمميّ حول الحرب في لبنان (8): القتل العمد للفرق الصحّية جريمة ضدّ الإنسانية",
+   "url": "https://legal-agenda.com/%d8%a7%d9%84%d8%aa%d9%82%d8%b1%d9%8a%d8%b1-%d8%a7%d9%84%d8%a3%d9%85%d9%85%d9%8a%d9%91-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d8%ad%d8%b1%d8%a8-%d9%81%d9%8a-%d9%84%d8%a8%d9%86%d8%a7%d9%86-8-%d8%a7%d9%84/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-16T08:41:54.000Z",
+   "lang": "ar",
+   "summary": "أصدرت مفوّضية الأمم المتحدّة لحقوق الإنسان تقريرًا في 1 كانون الأوّل 2026 وجدت فيه أسبابًا معقولة للاعتقاد بأنّ إسرائيل ارتكبت جرائم حرب وجرائم ضدّ الإنسانية في لبنان بين آذار وحزيران 2026. ومن أخطر هذه الجرائم: استهداف المدنيين، من ضمنهم العاملين في مجال الصحافة والصحّة،…",
+   "countries": [
+    "IL",
+    "LB",
+    "SY"
+   ],
+   "topics": [
+    "surveillance",
+    "family",
+    "expression",
+    "minorities",
+    "defenders",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 14,
+   "firstSeen": "2026-12-17T03:48:54.184Z"
   },
   {
    "id": "03224acf3d79",
@@ -1047,6 +1128,28 @@
    "firstSeen": "2026-12-08T09:00:43.416Z"
   },
   {
+   "id": "6af3c4df8936",
+   "title": "Sudan: Committee for Justice Documents the Continued Detention of a Volunteer Doctor in Kassala and the Arrest of a Defense Witness and Family Members",
+   "url": "https://www.cfjustice.org/sudan-committee-for-justice-documents-the-continued-detention-of-a-volunteer-doctor-in-kassala-and-the-arrest-of-a-defense-witness-and-family-members/",
+   "source": "cfjustice",
+   "sourceName": "Committee for Justice",
+   "kind": "report",
+   "published": "2026-12-16T21:06:52.000Z",
+   "lang": "en",
+   "summary": "The Committee for Justice (CFJ) has documented the continued detention of volunteer physician Dr. Youssef (“Rizqi”) by the Security Cell […] The post Sudan: Committee for Justice Documents the Continued Detention of a Volunteer Doctor in Kassala and the Arrest of a Defense…",
+   "countries": [
+    "EG",
+    "SD"
+   ],
+   "topics": [
+    "detention",
+    "family"
+   ],
+   "tnr": true,
+   "score": 12,
+   "firstSeen": "2026-12-17T03:48:54.184Z"
+  },
+  {
    "id": "5187dab8d747",
    "title": "Libya: Committee for Justice Documents the Arrest and Alleged Torture of the Coordinator of the Misrata Teachers’ Movement and Calls for Accountability and Guarantees for His Safety",
    "url": "https://www.cfjustice.org/libya-committee-for-justice-documents-the-arrest-and-alleged-torture-of-the-coordinator-of-the-misrata-teachers-movement-and-calls-for-accountability-and-guarantees-for-his-safety/",
@@ -1408,6 +1511,31 @@
    "tnr": true,
    "score": 12,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "248df0d710ce",
+   "title": "حوارات بين الأجيال حول المسار “الديمقراطي” في تونس (6): القانون على مرآة الفن",
+   "url": "https://legal-agenda.com/%d8%ad%d9%88%d8%a7%d8%b1%d8%a7%d8%aa-%d8%a8%d9%8a%d9%86-%d8%a7%d9%84%d8%a3%d8%ac%d9%8a%d8%a7%d9%84-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d9%85%d8%b3%d8%a7%d8%b1-%d8%a7%d9%84%d8%af%d9%8a%d9%85%d9%82-5/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-16T10:30:52.000Z",
+   "lang": "ar",
+   "summary": "جاءت فكرة “حوارات بين الأجيال حول المسار الديمقراطي” في سياق تونسي يتّسم بانزلاق نحو الاستبداد، وأزمة متعدّدة الأبعاد. وتهدف إلى إعادة إحياء مساحات للحوار متعددة التخصصات والأجيال، من خلال جمع مجموعة متنوعة من الفاعلين لتبادل الخبرات المكتسبة ومقارنة الرؤى بشكل بنّاء حول…",
+   "countries": [
+    "LB",
+    "TN"
+   ],
+   "topics": [
+    "deportation",
+    "family",
+    "minorities",
+    "defenders",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 11,
+   "firstSeen": "2026-12-17T03:48:54.184Z"
   },
   {
    "id": "931e1bfc8799",
@@ -1996,6 +2124,30 @@
    "tnr": true,
    "score": 10,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "0e710e8b7e74",
+   "title": "US: Military personnel moved to hotels during Operation Epic Fury ‘put civilian lives at risk’ – new briefing",
+   "url": "https://www.amnesty.org/en/latest/news/2026/12/us-military-personnel-moved-to-hotels-during-operation-epic-fury-put-civilian-lives-at-risk-new-briefing/",
+   "source": "amnesty",
+   "sourceName": "Amnesty International",
+   "kind": "report",
+   "published": "2026-12-17T00:01:00.000Z",
+   "lang": "en",
+   "summary": "As part of new doctrine, US troops leaving Gulf bases hid in locations densely populated by civilians Iranian forces still obligated to follow the rules of distinction and proportionality under international humanitarian law In future conflicts, military forces must not ‘hide…",
+   "countries": [
+    "BH",
+    "IR",
+    "KW"
+   ],
+   "topics": [
+    "family",
+    "expression",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 9,
+   "firstSeen": "2026-12-17T03:48:54.184Z"
   },
   {
    "id": "62284e7be81f",
