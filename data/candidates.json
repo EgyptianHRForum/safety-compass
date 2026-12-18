@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T03:48:54.184Z",
+ "generatedAt": "2026-12-18T03:53:29.044Z",
  "items": [
   {
    "id": "268845369c93",
@@ -337,6 +337,36 @@
    "tnr": true,
    "score": 16,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "1def201cf218",
+   "title": "التقرير الأمميّ حول انتهاكات القانون الإنسانيّ في لبنان: أي خطواتٍ لإنصاف الضحايا وتحقيق العدالة الدولية؟",
+   "url": "https://legal-agenda.com/%d8%a7%d9%84%d8%aa%d9%82%d8%b1%d9%8a%d8%b1-%d8%a7%d9%84%d8%a3%d9%85%d9%85%d9%8a%d9%91-%d8%ad%d9%88%d9%84-%d8%a7%d9%86%d8%aa%d9%87%d8%a7%d9%83%d8%a7%d8%aa-%d8%a7%d9%84%d9%82%d8%a7%d9%86%d9%88%d9%86/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-17T10:10:54.000Z",
+   "lang": "ar",
+   "summary": "انعقد في المفكرة القانونية يوم الأربعاء 17 كانون الأوّل الجاري، المؤتمر الصحافي “التقرير الأمميّ حول انتهاكات القانون الإنسانيّ في لبنان: أي خطواتٍ لإنصاف الضحايا وتحقيق العدالة الدولية؟”، لعرض أبرز نتائج التقرير والخطوات التي يستوجب على الحكومة اللبنانية والمجتمع الدولي…",
+   "countries": [
+    "IL",
+    "LB",
+    "MA"
+   ],
+   "topics": [
+    "detention",
+    "surveillance",
+    "family",
+    "asylum",
+    "expression",
+    "torture",
+    "minorities",
+    "defenders",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 15,
+   "firstSeen": "2026-12-18T03:53:29.044Z"
   },
   {
    "id": "bddb4db47365",
@@ -1513,6 +1543,32 @@
    "firstSeen": "2026-12-08T09:00:43.416Z"
   },
   {
+   "id": "bda8727a88ae",
+   "title": "Amnesty International briefing to the UN Security Council on the situation in Gaza",
+   "url": "https://www.amnesty.org/en/latest/news/2026/12/amnesty-international-briefing-to-the-un-security-council-on-the-situation-in-gaza/",
+   "source": "amnesty",
+   "sourceName": "Amnesty International",
+   "kind": "report",
+   "published": "2026-12-17T17:01:17.000Z",
+   "lang": "en",
+   "summary": "Amnesty International Researcher on Israel and the Occupied Palestinian Territory, Budour Hassan, briefed the UN Security Council on 17 December 2026 about Israel’s ongoing genocide against Palestinians in Gaza and its devastating consequences, including the gendered impact on…",
+   "countries": [
+    "IL",
+    "JO",
+    "PS"
+   ],
+   "topics": [
+    "detention",
+    "family",
+    "torture",
+    "defenders",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 11,
+   "firstSeen": "2026-12-18T03:53:29.044Z"
+  },
+  {
    "id": "248df0d710ce",
    "title": "حوارات بين الأجيال حول المسار “الديمقراطي” في تونس (6): القانون على مرآة الفن",
    "url": "https://legal-agenda.com/%d8%ad%d9%88%d8%a7%d8%b1%d8%a7%d8%aa-%d8%a8%d9%8a%d9%86-%d8%a7%d9%84%d8%a3%d8%ac%d9%8a%d8%a7%d9%84-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d9%85%d8%b3%d8%a7%d8%b1-%d8%a7%d9%84%d8%af%d9%8a%d9%85%d9%82-5/",
@@ -1915,6 +1971,30 @@
    "firstSeen": "2026-12-08T09:00:43.416Z"
   },
   {
+   "id": "cd66a3e6b290",
+   "title": "Amman, Jordan: STJ Participates in ARIJ’s 19th Annual Forum",
+   "url": "https://stj-sy.org/en/amman-jordan-stj-participates-in-arijs-19th-annual-forum/",
+   "source": "stj",
+   "sourceName": "Syrians for Truth and Justice",
+   "kind": "report",
+   "published": "2026-12-17T21:37:55.000Z",
+   "lang": "en",
+   "summary": "Syrians for Truth and Justice (STJ), represented by its co-founder and Executive Director, Bassam al-Ahmad, participated in the 19 th edition of the Arab Reporters for Investigative Journalism (ARIJ) annual forum, held in Amman from 4 to 6 December 2026, with more than 900…",
+   "countries": [
+    "JO",
+    "SY"
+   ],
+   "topics": [
+    "online",
+    "expression",
+    "torture",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 10,
+   "firstSeen": "2026-12-18T03:53:29.044Z"
+  },
+  {
    "id": "bcaede422d3a",
    "title": "Right-wing Israeli protesters assault, kick journalists as new government voted in",
    "url": "https://cpj.org/2026/12/right-wing-israeli-protesters-assault-kick-journalists-as-new-government-voted-in/",
@@ -2124,6 +2204,26 @@
    "tnr": true,
    "score": 10,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "7f52bad750fd",
+   "title": "Senegal: CFJ Calls for an Investigation into Alleged Targeting of Political Opponents Abroad and Warns Against Transnational Repression",
+   "url": "https://www.cfjustice.org/senegal-cfj-calls-for-an-investigation-into-alleged-targeting-of-political-opponents-abroad-and-warns-against-transnational-repression/",
+   "source": "cfjustice",
+   "sourceName": "Committee for Justice",
+   "kind": "report",
+   "published": "2026-12-17T18:52:10.000Z",
+   "lang": "en",
+   "summary": "Geneva – 16 December 2026 The Committee for Justice (CFJ) is following reports concerning leaked audio recordings allegedly containing discussions […] The post Senegal: CFJ Calls for an Investigation into Alleged Targeting of Political Opponents Abroad and Warns Against…",
+   "countries": [
+    "EG"
+   ],
+   "topics": [
+    "tnr"
+   ],
+   "tnr": true,
+   "score": 9,
+   "firstSeen": "2026-12-18T03:53:29.044Z"
   },
   {
    "id": "0e710e8b7e74",
@@ -2419,6 +2519,29 @@
    "tnr": true,
    "score": 9,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "0e245f8badf9",
+   "title": "هل أن آفّة حارتنا النّسيَان؟",
+   "url": "https://legal-agenda.com/%d9%87%d9%84-%d8%a3%d9%86-%d8%a2%d9%81%d9%91%d8%a9-%d8%ad%d8%a7%d8%b1%d8%aa%d9%86%d8%a7-%d8%a7%d9%84%d9%86%d9%91%d8%b3%d9%8a%d9%8e%d8%a7%d9%86%d8%9f/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-17T07:11:52.000Z",
+   "lang": "ar",
+   "summary": "“ولَوْ لا أن آفّة حارتنا النّسيان ما انتكَسَ بها مثال طيّب. لكنّ آفة حارتنا النسيان”. بهَذَا المقطع أنهَى نجيب محفوظ الفصل الثاني من “أولاد حارتنا”؛ الرواية التي لم تَدخُل الإرث الروائي العربي دون أن يقبض عليها حرّاس الليل العربيّ أيضا، فقد عادَاها إكليروس الأزهر ومَرّغُوا…",
+   "countries": [
+    "EG",
+    "LB",
+    "TN"
+   ],
+   "topics": [
+    "detention",
+    "family"
+   ],
+   "tnr": true,
+   "score": 8,
+   "firstSeen": "2026-12-18T03:53:29.044Z"
   },
   {
    "id": "ec0639451aae",
