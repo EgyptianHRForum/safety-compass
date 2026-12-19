@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T03:53:29.044Z",
+ "generatedAt": "2026-12-19T03:48:47.268Z",
  "items": [
   {
    "id": "268845369c93",
@@ -55,6 +55,36 @@
    "tnr": true,
    "score": 18,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "4965e121dd52",
+   "title": "Urgent NGO Appeal: Lebanon Must Reject Bahrain’s Extradition Request for Jaafar Salman",
+   "url": "https://www.adhrb.org/2026/12/urgent-ngo-appeal-lebanon-must-reject-bahrains-extradition-request-for-jaafar-salman/",
+   "source": "adhrb",
+   "sourceName": "ADHRB",
+   "kind": "report",
+   "published": "2026-12-18T12:29:29.000Z",
+   "lang": "en",
+   "summary": "Twenty regional and international human rights organisations have issued an open letter to Lebanese President Joseph Aoun, Prime Minister Nawaf Salam, and Minister of Justice Adel Nassar urging authorities to refuse Bahrain’s extradition request for Jaafar Ahmed Abdullah Salman…",
+   "countries": [
+    "BH",
+    "EG",
+    "IQ",
+    "LB",
+    "US"
+   ],
+   "topics": [
+    "tnr",
+    "deportation",
+    "detention",
+    "family",
+    "asylum",
+    "torture",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 17,
+   "firstSeen": "2026-12-19T03:48:47.268Z"
   },
   {
    "id": "be6713606b0d",
@@ -337,6 +367,64 @@
    "tnr": true,
    "score": 16,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "a7aacf1b7c4a",
+   "title": "20 منظمة حقوقية تطالب الحكومية اللبنانية بوقف إجراءات تسليم جعفر سلمان إلى البحرين",
+   "url": "https://legal-agenda.com/20-%d9%85%d9%86%d8%b8%d9%85%d8%a9-%d8%ad%d9%82%d9%88%d9%82%d9%8a%d8%a9-%d8%aa%d8%b7%d8%a7%d9%84%d8%a8-%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%84%d8%a8%d9%86%d8%a7%d9%86%d9%8a/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-18T13:52:41.000Z",
+   "lang": "ar",
+   "summary": "فخامة الرئيس عون، دولة الرئيس سلام، معالي الوزير نصار المحترمون، نحن، المنظمات الموقّعة أدناه، نحثّكم على رفض طلب الاسترداد المقدّم من البحرين بحق جعفر أحمد عبد الله سلمان، والسماح له بالعودة الآمنة إلى العراق. إن من شأن إعادته إلى البحرين أن تُعرّضه لخطرٍ جسيم يتمثّل في…",
+   "countries": [
+    "BH",
+    "EG",
+    "IQ",
+    "LB"
+   ],
+   "topics": [
+    "tnr",
+    "deportation",
+    "detention",
+    "family",
+    "expression",
+    "torture",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 15,
+   "firstSeen": "2026-12-19T03:48:47.268Z"
+  },
+  {
+   "id": "f1553e261916",
+   "title": "الإنسانية ونظام الذكاء الاصطناعي العالمي الجديد (4): كيف تحمي أعمالك ومهنتك في عصر الذكاء الاصطناعي؟",
+   "url": "https://legal-agenda.com/%d8%a7%d9%84%d8%a5%d9%86%d8%b3%d8%a7%d9%86%d9%8a%d8%a9-%d9%88%d9%86%d8%b8%d8%a7%d9%85-%d8%a7%d9%84%d8%b0%d9%83%d8%a7%d8%a1-%d8%a7%d9%84%d8%a7%d8%b5%d8%b7%d9%86%d8%a7%d8%b9%d9%8a-%d8%a7%d9%84%d8%b9-4/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-18T08:47:49.000Z",
+   "lang": "ar",
+   "summary": "“الصرّاف وزوجته” ( The Moneylender and his Wife) (Geldwisselaar en vrouw )، كوينتن ماتسيس ( Quentin Metsys )، 1514، متحف اللوفر ( Musée du Louvre ). ثمّة هالة كبيرة تحيط بوعد الذكاء الاصطناعي بمساعدة المؤسسات على النموّ، ورواد الأعمال على بناء الشركات الناشئة ومتابعة مساعيهم…",
+   "countries": [
+    "CA",
+    "FR",
+    "LB",
+    "US"
+   ],
+   "topics": [
+    "deportation",
+    "surveillance",
+    "family",
+    "asylum",
+    "minorities",
+    "defenders",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 15,
+   "firstSeen": "2026-12-19T03:48:47.268Z"
   },
   {
    "id": "1def201cf218",
@@ -809,6 +897,54 @@
    "tnr": true,
    "score": 14,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "28ef992d50ba",
+   "title": "20 human rights organisations urge government to halt extradition of Bahraini dissident",
+   "url": "https://www.gc4hr.org/20-human-rights-organisations-urge-lebanese-government-to-halt-extradition-of-bahraini-dissident/",
+   "source": "gc4hr",
+   "sourceName": "Gulf Centre for Human Rights",
+   "kind": "report",
+   "published": "2026-12-18T15:06:26.000Z",
+   "lang": "en",
+   "summary": "The following is an open letter issued today from 20 Lebanese, Bahraini, Arab and international human rights organisations issued to Lebanon’s President, Prime Minister and Minister of Justice, urging them to reject Bahrain’s extradition request for Jaafar Ahmed Abdullah…",
+   "countries": [
+    "BH",
+    "LB"
+   ],
+   "topics": [
+    "tnr",
+    "torture",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 13,
+   "firstSeen": "2026-12-19T03:48:47.268Z"
+  },
+  {
+   "id": "cc28799e979f",
+   "title": "عن الثّورة التي جَعَلتني صحفيّة",
+   "url": "https://legal-agenda.com/%d8%b9%d9%86-%d8%a7%d9%84%d8%ab%d9%91%d9%88%d8%b1%d8%a9-%d8%a7%d9%84%d8%aa%d9%8a-%d8%ac%d9%8e%d8%b9%d9%8e%d9%84%d8%aa%d9%86%d9%8a-%d8%b5%d8%ad%d9%81%d9%8a%d9%91%d8%a9/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-18T08:59:38.000Z",
+   "lang": "ar",
+   "summary": "بعد أن طَوَت السّنون ستّة عشر حولاً بتمامها وكمالها على تلك الأيام، وبعد أن خَطَّ الشّيبُ مفرق الرّأس وارتسمَت أولى التجاعيد على الوجه، يدرك المرء كم كبُر، وكم أنهكته المسافات، وكم فقد من الأشياء والأحبّة في سباق الزمن الذي لا يرحم. تتشوّش الذّاكرة أحيانا فتسقط منها صور ولحظات…",
+   "countries": [
+    "LB",
+    "TN"
+   ],
+   "topics": [
+    "detention",
+    "family",
+    "expression",
+    "defenders",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 13,
+   "firstSeen": "2026-12-19T03:48:47.268Z"
   },
   {
    "id": "d1e5f44b4853",
@@ -1541,6 +1677,56 @@
    "tnr": true,
    "score": 12,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "5f2a0b9c4ca0",
+   "title": "محكمة بيروت المدنية تنصف زياد عيتاني: بعد الجريمة والعقاب… الترميم الواجب لحقوق الضحيّة",
+   "url": "https://legal-agenda.com/%d9%85%d8%ad%d9%83%d9%85%d8%a9-%d8%a8%d9%8a%d8%b1%d9%88%d8%aa-%d8%a7%d9%84%d9%85%d8%af%d9%86%d9%8a%d8%a9-%d8%aa%d9%86%d8%b5%d9%81-%d8%b2%d9%8a%d8%a7%d8%af-%d8%b9%d9%8a%d8%aa%d8%a7%d9%86%d9%8a-%d8%a8/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-18T16:23:20.000Z",
+   "lang": "ar",
+   "summary": "تسع سنوات مرّت على المظلمة التي تعرّض لها المسرحي زياد عيتاني، بعد تلفيق تهمة العمالة لإسرائيل بحقّه، في قضية كادت أن تتحوّل إلى ما يشبه قضية دريفوس في لبنان لولا أنه لم يُكتب لها اكتمال فصولها. وقد كشفت هذه القضية للبنانيين عن الخلل الجسيم في النظام اللبناني وبخاصّة في العمل…",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "topics": [
+    "deportation",
+    "detention",
+    "torture",
+    "minorities",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 11,
+   "firstSeen": "2026-12-19T03:48:47.268Z"
+  },
+  {
+   "id": "4324879ac4fc",
+   "title": "Switzerland/Geneva: High-Level Roundtable Examines Religious Diversity in Syria During the Transitional Period",
+   "url": "https://stj-sy.org/en/switzerland-geneva-high-level-roundtable-examines-religious-diversity-in-syria-during-the-transitional-period/",
+   "source": "stj",
+   "sourceName": "Syrians for Truth and Justice",
+   "kind": "report",
+   "published": "2026-12-18T11:26:43.000Z",
+   "lang": "en",
+   "summary": "On the sidelines of the Geneva Forum on Minority Issues, Syrians for Truth and Justice (STJ) convened a closed-door, high-level roundtable, “Religious Diversity in Syria During the Transitional Period: Institutional Safeguards and Meaningful Participation,” on 25 November 2026…",
+   "countries": [
+    "CH",
+    "SY"
+   ],
+   "topics": [
+    "detention",
+    "torture",
+    "minorities",
+    "defenders",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 11,
+   "firstSeen": "2026-12-19T03:48:47.268Z"
   },
   {
    "id": "bda8727a88ae",
