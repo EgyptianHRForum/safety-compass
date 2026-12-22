@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T03:59:33.965Z",
+ "generatedAt": "2026-12-22T03:56:15.273Z",
  "items": [
   {
    "id": "a19a8005af5e",
@@ -723,6 +723,30 @@
    "firstSeen": "2026-12-08T09:00:43.416Z"
   },
   {
+   "id": "9c9e4c8b38c5",
+   "title": "Algeria jails a record number of journalist in 2026",
+   "url": "https://cpj.org/2026/12/algeria-jails-a-record-number-of-journalist-in-2026/",
+   "source": "cpj",
+   "sourceName": "Committee to Protect Journalists",
+   "kind": "report",
+   "published": "2026-12-21T09:37:21.000Z",
+   "lang": "en",
+   "summary": "With seven journalists behind bars, Algeria is jailing more journalists than at any point since the Committee to Protect Journalists began documenting cases in 1992, according to the organization’s annual prison census . “Algeria’s record number of imprisoned journalists…",
+   "countries": [
+    "DZ",
+    "FR"
+   ],
+   "topics": [
+    "detention",
+    "online",
+    "expression",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 14,
+   "firstSeen": "2026-12-22T03:56:15.273Z"
+  },
+  {
    "id": "92e2c77a872c",
    "title": "التقرير الأمميّ حول الحرب في لبنان (8): القتل العمد للفرق الصحّية جريمة ضدّ الإنسانية",
    "url": "https://legal-agenda.com/%d8%a7%d9%84%d8%aa%d9%82%d8%b1%d9%8a%d8%b1-%d8%a7%d9%84%d8%a3%d9%85%d9%85%d9%8a%d9%91-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d8%ad%d8%b1%d8%a8-%d9%81%d9%8a-%d9%84%d8%a8%d9%86%d8%a7%d9%86-8-%d8%a7%d9%84/",
@@ -932,6 +956,29 @@
    "tnr": true,
    "score": 14,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "efd2b454f3e1",
+   "title": "NGOs call on Lebanon to prevent the extradition of Jaafar Ahmed Abdullah Salman to Bahrain",
+   "url": "https://menarights.org/ngos-call-on-lebanon-to-prevent-the-extradition-of-jaafar-ahmed-abdullah-salman-to-bahrain/",
+   "source": "menarights",
+   "sourceName": "MENA Rights Group",
+   "kind": "report",
+   "published": "2026-12-21T07:46:08.000Z",
+   "lang": "en",
+   "summary": "MENA Rights Group joins 19 regional and international human rights organisations in an open letter to Lebanese President Joseph Aoun, Prime Minister Nawaf Salam, and Minister of Justice Adel Nassar urging authorities to refuse Bahrain’s extradition request for Jaafar Ahmed…",
+   "countries": [
+    "BH",
+    "LB"
+   ],
+   "topics": [
+    "tnr",
+    "detention",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 13,
+   "firstSeen": "2026-12-22T03:56:15.273Z"
   },
   {
    "id": "28ef992d50ba",
@@ -2540,6 +2587,27 @@
    "firstSeen": "2026-12-16T03:51:03.418Z"
   },
   {
+   "id": "56f10ecebf63",
+   "title": "Sudan: Committee for Justice Documents the Arrest of the Deputy Head of the National Umma Party’s Political Bureau at Port Sudan Airport and Calls for His Release",
+   "url": "https://www.cfjustice.org/sudan-committee-for-justice-documents-the-arrest-of-the-deputy-head-of-the-national-umma-partys-political-bureau-at-port-sudan-airport-and-calls-for-his-release/",
+   "source": "cfjustice",
+   "sourceName": "Committee for Justice",
+   "kind": "report",
+   "published": "2026-12-14T23:27:47.000Z",
+   "lang": "en",
+   "summary": "The Committee for Justice (CFJ) has documented the arrest of Engineer Ibrahim Kalka, Deputy Head of the National Umma Party’s […] The post Sudan: Committee for Justice Documents the Arrest of the Deputy Head of the National Umma Party’s Political Bureau at Port Sudan Airport…",
+   "countries": [
+    "EG",
+    "SD"
+   ],
+   "topics": [
+    "detention"
+   ],
+   "tnr": true,
+   "score": 9,
+   "firstSeen": "2026-12-22T03:56:15.273Z"
+  },
+  {
    "id": "284dc89cc2d9",
    "title": "البلدات الحدودية في محاربة المحو والتهجير الدائم: حماية الأراضي وملكيتها أساس لمقاومة الاحتلال وتمكين العودة",
    "url": "https://legal-agenda.com/%d8%a7%d9%84%d8%a8%d9%84%d8%af%d8%a7%d8%aa-%d8%a7%d9%84%d8%ad%d8%af%d9%88%d8%af%d9%8a%d8%a9-%d9%81%d9%8a-%d9%85%d8%ad%d8%a7%d8%b1%d8%a8%d8%a9-%d8%a7%d9%84%d9%85%d8%ad%d9%88-%d9%88%d8%a7%d9%84%d8%aa/",
@@ -2788,6 +2856,29 @@
    "tnr": true,
    "score": 9,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "344bf3435447",
+   "title": "فيلم نادين: عن النصر والمقاومة الثقافية",
+   "url": "https://legal-agenda.com/%d9%81%d9%8a%d9%84%d9%85-%d9%86%d8%a7%d8%af%d9%8a%d9%86-%d8%b9%d9%86-%d8%a7%d9%84%d9%86%d8%b5%d8%b1-%d9%88%d8%a7%d9%84%d9%85%d9%82%d8%a7%d9%88%d9%85%d8%a9-%d8%a7%d9%84%d8%ab%d9%82%d8%a7%d9%81%d9%8a/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-21T11:15:46.000Z",
+   "lang": "ar",
+   "summary": "الكاميرَا مُثبَّتة أمام مبنى مهجور، يمرّ من أمامه طفل صغير، ورياح السّموم تهبّ فتثير الغبار وتحجب الرؤية، وفي الخلفية أغنية “محايني” (جمع محنة) للشاب صليح [1] . تنظُر نادين عبر نافذة صغيرة تُطلّ من خلالها على قطيع من الأغنام، وتقول: “أخبرَنا أستاذ الفلسفة أنّ كلّ مجموعة من…",
+   "countries": [
+    "FR",
+    "LB",
+    "PS"
+   ],
+   "topics": [
+    "family",
+    "minorities"
+   ],
+   "tnr": true,
+   "score": 8,
+   "firstSeen": "2026-12-22T03:56:15.273Z"
   },
   {
    "id": "0e245f8badf9",
