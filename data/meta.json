@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-22T03:56:15.273Z",
+ "generatedAt": "2026-12-23T03:57:12.745Z",
  "windowDays": 730,
- "itemCount": 312,
- "tnrCount": 122,
+ "itemCount": 321,
+ "tnrCount": 123,
  "sourceCount": 34,
- "sourcesOk": 22,
+ "sourcesOk": 21,
  "countries": {
   "EG": {
    "en": "Egypt",
