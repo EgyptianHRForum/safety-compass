@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T03:57:12.745Z",
+ "generatedAt": "2026-12-24T03:57:18.727Z",
  "items": [
   {
    "id": "a19a8005af5e",
@@ -721,6 +721,31 @@
    "tnr": true,
    "score": 15,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "faafa7c57d85",
+   "title": "Documenting Refugees: Documentation as a Tool for Protection, Community Resilience, and Accountability",
+   "url": "https://snhr.org/blog/2026/12/23/documenting-refugees-documentation-as-a-tool-for-protection-community-resilience-and-accountability/",
+   "source": "snhr",
+   "sourceName": "Syrian Network for Human Rights",
+   "kind": "report",
+   "published": "2026-12-23T14:00:23.000Z",
+   "lang": "en",
+   "summary": "A Policy Paper Issued by the International Coalition of Sites of Conscience and Authored by the Director of the Syrian Network for Human Rights Available in: English العربية Damascus – Syrian Network for Human Rights (SNHR), December 23, 2026: The International Coalition of…",
+   "countries": [
+    "SY"
+   ],
+   "topics": [
+    "tnr",
+    "detention",
+    "asylum",
+    "torture",
+    "minorities",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 14,
+   "firstSeen": "2026-12-24T03:57:18.727Z"
   },
   {
    "id": "9c9e4c8b38c5",
@@ -2501,6 +2526,30 @@
    "firstSeen": "2026-12-08T09:00:43.416Z"
   },
   {
+   "id": "13f085987b82",
+   "title": "الثورة في ذاكرة طفل الـ14 سنة: طريق الحُلم الذي سَارَ فيه “بَابَا” و”خُويَا” مَعًا.",
+   "url": "https://legal-agenda.com/%d8%a7%d9%84%d8%ab%d9%88%d8%b1%d8%a9-%d9%81%d9%8a-%d8%b0%d8%a7%d9%83%d8%b1%d8%a9-%d8%b7%d9%81%d9%84-%d8%a7%d9%84%d9%8014-%d8%b3%d9%86%d8%a9-%d8%b7%d8%b1%d9%8a%d9%82-%d8%a7%d9%84%d8%ad%d9%8f%d9%84/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-23T07:42:53.000Z",
+   "lang": "ar",
+   "summary": "«إن صراع الإنسان ضدّ السّلطة هو صراع الذّاكرة ضدّ النّسيان». [1] لا يَكتفي النّظام، عبر كلّ وسائل هيمنته الثّقافية وكلّ أدواته الأيديولوجيّة بفرض سَرديّات الحاضر، بل يستنفر أجهزته وأذرُعَه لإعادة تشكيل الذّاكرة الجمعيّة وتكييفها وإنتاجها بما يخدِم مصلحته. وهكذا لا يَكونُ…",
+   "countries": [
+    "LB",
+    "PS",
+    "TN"
+   ],
+   "topics": [
+    "detention",
+    "surveillance",
+    "family"
+   ],
+   "tnr": true,
+   "score": 9,
+   "firstSeen": "2026-12-24T03:57:18.727Z"
+  },
+  {
    "id": "9554e829ec41",
    "title": "لبنان بعد اليونيفيل: رحيل القوّة الدولية… وبقاء الجنوب مكشوفًا",
    "url": "https://legal-agenda.com/%d9%84%d8%a8%d9%86%d8%a7%d9%86-%d8%a8%d8%b9%d8%af-%d8%a7%d9%84%d9%8a%d9%88%d9%86%d9%8a%d9%81%d9%8a%d9%84-%d8%b1%d8%ad%d9%8a%d9%84-%d8%a7%d9%84%d9%82%d9%88%d9%91%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84/",
@@ -2563,6 +2612,30 @@
    ],
    "topics": [
     "tnr"
+   ],
+   "tnr": true,
+   "score": 9,
+   "firstSeen": "2026-12-18T03:53:29.044Z"
+  },
+  {
+   "id": "0e245f8badf9",
+   "title": "هل أن آفّة حارتنا النّسيَان؟",
+   "url": "https://legal-agenda.com/%d9%87%d9%84-%d8%a3%d9%86-%d8%a2%d9%81%d9%91%d8%a9-%d8%ad%d8%a7%d8%b1%d8%aa%d9%86%d8%a7-%d8%a7%d9%84%d9%86%d9%91%d8%b3%d9%8a%d9%8e%d8%a7%d9%86%d8%9f/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-17T07:11:52.000Z",
+   "lang": "ar",
+   "summary": "“ولَوْ لا أن آفّة حارتنا النّسيان ما انتكَسَ بها مثال طيّب. لكنّ آفة حارتنا النسيان” [1] . [1] بهَذَا المقطع أنهَى نجيب محفوظ الفصل الثاني من “أولاد حارتنا”؛ الرواية التي لم تَدخُل الإرث الروائي العربي دون أن يقبض عليها حرّاس الليل العربيّ أيضا، فقد عادَاها إكليروس الأزهر…",
+   "countries": [
+    "EG",
+    "LB",
+    "TN"
+   ],
+   "topics": [
+    "detention",
+    "family",
+    "defenders"
    ],
    "tnr": true,
    "score": 9,
@@ -2906,29 +2979,6 @@
    "tnr": true,
    "score": 8,
    "firstSeen": "2026-12-22T03:56:15.273Z"
-  },
-  {
-   "id": "0e245f8badf9",
-   "title": "هل أن آفّة حارتنا النّسيَان؟",
-   "url": "https://legal-agenda.com/%d9%87%d9%84-%d8%a3%d9%86-%d8%a2%d9%81%d9%91%d8%a9-%d8%ad%d8%a7%d8%b1%d8%aa%d9%86%d8%a7-%d8%a7%d9%84%d9%86%d9%91%d8%b3%d9%8a%d9%8e%d8%a7%d9%86%d8%9f/",
-   "source": "legalagenda",
-   "sourceName": "Legal Agenda",
-   "kind": "report",
-   "published": "2026-12-17T07:11:52.000Z",
-   "lang": "ar",
-   "summary": "“ولَوْ لا أن آفّة حارتنا النّسيان ما انتكَسَ بها مثال طيّب. لكنّ آفة حارتنا النسيان”. بهَذَا المقطع أنهَى نجيب محفوظ الفصل الثاني من “أولاد حارتنا”؛ الرواية التي لم تَدخُل الإرث الروائي العربي دون أن يقبض عليها حرّاس الليل العربيّ أيضا، فقد عادَاها إكليروس الأزهر ومَرّغُوا…",
-   "countries": [
-    "EG",
-    "LB",
-    "TN"
-   ],
-   "topics": [
-    "detention",
-    "family"
-   ],
-   "tnr": true,
-   "score": 8,
-   "firstSeen": "2026-12-18T03:53:29.044Z"
   },
   {
    "id": "ec0639451aae",
