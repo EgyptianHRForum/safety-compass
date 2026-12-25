@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T03:57:18.727Z",
+ "generatedAt": "2026-12-25T03:58:09.226Z",
  "items": [
   {
    "id": "a19a8005af5e",
@@ -1813,6 +1813,54 @@
    "firstSeen": "2026-12-08T09:00:43.416Z"
   },
   {
+   "id": "65afa7959dc9",
+   "title": "رسوم انخراط المُحامين أمام محكمة النقض: مهنة المحاماة ليست ملك أصحابها",
+   "url": "https://legal-agenda.com/%d8%b1%d8%b3%d9%88%d9%85-%d8%a7%d9%86%d8%ae%d8%b1%d8%a7%d8%b7-%d8%a7%d9%84%d9%85%d9%8f%d8%ad%d8%a7%d9%85%d9%8a%d9%86-%d8%a3%d9%85%d8%a7%d9%85-%d9%85%d8%ad%d9%83%d9%85%d8%a9-%d8%a7%d9%84%d9%86%d9%82/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-24T08:12:33.000Z",
+   "lang": "ar",
+   "summary": "بتاريخ 26 نوفمبر 2026، حسمت محكمة النقض في المغرب النزاع القضائيّ بشأن مشروعيّة فرض مجالس هيئات المحامين رسومًا مرتفعة للانخراط في المهنة ، مؤكّدة أنّ استقلال الهيئات المهنية في تدبير شؤونها لا يخوّلها إحداث التزامات ماليّة أو وضع حواجز أمام الولوج إلى المحاماة خارج الحدود التي…",
+   "countries": [
+    "LB",
+    "MA"
+   ],
+   "topics": [
+    "deportation",
+    "minorities",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 11,
+   "firstSeen": "2026-12-25T03:58:09.226Z"
+  },
+  {
+   "id": "66d3f7587b76",
+   "title": "Profile in Persecution: Mohamed Abdulla AlNajjar",
+   "url": "https://www.adhrb.org/2026/12/profile-in-persecution-mohamed-abdulla-alnajjar/",
+   "source": "adhrb",
+   "sourceName": "ADHRB",
+   "kind": "report",
+   "published": "2026-12-24T07:53:20.000Z",
+   "lang": "en",
+   "summary": "Mohamed Abdulla Abdulla Ahmed AlNajjar was a 58-year-old retired equipment installer at the Electricity and Water Authority when Bahraini authorities arrested him without a warrant on 3 February 2026 at his home in Salman City. During his detention, he has endured psychological…",
+   "countries": [
+    "BH",
+    "US"
+   ],
+   "topics": [
+    "detention",
+    "family",
+    "expression",
+    "torture",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 11,
+   "firstSeen": "2026-12-25T03:58:09.226Z"
+  },
+  {
    "id": "5f2a0b9c4ca0",
    "title": "محكمة بيروت المدنية تنصف زياد عيتاني: بعد الجريمة والعقاب… الترميم الواجب لحقوق الضحيّة",
    "url": "https://legal-agenda.com/%d9%85%d8%ad%d9%83%d9%85%d8%a9-%d8%a8%d9%8a%d8%b1%d9%88%d8%aa-%d8%a7%d9%84%d9%85%d8%af%d9%86%d9%8a%d8%a9-%d8%aa%d9%86%d8%b5%d9%81-%d8%b2%d9%8a%d8%a7%d8%af-%d8%b9%d9%8a%d8%aa%d8%a7%d9%86%d9%8a-%d8%a8/",
@@ -2524,6 +2572,58 @@
    "tnr": true,
    "score": 10,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "01bf82560832",
+   "title": "“المفكّرة” تجيب عن أسئلتِكم حول القرار الاتّهامي في قضية مرفأ بيروت (1): ما هي أبرز نتائج التّحقيقات؟",
+   "url": "https://legal-agenda.com/%d8%a7%d9%84%d9%85%d9%81%d9%83%d9%91%d8%b1%d8%a9-%d8%aa%d8%ac%d9%8a%d8%a8-%d8%b9%d9%86-%d8%a3%d8%b3%d8%a6%d9%84%d8%aa%d9%90%d9%83%d9%85-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d9%82%d8%b1%d8%a7%d8%b1/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-24T13:13:05.000Z",
+   "lang": "ar",
+   "summary": "بعد ستّ سنوات ونصف السنة على تفجير مرفأ بيروت، أصدر المحقّق العدليّ طارق البيطار، الإثنين 21 كانون الأوّل 2026، القرار الاتهامي في القضية، فختم “الأوديسة” التي خاضها على مدى سنوات واجه خلالها أساليب غير مسبوقة من العرقلة والتعطيل لمنع المحاسبة وكشف الحقيقة حول الجريمة. وكانت…",
+   "countries": [
+    "EL",
+    "FR",
+    "IL",
+    "JO",
+    "LB",
+    "SY",
+    "US"
+   ],
+   "topics": [
+    "surveillance",
+    "expression",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 9,
+   "firstSeen": "2026-12-25T03:58:09.226Z"
+  },
+  {
+   "id": "d6f0fe13dc0f",
+   "title": "حين تغيّر وجه البلاد: شهادة تلميذة عن الثورة التونسية",
+   "url": "https://legal-agenda.com/%d8%ad%d9%8a%d9%86-%d8%aa%d8%ba%d9%8a%d9%91%d8%b1-%d9%88%d8%ac%d9%87-%d8%a7%d9%84%d8%a8%d9%84%d8%a7%d8%af-%d8%b4%d9%87%d8%a7%d8%af%d8%a9-%d8%aa%d9%84%d9%85%d9%8a%d8%b0%d8%a9-%d8%b9%d9%86-%d8%a7%d9%84/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-24T12:02:16.000Z",
+   "lang": "ar",
+   "summary": "كُنتُ في السادسة عشرة من عمري وأدرُس بالسّنة الأولى من التعليم الثانوي، حين اندلعت الثورة التونسية. لم أكُن أمتلك آنذاك معرفة واسعة بالنظام السياسي أو بطبيعة الاستبداد الذي يحكُم البلاد، غير أن السياسة كانت حاضرة في محيطي منذ الطفولة. تسلّلَت إلى عالمي عبر أحاديث العائلة،…",
+   "countries": [
+    "LB",
+    "PS",
+    "TN"
+   ],
+   "topics": [
+    "deportation",
+    "family",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 9,
+   "firstSeen": "2026-12-25T03:58:09.226Z"
   },
   {
    "id": "13f085987b82",
