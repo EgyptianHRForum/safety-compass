@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T03:52:50.192Z",
+ "generatedAt": "2026-12-27T03:56:02.509Z",
  "items": [
   {
    "id": "a19a8005af5e",
@@ -1426,6 +1426,28 @@
    "tnr": true,
    "score": 13,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "b43f4df1b9ca",
+   "title": "Sudan: Committee for Justice Documents the Arrest and Enforced Disappearance of Nine Civilians and the Killing of Two Relatives During Clashes in South Darfur",
+   "url": "https://www.cfjustice.org/sudan-committee-for-justice-documents-the-arrest-and-enforced-disappearance-of-nine-civilians-and-the-killing-of-two-relatives-during-clashes-in-south-darfur/",
+   "source": "cfjustice",
+   "sourceName": "Committee for Justice",
+   "kind": "report",
+   "published": "2026-12-26T21:30:17.000Z",
+   "lang": "en",
+   "summary": "The Committee for Justice (CFJ) has documented the arrest and enforced disappearance of nine civilians in various areas of South […] The post Sudan: Committee for Justice Documents the Arrest and Enforced Disappearance of Nine Civilians and the Killing of Two Relatives During…",
+   "countries": [
+    "EG",
+    "SD"
+   ],
+   "topics": [
+    "detention",
+    "family"
+   ],
+   "tnr": true,
+   "score": 12,
+   "firstSeen": "2026-12-27T03:56:02.509Z"
   },
   {
    "id": "6af3c4df8936",

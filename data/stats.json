@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-26T03:52:50.192Z",
+ "generatedAt": "2026-12-27T03:56:02.509Z",
  "totals": {
-  "items": 331,
-  "tnr": 129
+  "items": 332,
+  "tnr": 130
  },
  "byMonth": {
   "2025-11": {
@@ -42,11 +42,59 @@
    "tnr": 33
   },
   "2026-12": {
-   "all": 198,
-   "tnr": 83
+   "all": 199,
+   "tnr": 84
   }
  },
  "byCountry": {
+  "EG": {
+   "total": 94,
+   "tnr": 28,
+   "topics": {
+    "detention": 55,
+    "family": 22,
+    "expression": 39,
+    "torture": 26,
+    "defenders": 43,
+    "minorities": 11,
+    "deportation": 5,
+    "tnr": 4,
+    "asylum": 20,
+    "conflict": 10,
+    "online": 13,
+    "surveillance": 5
+   },
+   "months": {
+    "2026-12": 55,
+    "2026-11": 15,
+    "2026-10": 14,
+    "2026-09": 8,
+    "2026-08": 2
+   }
+  },
+  "SD": {
+   "total": 22,
+   "tnr": 9,
+   "topics": {
+    "detention": 12,
+    "family": 3,
+    "torture": 4,
+    "minorities": 3,
+    "tnr": 1,
+    "deportation": 2,
+    "surveillance": 2,
+    "asylum": 2,
+    "expression": 3,
+    "lgbtq": 1,
+    "defenders": 5,
+    "conflict": 6
+   },
+   "months": {
+    "2026-12": 15,
+    "2026-11": 4,
+    "2026-10": 3
+   }
+  },
   "EL": {
    "total": 3,
    "tnr": 3,
@@ -322,31 +370,6 @@
     "2026-10": 1
    }
   },
-  "EG": {
-   "total": 93,
-   "tnr": 27,
-   "topics": {
-    "expression": 39,
-    "torture": 26,
-    "defenders": 43,
-    "detention": 54,
-    "minorities": 11,
-    "deportation": 5,
-    "tnr": 4,
-    "family": 21,
-    "asylum": 20,
-    "conflict": 10,
-    "online": 13,
-    "surveillance": 5
-   },
-   "months": {
-    "2026-12": 54,
-    "2026-11": 15,
-    "2026-10": 14,
-    "2026-09": 8,
-    "2026-08": 2
-   }
-  },
   "YE": {
    "total": 4,
    "tnr": 3,
@@ -553,29 +576,6 @@
     "2026-11": 1
    }
   },
-  "SD": {
-   "total": 21,
-   "tnr": 8,
-   "topics": {
-    "detention": 11,
-    "family": 2,
-    "torture": 4,
-    "minorities": 3,
-    "tnr": 1,
-    "deportation": 2,
-    "surveillance": 2,
-    "asylum": 2,
-    "expression": 3,
-    "lgbtq": 1,
-    "defenders": 5,
-    "conflict": 6
-   },
-   "months": {
-    "2026-12": 14,
-    "2026-11": 4,
-    "2026-10": 3
-   }
-  },
   "MR": {
    "total": 2,
    "tnr": 0,
@@ -726,13 +726,13 @@
   }
  },
  "byTopic": {
+  "detention": 168,
+  "family": 107,
   "surveillance": 41,
   "expression": 124,
   "defenders": 176,
   "deportation": 35,
-  "family": 106,
   "minorities": 100,
-  "detention": 167,
   "torture": 121,
   "tnr": 20,
   "asylum": 72,
@@ -741,6 +741,10 @@
   "online": 25
  },
  "bySource": {
+  "cfjustice": {
+   "name": "Committee for Justice",
+   "count": 42
+  },
   "legalagenda": {
    "name": "Legal Agenda",
    "count": 82
@@ -764,10 +768,6 @@
   "gc4hr": {
    "name": "Gulf Centre for Human Rights",
    "count": 15
-  },
-  "cfjustice": {
-   "name": "Committee for Justice",
-   "count": 41
   },
   "cpj": {
    "name": "Committee to Protect Journalists",
@@ -871,6 +871,11 @@
   ],
   [
    "EG",
+   "SD",
+   8
+  ],
+  [
+   "EG",
    "SY",
    8
   ],
@@ -882,11 +887,6 @@
   [
    "IL",
    "US",
-   7
-  ],
-  [
-   "EG",
-   "SD",
    7
   ],
   [
