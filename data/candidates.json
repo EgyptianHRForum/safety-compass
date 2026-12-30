@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T05:05:15.148Z",
+ "generatedAt": "2026-12-30T03:59:02.921Z",
  "items": [
   {
    "id": "a19a8005af5e",
@@ -2386,6 +2386,30 @@
    "firstSeen": "2026-12-08T09:00:43.416Z"
   },
   {
+   "id": "01cad33163e7",
+   "title": "“بين جويلية وجويلية”: عن احتضار الديمقراطية بين صَيفَيْن",
+   "url": "https://legal-agenda.com/%d8%a8%d9%8a%d9%86-%d8%ac%d9%88%d9%8a%d9%84%d9%8a%d8%a9-%d9%88%d8%ac%d9%88%d9%8a%d9%84%d9%8a%d8%a9-%d8%b9%d9%86-%d8%a7%d8%ad%d8%aa%d8%b6%d8%a7%d8%b1-%d8%a7%d9%84%d8%af%d9%8a%d9%85%d9%82%d8%b1/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-29T08:20:38.000Z",
+   "lang": "ar",
+   "summary": "في 11 أكتوبر 2021، استَقدَم رئيس الدّولة قيس سعيد أعضاء حكومة نجلاء بودن لأداء اليمين، بعد تسميتها رئيسةً للحكومة في 29 سبتمبر من السّنَة نفسها. خلال ذلك الاجتماع، ظَهَرَ الرئيس سعيّد وهو يُمسِك صورة التُقِطَت من مجلس نوّاب الشعب الّذي جَمّدَ نشاطَه في 25 جويلية 2021، وتُظهِر…",
+   "countries": [
+    "LB",
+    "TN"
+   ],
+   "topics": [
+    "detention",
+    "family",
+    "expression",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 10,
+   "firstSeen": "2026-12-30T03:59:02.921Z"
+  },
+  {
    "id": "cd66a3e6b290",
    "title": "Amman, Jordan: STJ Participates in ARIJ’s 19th Annual Forum",
    "url": "https://stj-sy.org/en/amman-jordan-stj-participates-in-arijs-19th-annual-forum/",
@@ -2619,6 +2643,27 @@
    "tnr": true,
    "score": 10,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "afadeb26fba6",
+   "title": "Sudan: Committee for Justice Condemns the Continued Detention of 51 Individuals for Nearly Three Years at Al-Hawtiya Prison and Calls for the Release of Those Acquitted and Guarantees of Fair Trials",
+   "url": "https://www.cfjustice.org/sudan-committee-for-justice-condemns-the-continued-detention-of-51-individuals-for-nearly-three-years-at-al-hawtiya-prison-and-calls-for-the-release-of-those-acquitted-and-guarantees-of-fair-trials/",
+   "source": "cfjustice",
+   "sourceName": "Committee for Justice",
+   "kind": "report",
+   "published": "2026-12-29T14:52:34.000Z",
+   "lang": "en",
+   "summary": "The Committee for Justice (CFJ) condemns the continued detention of 51 individuals at Al-Hawtiya Prison in White Nile State for […] The post Sudan: Committee for Justice Condemns the Continued Detention of 51 Individuals for Nearly Three Years at Al-Hawtiya Prison and Calls for…",
+   "countries": [
+    "EG",
+    "SD"
+   ],
+   "topics": [
+    "detention"
+   ],
+   "tnr": true,
+   "score": 9,
+   "firstSeen": "2026-12-30T03:59:02.921Z"
   },
   {
    "id": "01bf82560832",
