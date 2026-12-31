@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T03:59:02.921Z",
+ "generatedAt": "2026-12-31T03:58:33.376Z",
  "items": [
   {
    "id": "a19a8005af5e",
@@ -64,6 +64,36 @@
    "tnr": true,
    "score": 20,
    "firstSeen": "2026-12-16T03:51:03.418Z"
+  },
+  {
+   "id": "3db0db62ed2d",
+   "title": "من حواجز الحدود إلى حواجز الداخل: ترحيل المهاجرين وإعادة توطين الهشاشة",
+   "url": "https://legal-agenda.com/%d9%85%d9%86-%d8%ad%d9%88%d8%a7%d8%ac%d8%b2-%d8%a7%d9%84%d8%ad%d8%af%d9%88%d8%af-%d8%a5%d9%84%d9%89-%d8%ad%d9%88%d8%a7%d8%ac%d8%b2-%d8%a7%d9%84%d8%af%d8%a7%d8%ae%d9%84-%d8%aa%d8%b1%d8%ad%d9%8a%d9%84/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-30T09:49:28.000Z",
+   "lang": "ar",
+   "summary": "مع اقتراب احتفالات رأس السنة الميلادية، تعود الطرق المؤدية إلى مدن شمال المغرب لتتحول إلى نقاط مراقبة أمنية مشددة. حافلات تُوقف، وركاب يُنزَلون منها، وشباب ومراهقون يُمنعون من مواصلة رحلاتهم، قبل إعادتهم إلى المدن التي قدموا منها أو نقلهم إلى وجهات أخرى. إجراءات تقول مصادر…",
+   "countries": [
+    "DZ",
+    "ES",
+    "LB",
+    "MA"
+   ],
+   "topics": [
+    "deportation",
+    "detention",
+    "surveillance",
+    "family",
+    "asylum",
+    "minorities",
+    "defenders",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 18,
+   "firstSeen": "2026-12-31T03:58:33.376Z"
   },
   {
    "id": "add17876218a",
@@ -404,6 +434,29 @@
    "firstSeen": "2026-12-08T09:00:43.416Z"
   },
   {
+   "id": "91c23c3fe88c",
+   "title": "Libya: Committee for Justice Documents the Arrest of Activist and Journalist Sharifa Al-Fassi in Benghazi and the Concealment of Her Place of Detention",
+   "url": "https://www.cfjustice.org/libya-committee-for-justice-documents-the-arrest-of-activist-and-journalist-sharifa-al-fassi-in-benghazi-and-the-concealment-of-her-place-of-detention/",
+   "source": "cfjustice",
+   "sourceName": "Committee for Justice",
+   "kind": "report",
+   "published": "2026-12-30T12:45:53.000Z",
+   "lang": "en",
+   "summary": "The Committee for Justice (CFJ) has documented the arrest of 58-year-old activist and journalist Sharifa Al-Senussi Al-Fassi in Benghazi on […] The post Libya: Committee for Justice Documents the Arrest of Activist and Journalist Sharifa Al-Fassi in Benghazi and the Concealment…",
+   "countries": [
+    "EG",
+    "LY"
+   ],
+   "topics": [
+    "detention",
+    "expression",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 15,
+   "firstSeen": "2026-12-31T03:58:33.376Z"
+  },
+  {
    "id": "a7aacf1b7c4a",
    "title": "20 منظمة حقوقية تطالب الحكومية اللبنانية بوقف إجراءات تسليم جعفر سلمان إلى البحرين",
    "url": "https://legal-agenda.com/20-%d9%85%d9%86%d8%b8%d9%85%d8%a9-%d8%ad%d9%82%d9%88%d9%82%d9%8a%d8%a9-%d8%aa%d8%b7%d8%a7%d9%84%d8%a8-%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%84%d8%a8%d9%86%d8%a7%d9%86%d9%8a/",
@@ -721,6 +774,34 @@
    "tnr": true,
    "score": 15,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "74d308071dd7",
+   "title": "التقرير الأمميّ حول الحرب في لبنان (9): استهداف المدنيين والمناطق السكنية عمدًا",
+   "url": "https://legal-agenda.com/%d8%a7%d9%84%d8%aa%d9%82%d8%b1%d9%8a%d8%b1-%d8%a7%d9%84%d8%a3%d9%85%d9%85%d9%8a%d9%91-%d8%ad%d9%88%d9%84-%d8%a7%d9%84%d8%ad%d8%b1%d8%a8-%d9%81%d9%8a-%d9%84%d8%a8%d9%86%d8%a7%d9%86-8-%d8%a7%d8%b3/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-30T13:56:25.000Z",
+   "lang": "ar",
+   "summary": "أصدرت مفوّضية الأمم المتحدّة لحقوق الإنسان تقريرًا في 1 كانون الأوّل 2026 وجدت فيه أسبابًا معقولة للاعتقاد بأنّ إسرائيل ارتكبت جرائم حرب وجرائم ضدّ الإنسانية في لبنان بين آذار وحزيران 2026. ومن أخطر هذه الجرائم: استهداف المدنيين، من ضمنهم العاملين في مجال الصحافة والصحّة،…",
+   "countries": [
+    "IL",
+    "IR",
+    "LB",
+    "US"
+   ],
+   "topics": [
+    "surveillance",
+    "family",
+    "expression",
+    "minorities",
+    "defenders",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 14,
+   "firstSeen": "2026-12-31T03:58:33.376Z"
   },
   {
    "id": "faafa7c57d85",
@@ -1451,6 +1532,30 @@
    "tnr": true,
    "score": 13,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "b507416264f4",
+   "title": "حكاية هروبي من السجن، أو عندَما حرَّرتنِي الثورة",
+   "url": "https://legal-agenda.com/%d8%ad%d9%83%d8%a7%d9%8a%d8%a9-%d9%87%d8%b1%d9%88%d8%a8%d9%8a-%d9%85%d9%86-%d8%a7%d9%84%d8%b3%d8%ac%d9%86%d8%8c-%d8%a3%d9%88-%d8%b9%d9%86%d8%af%d9%8e%d9%85%d8%a7-%d8%ad%d8%b1%d9%8e%d9%91%d8%b1%d8%aa/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-30T08:24:26.000Z",
+   "lang": "ar",
+   "summary": "منذ اندلاع أحدَاث الثورة التونسية بمدينة سيدي بوزيد يوم 17 ديسمبر 2010 لم أكُن أتوقّع بأنها ستكُون قادرة على التمدّد وعلى الصمود في وجه أشرس الأنظمة البوليسية، إلى أن جاءت اللحظة التي استمعتُ فيها عبر تلفاز “الغرفة 6” بالسجن المدني بطينة (ولاية صفاقس) إلى بلاغ الوزير الأول…",
+   "countries": [
+    "LB",
+    "TN"
+   ],
+   "topics": [
+    "deportation",
+    "detention",
+    "surveillance",
+    "family"
+   ],
+   "tnr": true,
+   "score": 12,
+   "firstSeen": "2026-12-31T03:58:33.376Z"
   },
   {
    "id": "b43f4df1b9ca",
@@ -2716,6 +2821,27 @@
    "tnr": true,
    "score": 9,
    "firstSeen": "2026-12-25T03:58:09.226Z"
+  },
+  {
+   "id": "a6f02bb06f58",
+   "title": "Sudan: Committee for Justice Documents the Enforced Disappearance of 12 Civilians from the First Infantry Division Detention Facility in Wad Madani and Calls for Disclosure of Their Fate",
+   "url": "https://www.cfjustice.org/sudan-committee-for-justice-documents-the-enforced-disappearance-of-12-civilians-from-the-first-infantry-division-detention-facility-in-wad-madani-and-calls-for-disclosure-of-their-fate/",
+   "source": "cfjustice",
+   "sourceName": "Committee for Justice",
+   "kind": "report",
+   "published": "2026-12-24T11:20:55.000Z",
+   "lang": "en",
+   "summary": "The Committee for Justice (CFJ) has documented the continued enforced disappearance of 12 civilians from Al-Kamlin locality in Al-Jazira State, […] The post Sudan: Committee for Justice Documents the Enforced Disappearance of 12 Civilians from the First Infantry Division…",
+   "countries": [
+    "EG",
+    "SD"
+   ],
+   "topics": [
+    "detention"
+   ],
+   "tnr": true,
+   "score": 9,
+   "firstSeen": "2026-12-31T03:58:33.376Z"
   },
   {
    "id": "13f085987b82",
