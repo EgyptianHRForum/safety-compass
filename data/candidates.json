@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T03:58:33.376Z",
+ "generatedAt": "2027-01-01T03:59:35.421Z",
  "items": [
   {
    "id": "a19a8005af5e",
@@ -774,6 +774,33 @@
    "tnr": true,
    "score": 15,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "95a1b38758d6",
+   "title": "Transnational Repression Extends to Filmmakers and Artists Abroad",
+   "url": "https://egyptianfront.org/2026/12/transnational-repression-extends-to-filmmakers-and-artists-abroad/",
+   "source": "egyptianfront",
+   "sourceName": "Egyptian Front for Human Rights",
+   "kind": "report",
+   "published": "2026-12-30T15:59:21.000Z",
+   "lang": "en",
+   "summary": "The undersigned organisations condemn the referral of 12 defendants to trial before a terrorism circuit of the Criminal Court in Case No. 4529 of 2025 (Supreme State Security), marking a further escalation of Egypt’s transnational repression practices. Among those referred are…",
+   "countries": [
+    "DK",
+    "EG",
+    "SE"
+   ],
+   "topics": [
+    "tnr",
+    "detention",
+    "family",
+    "asylum",
+    "expression",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 14,
+   "firstSeen": "2027-01-01T03:59:35.421Z"
   },
   {
    "id": "74d308071dd7",
@@ -1965,6 +1992,32 @@
    "firstSeen": "2026-12-08T09:00:43.416Z"
   },
   {
+   "id": "65f2d8c3aa4a",
+   "title": "“المصلحة العامة” في تعاميم حكّام مصرف لبنان",
+   "url": "https://legal-agenda.com/%d8%a7%d9%84%d9%85%d8%b5%d9%84%d8%ad%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d9%85%d8%a9-%d9%81%d9%8a-%d8%aa%d8%b9%d8%a7%d9%85%d9%8a%d9%85-%d8%ad%d9%83%d9%91%d8%a7%d9%85-%d9%85%d8%b5%d8%b1%d9%81-%d9%84/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-31T11:16:08.000Z",
+   "lang": "ar",
+   "summary": "يرى الأميركي باري آيشنغرين الخبير العالمي في تاريخ وعمل النظام النقدي والمصرفي العالمي أن المصارف المركزية، بوصفها مؤسسات تكنوقراطية غير منتخبة، لا تملك التفويض السياسي أو الديمقراطي لتحديد ما هي “المصلحة العامة” ولا الموازنة من تلقاء نفسها بين الأولويات الاجتماعية والاقتصادية…",
+   "countries": [
+    "CH",
+    "FR",
+    "LB"
+   ],
+   "topics": [
+    "family",
+    "expression",
+    "minorities",
+    "defenders",
+    "conflict"
+   ],
+   "tnr": true,
+   "score": 11,
+   "firstSeen": "2027-01-01T03:59:35.421Z"
+  },
+  {
    "id": "65afa7959dc9",
    "title": "رسوم انخراط المُحامين أمام محكمة النقض: مهنة المحاماة ليست ملك أصحابها",
    "url": "https://legal-agenda.com/%d8%b1%d8%b3%d9%88%d9%85-%d8%a7%d9%86%d8%ae%d8%b1%d8%a7%d8%b7-%d8%a7%d9%84%d9%85%d9%8f%d8%ad%d8%a7%d9%85%d9%8a%d9%86-%d8%a3%d9%85%d8%a7%d9%85-%d9%85%d8%ad%d9%83%d9%85%d8%a9-%d8%a7%d9%84%d9%86%d9%82/",
@@ -2491,6 +2544,54 @@
    "firstSeen": "2026-12-08T09:00:43.416Z"
   },
   {
+   "id": "5828528171fb",
+   "title": "أبرز قضايا رياض سلامة أمام القضاء اللبناني (كانون الأوّل 2026)",
+   "url": "https://legal-agenda.com/%d8%a3%d8%a8%d8%b1%d8%b2-%d9%82%d8%b6%d8%a7%d9%8a%d8%a7-%d8%b1%d9%8a%d8%a7%d8%b6-%d8%b3%d9%84%d8%a7%d9%85%d8%a9-%d8%a3%d9%85%d8%a7%d9%85-%d8%a7%d9%84%d9%82%d8%b6%d8%a7%d8%a1-%d8%a7%d9%84%d9%84%d8%a8-3/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-31T10:34:39.000Z",
+   "lang": "ar",
+   "summary": "شهد العام 2026 تطوّراتٍ عدّة في القضايا التي يُلاحق فيها حاكم مصرف لبنان السابق رياض سلامة، بخاصّة بعد توقيفه في قضيّة “بنك عودة” في 31 تمّوز 2026 تبعًا لشكوى مقدّمة من مصرف لبنان، وهو ما سمح باستكمال التحقيق معه في قضايا كانت مجمّدة بعد سنوات من التعطيل. وقد أدّى ذلك إلى توقيف…",
+   "countries": [
+    "LB",
+    "US"
+   ],
+   "topics": [
+    "detention",
+    "family",
+    "minorities",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 10,
+   "firstSeen": "2027-01-01T03:59:35.421Z"
+  },
+  {
+   "id": "771b6f0c5148",
+   "title": "Profile in Prosecution: Ali Majeed Hasan",
+   "url": "https://www.adhrb.org/2026/12/profile-in-prosecution-ali-majeed-hasan/",
+   "source": "adhrb",
+   "sourceName": "ADHRB",
+   "kind": "report",
+   "published": "2026-12-31T07:17:53.000Z",
+   "lang": "en",
+   "summary": "Ali Majeed Nasser Ahmed Hasan was 21 years old when Bahraini authorities arrested him without a warrant on 9 March 2026 after summoning him to the Criminal Investigation Directorate (CID) in Adliya. During his detention, he has endured enforced disappearance, torture, threats,…",
+   "countries": [
+    "BH",
+    "US"
+   ],
+   "topics": [
+    "detention",
+    "family",
+    "torture",
+    "defenders"
+   ],
+   "tnr": true,
+   "score": 10,
+   "firstSeen": "2027-01-01T03:59:35.421Z"
+  },
+  {
    "id": "01cad33163e7",
    "title": "“بين جويلية وجويلية”: عن احتضار الديمقراطية بين صَيفَيْن",
    "url": "https://legal-agenda.com/%d8%a8%d9%8a%d9%86-%d8%ac%d9%88%d9%8a%d9%84%d9%8a%d8%a9-%d9%88%d8%ac%d9%88%d9%8a%d9%84%d9%8a%d8%a9-%d8%b9%d9%86-%d8%a7%d8%ad%d8%aa%d8%b6%d8%a7%d8%b1-%d8%a7%d9%84%d8%af%d9%8a%d9%85%d9%82%d8%b1/",
@@ -2748,6 +2849,32 @@
    "tnr": true,
    "score": 10,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "eb0fbf08086e",
+   "title": "أبعد من خطة الطوارئ لاستخدام مطار دمشق: فرصة للتفكير في تكامل قطاع النقل بين لبنان وسوريا",
+   "url": "https://legal-agenda.com/%d8%a3%d8%a8%d8%b9%d8%af-%d9%85%d9%86-%d8%ae%d8%b7%d8%a9-%d8%a7%d9%84%d8%b7%d9%88%d8%a7%d8%b1%d8%a6-%d9%84%d8%a7%d8%b3%d8%aa%d8%ae%d8%af%d8%a7%d9%85-%d9%85%d8%b7%d8%a7%d8%b1-%d8%af%d9%85%d8%b4%d9%82/",
+   "source": "legalagenda",
+   "sourceName": "Legal Agenda",
+   "kind": "report",
+   "published": "2026-12-31T08:04:31.000Z",
+   "lang": "ar",
+   "summary": "بعد يومين على إقفال الطرق المؤدّية إلى مطار رفيق الحريري الدولي وتعذّر وصول عدد من المسافرين والعاملين إليه، طُرح مجدّدًا خيار الاستعانة بمطار دمشق الدولي لتأمين حركة النقل الجوّي من لبنان وإليه. وفي هذا الإطار، أعلن رئيس الهيئة العامّة للطيران المدني والنقل الجوّي في سوريا، في…",
+   "countries": [
+    "DK",
+    "IL",
+    "LB",
+    "SE",
+    "SY"
+   ],
+   "topics": [
+    "deportation",
+    "family",
+    "minorities"
+   ],
+   "tnr": true,
+   "score": 9,
+   "firstSeen": "2027-01-01T03:59:35.421Z"
   },
   {
    "id": "afadeb26fba6",
@@ -3274,6 +3401,28 @@
    "tnr": true,
    "score": 9,
    "firstSeen": "2026-12-08T09:00:43.416Z"
+  },
+  {
+   "id": "4bb3cf9e7f22",
+   "title": "SNHR Calls for an Independent Judicial Investigation into the Death of the Syrian Citizen Khaled Abdullah al-Husayki While in the Custody of the Lebanese Authorities",
+   "url": "https://snhr.org/blog/2026/12/31/snhr-calls-for-an-independent-judicial-investigation-into-the-death-of-the-syrian-citizen-khaled-abdullah-al-husayki-while-in-the-custody-of-the-lebanese-authorities/",
+   "source": "snhr",
+   "sourceName": "Syrian Network for Human Rights",
+   "kind": "report",
+   "published": "2026-12-31T11:26:34.000Z",
+   "lang": "en",
+   "summary": "The Lebanese Authorities Must Investigate the Allegations of Torture and Medical Negligence, Verify the Lawfulness of His Continued Detention, and Ensure Accountability Available in: English العربية Damascus, December 31, 2026 The Syrian Network for Human Rights (SNHR)…",
+   "countries": [
+    "LB",
+    "SY"
+   ],
+   "topics": [
+    "detention",
+    "torture"
+   ],
+   "tnr": true,
+   "score": 8,
+   "firstSeen": "2027-01-01T03:59:35.421Z"
   },
   {
    "id": "344bf3435447",
